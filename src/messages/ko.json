@@ -1,0 +1,145 @@
+{
+  "nav": {
+    "home": "홈",
+    "about": "회사 소개",
+    "services": "서비스",
+    "history": "연혁",
+    "team": "팀",
+    "contact": "문의하기"
+  },
+  "hero": {
+    "tagline": "아이디어를 디지털 현실로",
+    "description": "최첨단 기술과 혁신적인 솔루션으로 비즈니스의 미래를 만들어갑니다",
+    "cta": "서비스 보기"
+  },
+  "about": {
+    "title": "회사 소개",
+    "subtitle": "디지털 혁신을 선도하는 Import",
+    "description": "Import는 한국을 기반으로 글로벌 시장 진출을 목표로 하는 혁신적인 IT 기업입니다. 최신 기술과 창의적인 솔루션으로 고객의 비즈니스를 전환하고 성장시킨다는 사명을 가지고 있습니다.",
+    "mission": {
+      "title": "Mission",
+      "text": "최첨단 기술로 고객의 비즈니스를 혁신하고, 지속 가능한 디지털 미래를 만들어갑니다."
+    },
+    "vision": {
+      "title": "Vision",
+      "text": "글로벌 시장에서 인정받는 선도적인 IT 기업으로 성장하여, 기술로 더 나은 세계를 만듭니다."
+    }
+  },
+  "services": {
+    "title": "서비스",
+    "subtitle": "디지털 전환을 위한 종합 솔루션",
+    "consulting": {
+      "title": "IT 컨설팅",
+      "description": "비즈니스 분석부터 시스템 아키텍처 설계까지 최적의 IT 전략을 수립하고 실행합니다."
+    },
+    "development": {
+      "title": "소프트웨어 개발",
+      "description": "웹, 데스크톱, 엔터프라이즈 솔루션까지 고품질의 맞춤형 소프트웨어를 개발합니다."
+    },
+    "cloud": {
+      "title": "클라우드 솔루션",
+      "description": "AWS, Azure, GCP 기반 클라우드 마이그레이션 및 인프라 구축을 지원합니다."
+    },
+    "ai": {
+      "title": "AI / 데이터",
+      "description": "머신러닝, 딥러닝, 데이터 분석으로 인사이트를 발굴하고 가치를 창출합니다."
+    },
+    "mobile": {
+      "title": "모바일 앱",
+      "description": "iOS, 안드로이드 플랫폼을 위한 네이티브 및 크로스플랫폼 앱을 개발합니다."
+    }
+  },
+  "history": {
+    "title": "연혁",
+    "subtitle": "함께 성장한 여정",
+    "items": {
+      "2018": {
+        "year": "2018",
+        "title": "설립",
+        "description": "Import 설립, 서울 사무실에서 첫 번째 프로젝트 시작"
+      },
+      "2020": {
+        "year": "2020",
+        "title": "첫 번째 대형 프로젝트",
+        "description": "국내 주요 기업과 첫 번째 ERP 시스템 개발 계약 체결"
+      },
+      "2021": {
+        "year": "2021",
+        "title": "사무실 확장",
+        "description": "강남구로 사무실 이전, 팀 규모 2배 증가"
+      },
+      "2022": {
+        "year": "2022",
+        "title": "팀 성장",
+        "description": "개발팀 50명 돌파, 글로벌 고객 확대"
+      },
+      "2023": {
+        "year": "2023",
+        "title": "수상",
+        "description": "한국 IT기업 대상 '최우수 혁신상' 수상"
+      },
+      "2024": {
+        "year": "2024",
+        "title": "글로벌 확장",
+        "description": "일본, 싱가포르 지사 설립, 해외 시장 진출"
+      },
+      "2025": {
+        "year": "2025",
+        "title": "글로벌 성장",
+        "description": "글로벌 파트너 100개사 돌파, AI 솔루션 확대"
+      }
+    }
+  },
+  "team": {
+    "title": "팀",
+    "subtitle": "열정적인 전문가들의 팀",
+    "ceo": {
+      "name": "김대표",
+      "position": "CEO / Founder",
+      "description": "15년 이상의 IT 업계 경험, 혁신적인 리더십"
+    },
+    "cto": {
+      "name": "이CTO",
+      "position": "CTO",
+      "description": "시스템 아키텍처 전문가, 클라우드 기술 권위자"
+    },
+    "pm": {
+      "name": "박PM",
+      "position": "Project Manager",
+      "description": "다양한 대규모 프로젝트 관리 경험"
+    },
+    "lead": {
+      "name": "정Lead",
+      "position": "Lead Developer",
+      "description": "풀스택 개발 전문가, 오픈소스 기여자"
+    }
+  },
+  "contact": {
+    "title": "문의하기",
+    "subtitle": "프로젝트 협업에 대한 문의사항을 보내주세요",
+    "form": {
+      "name": "이름",
+      "email": "이메일",
+      "subject": "제목",
+      "message": "메시지",
+      "submit": "보내기",
+      "sending": "전송 중..."
+    },
+    "info": {
+      "address": "주소",
+      "addressDetail": "서울시 강남구 테헤란로 123, 빌딩 4층",
+      "phone": "전화",
+      "email": "이메일",
+      "emailDetail": "contact@import.co.kr"
+    }
+  },
+  "footer": {
+    "description": "디지털 미래를 만드는 혁신적인 IT 기업",
+    "links": {
+      "services": "서비스",
+      "company": "회사 소개",
+      "contact": "문의하기"
+    },
+    "copyright": "© 2025 Import. All rights reserved."
+  }
+}
