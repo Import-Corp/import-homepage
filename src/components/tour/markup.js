@@ -16,7 +16,8 @@ export const tourMarkup =
   TALK.q[0] +
   '</p><button class="c4-ask" type="button" hidden></button></div><button class="c4-all" type="button" hidden>전체 보기</button></div></div></div>' +
   '<p class="c4-foot">실제 제품 화면 체험. 지도는 예시, 값은 지어낸 것</p><div class="c4-cta" hidden><button type="button">처음부터</button><a class="btn btn-main" href="' +
-  '/contact">우리 회사 자료로 상담</a></div>';
+  '/contact">우리 회사 자료로 상담</a></div>' +
+  '<div class="c4-hold" role="status" hidden><span>체험이 끝나면 아래로 내려갑니다</span><button type="button">건너뛰기</button></div>';
 
 export const mapMarkup =
   '<svg aria-hidden="true"></svg>' +

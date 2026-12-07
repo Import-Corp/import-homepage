@@ -1,3 +1,4 @@
+import { holdScroll } from "./hold";
 import { mapMarkup } from "./markup";
 import { IDLE, S, SAY, STEP, TALK, KIND, C, at0 } from "./model";
 export function mountTour(host) {
@@ -75,7 +76,8 @@ export function mountTour(host) {
     led = false,
     aim = null,
     away = false,
-    cur = -2;
+    cur = -2,
+    release = function () {};
   var p = function (a, d) {
       return calm ? 1 : Math.max(0, Math.min(1, (t - a) / d));
     },
@@ -334,6 +336,7 @@ export function mountTour(host) {
   function tour() {
     if (opened === 0 && p(1.5, 0.01) >= 1) {
       opened = 1;
+      release();
       whole(true);
       if (touched || calm) {
         say.textContent = "아무거나 눌러 보세요";
@@ -674,6 +677,7 @@ export function mountTour(host) {
     if (signal.aborted) return;
     st = "";
     go("q");
+    if (!calm) release = holdScroll(host, signal);
     requestAnimationFrame(tick);
   });
   return function () {

@@ -2203,6 +2203,21 @@ a.pan:hover .t-name {
     animation: none;
   }
 }
+.fig .ly {
+  --t: clamp(0, (var(--p, 1) * (var(--n) + 1) - var(--i)) / 2, 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * -72px));
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.2s ease-out;
+}
+.fig .ly-line {
+  transform: none;
+}
+.fig .ly-rise {
+  opacity: 1;
+  transform: translateY(calc((1 - var(--t)) * 60px));
+}
 html:not(.js) .figs .rv {
   opacity: 1;
   transform: none;

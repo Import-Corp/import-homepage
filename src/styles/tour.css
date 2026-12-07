@@ -845,3 +845,46 @@
     width: 100%;
   }
 }
+
+.c4-hold {
+  position: fixed;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  margin: 0;
+  left: 50%;
+  bottom: 16px;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 18px;
+  border: 1px solid var(--dk-line-strong);
+  border-radius: 999px;
+  background: #1a1d24;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color: var(--dk-ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.c4-hold[hidden] {
+  display: none;
+}
+.c4-hold button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--dk-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.c4-hold button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.c4-hold button:focus-visible {
+  outline: 2px solid var(--dk-hand);
+  outline-offset: 2px;
+}
