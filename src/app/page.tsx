@@ -3,6 +3,7 @@ import Link from "next/link";
 import ProductTour from "@/components/ProductTour";
 import ServiceFigures from "@/components/ServiceFigures";
 import CaseHighlights from "@/components/CaseHighlights";
+import { cases } from "@/data/cases";
 
 export const metadata = pageMetadata("/");
 
@@ -205,39 +206,39 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="m-sec" aria-labelledby="m-case">
-        <div className="wrap">
-          <div className="m-head up">
-            <div>
-              <p className="t-tail">
-                고객 사례 <span className="tag">예시</span>
-              </p>
-              <h2 className="t-title" id="m-case">
-                먼저 쓴 회사가 대신 말합니다
-              </h2>
-              <p className="t-body">도입한 회사와 그 회사에서 달라진 일을 모았습니다</p>
+      {cases.length > 0 && (
+        <section className="m-sec" aria-labelledby="m-case">
+          <div className="wrap">
+            <div className="m-head up">
+              <div>
+                <p className="t-tail">고객 사례</p>
+                <h2 className="t-title" id="m-case">
+                  먼저 쓴 회사가 대신 말합니다
+                </h2>
+                <p className="t-body">도입한 회사와 그 회사에서 달라진 일을 모았습니다</p>
+              </div>
+              <Link className="lnk" href="/cases">
+                모든 사례 보기
+                <svg
+                  className="ic"
+                  width={16}
+                  height={16}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </Link>
             </div>
-            <Link className="lnk" href="/cases">
-              모든 사례 보기
-              <svg
-                className="ic"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </Link>
+            <CaseHighlights />
           </div>
-          <CaseHighlights />
-        </div>
-      </section>
+        </section>
+      )}
       <section className="m-cta" aria-labelledby="m-cta">
         <div className="wrap up">
           <h2 className="t-title" id="m-cta">

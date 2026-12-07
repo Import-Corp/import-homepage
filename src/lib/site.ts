@@ -50,15 +50,8 @@ export const pages: Record<string, Page> = {
   },
   "/cases": {
     label: "고객 사례",
-    title: "고객 사례 예시",
-    description: "임포트의 제품을 업종별로 어떻게 쓰는지 보여 주는 예시입니다.",
-    noindex: true,
-  },
-  "/cases/example": {
-    label: "사례 상세",
-    title: "출자사업 제안서 사례 예시",
-    description: "출자사업 제안서 한 건에서 시작하는 도입 과정을 보여 주는 예시입니다.",
-    parent: "/cases",
+    title: "고객 사례",
+    description: "임포트의 제품을 도입한 회사의 사례입니다.",
     noindex: true,
   },
   "/company": {

@@ -3,7 +3,7 @@ import type { CaseItem } from "@/data/cases";
 
 export default function CaseCard({ item }: { item: CaseItem }) {
   return (
-    <Link className="case-card" href="/cases/example">
+    <Link className="case-card" href={item.href}>
       <span className="case-logo" aria-hidden="true">
         로고
       </span>

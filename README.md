@@ -32,4 +32,4 @@ npm start
 
 ## 화면 제목과 설명
 
-`src/lib/site.ts`의 `pages`에서 고친다. 고객 사례는 예시, 개인정보처리방침은 초안이라 `noindex`로 검색에서 뺐다. 내용을 확정하면 `noindex`를 지운다.
+`src/lib/site.ts`의 `pages`에서 고친다. 고객 사례는 아직 없고(`src/data/cases.ts`), 개인정보처리방침은 초안이라 `noindex`로 검색에서 뺐다. 내용을 확정하면 `noindex`를 지운다.
