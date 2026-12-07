@@ -4,13 +4,11 @@ let finished = false;
 export function holdScroll(host, signal) {
   const frame = host.querySelector(".w2-frame");
   const pill = host.querySelector(".c4-hold");
-  const phone = matchMedia("(max-width: 720px)");
-  // 폰은 안내가 체험 단추를 가리지 않게 자리를 더 둔다
+  const root = document.documentElement;
+  const folded = () => root.classList.contains("tour-hold");
+  const atEnd = () => scrollY + innerHeight >= root.scrollHeight - 2;
   const limit = () =>
-    Math.max(
-      0,
-      frame.getBoundingClientRect().bottom + scrollY - innerHeight + (phone.matches ? 84 : 24),
-    );
+    Math.max(0, frame.getBoundingClientRect().bottom + scrollY - innerHeight + 24);
   if (finished || scrollY > limit() + 1) {
     finished = true;
     return () => {};
@@ -34,14 +32,16 @@ export function holdScroll(host, signal) {
     finished = true;
     control.abort();
     clearTimeout(timer);
+    root.classList.remove("tour-hold");
     pill.hidden = true;
   };
   signal.addEventListener("abort", () => {
     control.abort();
     clearTimeout(timer);
+    root.classList.remove("tour-hold");
   });
 
-  const free = () => document.documentElement.classList.contains("menu-open");
+  const free = () => root.classList.contains("menu-open");
   const stop = (event) => {
     if (free() || scrollY < limit() - 1) return;
     if (event.cancelable) event.preventDefault();
@@ -51,22 +51,23 @@ export function holdScroll(host, signal) {
   on("wheel", (event) => {
     if (!event.ctrlKey && event.deltaY > 0 && event.deltaY > Math.abs(event.deltaX)) stop(event);
   });
-  let start = null;
-  on("touchstart", (event) => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
+  // 손가락 스크롤을 되돌리면 관성과 부딪혀 화면이 떨린다. 아래 내용을 접어 페이지가 여기서 끝나게 한다
+  on("touchstart", () => {
+    if (!free()) root.classList.add("tour-hold");
   });
-  on("touchmove", (event) => {
-    if (!start || event.touches.length > 1) return;
-    const up = start.clientY - event.touches[0].clientY;
-    if (up > 0 && up > Math.abs(start.clientX - event.touches[0].clientX)) stop(event);
+  on("touchmove", () => {
+    if (folded() && atEnd()) tell();
   });
   on("keydown", (event) => {
     const space = event.key === " " && !event.shiftKey && !event.target.closest("button, a");
     if (space || ["ArrowDown", "PageDown", "End"].includes(event.key)) stop(event);
   });
   on("scroll", () => {
+    if (folded() && !atEnd()) pill.hidden = true;
     const max = limit();
-    if (free() || scrollY <= max + 1) return;
+    if (free() || folded() || scrollY <= max + 1) return;
+    // 막기 전에 이미 밀고 있던 손가락은 되돌리지 않고 놓아준다
+    if (matchMedia("(pointer: coarse)").matches) return release();
     scrollTo({ top: max, behavior: "instant" });
     tell();
   });

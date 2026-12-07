@@ -824,7 +824,13 @@
 .c4 {
   --w: min(1296px, max(960px, calc((100svh - 355px) * 1.82)));
 }
+.c4 {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
+}
 .c4-view {
+  width: 100%;
   aspect-ratio: 1280 / 696;
 }
 .c4-stage canvas {
@@ -836,7 +842,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .c4 .w2-top:has(.w2-steps) {
     flex-wrap: wrap;
   }
@@ -866,6 +872,17 @@
   color: var(--dk-ink-2);
   font-size: 15px;
   white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .c4-hold {
+    position: absolute;
+    bottom: 0;
+    max-width: 100%;
+  }
+}
+.tour-hold .hero2 ~ *,
+.tour-hold footer {
+  display: none;
 }
 .c4-hold[hidden] {
   display: none;
