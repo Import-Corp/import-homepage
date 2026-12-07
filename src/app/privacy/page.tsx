@@ -7,7 +7,8 @@ export const metadata = pageMetadata("/privacy");
 
 // 개인정보 보호법 제30조가 정한 기재 사항의 순서를 따른다.
 // 보유 기간, 위탁과 국외 이전, 보호책임자, 시행일은 임시로 적은 값이다. 회사 확인 뒤 고친다.
-const sections: { title: string; body: ReactNode[] }[] = [
+// body 안의 [이름, 값] 묶음은 두 열로 맞춘 표로 그린다.
+const sections: { title: string; body: (ReactNode | [string, string][])[] }[] = [
   {
     title: "1. 개인정보의 처리 목적",
     body: [
@@ -58,9 +59,12 @@ const sections: { title: string; body: ReactNode[] }[] = [
   {
     title: "7. 개인정보의 안전성 확보 조치",
     body: [
-      "관리적 조치: 개인정보를 다루는 사람을 필요한 범위로 줄이고 교육합니다.",
-      "기술적 조치: 접근 권한을 관리하고, 전송 구간을 암호화하며, 보안 프로그램을 설치하고 갱신합니다.",
-      "물리적 조치: 개인정보를 보관하는 곳에 아무나 드나들지 못하게 합니다.",
+      "회사는 개인정보를 안전하게 다루기 위해 아래와 같은 조치를 합니다.",
+      [
+        ["관리적 조치", "개인정보를 다루는 사람을 필요한 범위로 줄이고 교육합니다."],
+        ["기술적 조치", "접근 권한을 관리하고, 전송 구간을 암호화하며, 보안 프로그램을 설치하고 갱신합니다."],
+        ["물리적 조치", "개인정보를 보관하는 곳에 아무나 드나들지 못하게 합니다."],
+      ],
     ],
   },
   {
@@ -85,19 +89,23 @@ const sections: { title: string; body: ReactNode[] }[] = [
     title: "10. 개인정보 보호책임자",
     body: [
       "회사는 개인정보 처리에 관한 일을 총괄하고, 관련한 불만 처리와 피해 구제를 위해 아래와 같이 개인정보 보호책임자를 둡니다.",
-      "담당: 개인정보 보호 담당",
-      `전화: ${company.phone}`,
-      "이메일: privacy@import.town",
+      [
+        ["담당", "개인정보 보호 담당"],
+        ["전화", company.phone],
+        ["이메일", "privacy@import.town"],
+      ],
     ],
   },
   {
     title: "11. 권익 침해에 대한 구제 방법",
     body: [
       "개인정보 침해로 상담이나 구제가 필요하시면 아래 기관에 문의하실 수 있습니다.",
-      "개인정보분쟁조정위원회: 국번 없이 1833-6972 (www.kopico.go.kr)",
-      "개인정보침해신고센터: 국번 없이 118 (privacy.kisa.or.kr)",
-      "대검찰청: 국번 없이 1301 (www.spo.go.kr)",
-      "경찰청: 국번 없이 182 (ecrm.police.go.kr)",
+      [
+        ["개인정보분쟁조정위원회", "국번 없이 1833-6972 (www.kopico.go.kr)"],
+        ["개인정보침해신고센터", "국번 없이 118 (privacy.kisa.or.kr)"],
+        ["대검찰청", "국번 없이 1301 (www.spo.go.kr)"],
+        ["경찰청", "국번 없이 182 (ecrm.police.go.kr)"],
+      ],
     ],
   },
   {
@@ -126,11 +134,22 @@ export default function PrivacyPage() {
           {sections.map((section) => (
             <section className="blk" key={section.title}>
               <h2 className="t-name">{section.title}</h2>
-              {section.body.map((line, i) => (
-                <p className="t-body" key={i}>
-                  {line}
-                </p>
-              ))}
+              {section.body.map((line, i) =>
+                Array.isArray(line) ? (
+                  <dl className="prose-facts t-body" key={i}>
+                    {line.map(([name, value]) => (
+                      <div key={name}>
+                        <dt>{name}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <p className="t-body" key={i}>
+                    {line}
+                  </p>
+                ),
+              )}
             </section>
           ))}
         </div>

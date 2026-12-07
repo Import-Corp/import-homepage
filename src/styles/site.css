@@ -1491,6 +1491,44 @@ a.row:hover .t-name {
   padding: 28px 0;
   gap: var(--sp-12);
 }
+/* 방침 화면: 제목은 왼쪽 끝, 본문은 모두 한 칸 안쪽. 본문 글자는 제목과 차이를 둔다 */
+.prose .blk {
+  padding: 36px 0;
+}
+.prose .blk > .t-name {
+  margin-bottom: 4px;
+  font-size: 22px;
+}
+.prose .blk .t-body {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.prose .page-head .t-body {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.prose .blk > p.t-body {
+  margin-left: 22px;
+}
+.prose-facts {
+  align-self: stretch;
+  margin: 0 0 0 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--dk-line);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 28px;
+}
+.prose-facts > div {
+  display: contents;
+}
+.prose-facts dt {
+  color: var(--dk-muted, #8b93a1);
+}
+.prose-facts dd {
+  margin: 0;
+}
 .pans-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
