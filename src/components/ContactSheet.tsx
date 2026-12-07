@@ -310,7 +310,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
               </>,
             )}
             {readOnly(17, "이용 목적", "문의 내용 확인과 답변")}
-            {readOnly(18, "보유 기간", "[확정 필요]")}
+            {readOnly(18, "보유 기간", "문의를 받은 날부터 6개월")}
             {readOnly(19, "동의 거부", "동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 문의를 받을 수 없습니다")}
             {label(20, "동의", "f-agree")}
             <div className="sq-in" style={at(20)}>

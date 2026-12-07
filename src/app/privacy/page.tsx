@@ -1,7 +1,113 @@
+import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { company } from "@/lib/site";
 
 export const metadata = pageMetadata("/privacy");
+
+// 개인정보 보호법 제30조가 정한 기재 사항의 순서를 따른다.
+// 보유 기간, 위탁과 국외 이전, 보호책임자, 시행일은 임시로 적은 값이다. 회사 확인 뒤 고친다.
+const sections: { title: string; body: ReactNode[] }[] = [
+  {
+    title: "1. 개인정보의 처리 목적",
+    body: [
+      "회사는 홈페이지의 문의서로 받은 개인정보를 문의 내용을 확인하고 답변하는 데에만 씁니다.",
+      "이 목적 밖의 용도로는 쓰지 않으며, 목적이 바뀌면 「개인정보 보호법」 제18조에 따라 따로 동의를 받는 등 필요한 조치를 합니다.",
+    ],
+  },
+  {
+    title: "2. 처리하는 개인정보의 항목",
+    body: [
+      "문의서에 적으신 이름, 회사, 이메일, 문의 내용을 처리합니다.",
+      "연락처와 양식 파일은 적거나 올리신 경우에만 처리합니다. 적지 않으셔도 문의하실 수 있습니다.",
+      "문의를 처리하는 과정에서 문의하신 일시와 회사가 답한 내용이 함께 기록됩니다.",
+      "회원 가입이 없으며, 주민등록번호 같은 고유식별정보와 민감정보는 받지 않습니다. 문의 내용과 양식 파일에 이런 정보나 다른 사람의 개인정보를 넣지 말아 주세요.",
+      "회사는 만 14세 미만 아동의 개인정보를 받지 않습니다.",
+    ],
+  },
+  {
+    title: "3. 개인정보의 처리와 보유 기간",
+    body: [
+      "개인정보는 수집할 때 동의받은 기간 동안만 보유합니다.",
+      "문의서로 받은 개인정보는 문의를 받은 날부터 6개월 동안 보유한 뒤 파기합니다.",
+      "다른 법령에 따라 보존해야 하는 경우에는 그 법령이 정한 기간 동안 보존합니다.",
+    ],
+  },
+  {
+    title: "4. 개인정보의 파기 절차와 방법",
+    body: [
+      "보유 기간이 지나거나 처리 목적을 이루어 개인정보가 필요 없게 되면 지체 없이 파기합니다.",
+      "전자 파일은 다시 살릴 수 없는 방법으로 지우고, 종이에 적힌 것은 분쇄하거나 소각합니다.",
+      "다른 법령에 따라 계속 보존해야 하는 개인정보는 다른 개인정보와 따로 떼어 보관합니다.",
+    ],
+  },
+  {
+    title: "5. 개인정보의 제3자 제공",
+    body: [
+      "회사는 개인정보를 제3자에게 제공하지 않습니다.",
+      "다만 정보주체가 동의했거나 법률에 특별한 규정이 있는 등 「개인정보 보호법」 제17조와 제18조에 해당하는 경우에는 제공할 수 있습니다.",
+    ],
+  },
+  {
+    title: "6. 개인정보 처리의 위탁과 국외 이전",
+    body: [
+      "회사는 개인정보 처리를 외부에 맡기지 않으며, 개인정보를 국외로 옮기지 않습니다.",
+      "처리를 맡기거나 국외로 옮기게 되면 받는 자와 맡기는 업무를 이 처리방침에 지체 없이 알립니다.",
+    ],
+  },
+  {
+    title: "7. 개인정보의 안전성 확보 조치",
+    body: [
+      "관리적 조치: 개인정보를 다루는 사람을 필요한 범위로 줄이고 교육합니다.",
+      "기술적 조치: 접근 권한을 관리하고, 전송 구간을 암호화하며, 보안 프로그램을 설치하고 갱신합니다.",
+      "물리적 조치: 개인정보를 보관하는 곳에 아무나 드나들지 못하게 합니다.",
+    ],
+  },
+  {
+    title: "8. 쿠키 등 자동 수집 장치",
+    body: [
+      "회사는 이 홈페이지에서 방문자를 알아보기 위한 쿠키를 쓰지 않습니다.",
+      "다만 「오시는 길」 화면에 놓인 지도는 Google이 제공하는 것으로, 그 화면을 열면 Google이 쿠키를 저장하고 접속 정보를 처리할 수 있습니다. 이 처리는 Google의 개인정보처리방침을 따릅니다.",
+      "쿠키는 쓰시는 웹 브라우저의 설정에서 막거나 지울 수 있습니다. 막더라도 이 홈페이지를 보시는 데에는 지장이 없으며, 지도가 보이지 않을 수 있습니다.",
+    ],
+  },
+  {
+    title: "9. 정보주체의 권리와 행사 방법",
+    body: [
+      "정보주체는 언제든지 회사에 자신의 개인정보를 열람, 정정, 삭제하거나 처리를 멈추어 달라고 요구할 수 있고, 한 동의를 거둘 수 있습니다.",
+      "요구는 아래 개인정보 보호책임자에게 서면, 전화, 이메일로 하실 수 있으며, 회사는 지체 없이 조치합니다.",
+      "법정대리인이나 위임받은 대리인을 통해서도 요구하실 수 있습니다. 이때는 위임장을 내셔야 합니다.",
+      "정정을 요구하신 개인정보는 정정을 마칠 때까지 쓰지 않습니다.",
+      "회사는 요구한 분이 본인이거나 정당한 대리인인지 확인합니다. 다른 법령이 수집 대상으로 정한 개인정보는 삭제를 요구하실 수 없고, 열람과 처리 정지 요구는 「개인정보 보호법」 제35조 제4항과 제37조 제2항에 따라 제한될 수 있습니다.",
+    ],
+  },
+  {
+    title: "10. 개인정보 보호책임자",
+    body: [
+      "회사는 개인정보 처리에 관한 일을 총괄하고, 관련한 불만 처리와 피해 구제를 위해 아래와 같이 개인정보 보호책임자를 둡니다.",
+      "담당: 개인정보 보호 담당",
+      `전화: ${company.phone}`,
+      "이메일: privacy@import.town",
+    ],
+  },
+  {
+    title: "11. 권익 침해에 대한 구제 방법",
+    body: [
+      "개인정보 침해로 상담이나 구제가 필요하시면 아래 기관에 문의하실 수 있습니다.",
+      "개인정보분쟁조정위원회: 국번 없이 1833-6972 (www.kopico.go.kr)",
+      "개인정보침해신고센터: 국번 없이 118 (privacy.kisa.or.kr)",
+      "대검찰청: 국번 없이 1301 (www.spo.go.kr)",
+      "경찰청: 국번 없이 182 (ecrm.police.go.kr)",
+    ],
+  },
+  {
+    title: "12. 개인정보처리방침의 변경",
+    body: [
+      "이 개인정보처리방침은 2026년 12월 7일부터 적용합니다.",
+      "내용을 더하거나 지우거나 고칠 때에는 시행 전에 이 화면에서 알립니다.",
+    ],
+  },
+];
 
 export default function PrivacyPage() {
   return (
@@ -10,41 +116,23 @@ export default function PrivacyPage() {
       <section className="page">
         <div className="wrap prose">
           <div className="page-head">
-            <p className="t-tail">초안, 사업자 정보 확정 뒤 작성</p>
             <h1 className="t-title">개인정보처리방침</h1>
+            <p className="t-body">
+              {company.legalName}(이하 「회사」)는 「개인정보 보호법」 제30조에 따라 정보주체의
+              개인정보를 보호하고 관련한 고충을 빠르게 처리하기 위해 아래와 같이
+              개인정보처리방침을 세워 공개합니다.
+            </p>
           </div>
-          <section className="blk">
-            <h2 className="t-name">수집하는 항목</h2>
-            <p className="t-body">이름, 회사, 이메일, 문의 내용</p>
-          </section>
-          <section className="blk">
-            <h2 className="t-name">이용 목적</h2>
-            <p className="t-body">문의 답변</p>
-          </section>
-          <section className="blk">
-            <h2 className="t-name">보관 기간</h2>
-            <p className="t-body">[확정 필요]</p>
-          </section>
-          <section className="blk">
-            <h2 className="t-name">제3자 제공과 처리 위탁</h2>
-            <p className="t-body">[확정 필요]</p>
-          </section>
-          <section className="blk">
-            <h2 className="t-name">파기 절차와 방법</h2>
-            <p className="t-body">[확정 필요]</p>
-          </section>
-          <section className="blk">
-            <h2 className="t-name">정보주체의 권리</h2>
-            <p className="t-body">[확정 필요]</p>
-          </section>
-          <section className="blk">
-            <h2 className="t-name">개인정보 보호책임자</h2>
-            <p className="t-body">[이름, 연락처]</p>
-          </section>
-          <section className="blk">
-            <h2 className="t-name">시행일</h2>
-            <p className="t-body">[날짜]</p>
-          </section>
+          {sections.map((section) => (
+            <section className="blk" key={section.title}>
+              <h2 className="t-name">{section.title}</h2>
+              {section.body.map((line, i) => (
+                <p className="t-body" key={i}>
+                  {line}
+                </p>
+              ))}
+            </section>
+          ))}
         </div>
       </section>
     </>
