@@ -1,0 +1,345 @@
+"use client";
+// 셀에 적는 문의서. 문의 화면(src/app/contact)에서 쓴다. 스타일은 src/styles/contact.css
+// Prism 화면처럼 표의 흰 칸에 문의를 적고, 위 줄의 「문의 보내기」로 보낸다.
+// 받는 곳이 아직 연결되지 않아, 다 채워도 보낸 척하지 않고 그렇다고 알린다.
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+  type SyntheticEvent,
+} from "react";
+import Link from "next/link";
+
+const kinds = [
+  { value: "product", label: "제품 문의", cell: "B3", hint: "쓰는 문서와 궁금한 점을 적어 주세요" },
+  { value: "support", label: "유지보수 지원", cell: "C3", hint: "쓰는 제품과 겪는 문제를 적어 주세요" },
+  { value: "etc", label: "기타", cell: "D3", hint: "문의할 내용을 적어 주세요" },
+] as const;
+type Kind = (typeof kinds)[number]["value"];
+
+const GUIDE = "흰 칸에 적고 문의 보내기를 눌러 주세요";
+const FILE_HINT = "엑셀, 한글 양식 파일";
+const LAST_ROW = 21;
+
+type Field = HTMLInputElement | HTMLTextAreaElement;
+const at = (row: number, span = 1): CSSProperties => ({
+  gridRow: span > 1 ? `${row + 1} / span ${span}` : row + 1,
+});
+
+export interface ContactSheetProps {
+  className?: string;
+  style?: CSSProperties;
+}
+
+export default function ContactSheet({ className, style }: ContactSheetProps) {
+  const [kind, setKind] = useState<Kind>("product");
+  const [fx, setFx] = useState({ cell: "B3", value: "제품 문의" });
+  const [note, setNote] = useState({ text: GUIDE, bad: false });
+  const [status, setStatus] = useState("준비");
+  const [fileName, setFileName] = useState("");
+  const [invalid, setInvalid] = useState("");
+  const [toast, setToast] = useState({ text: "", shown: false });
+  const form = useRef<HTMLFormElement>(null);
+  const file = useRef<HTMLInputElement>(null);
+  const bodyBase = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // 다른 화면에서 유형을 골라 들어온 때: /contact?type=support
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("type");
+    if (!want || want === "product") return;
+    form.current?.querySelector<HTMLInputElement>(`input[name="kind"][value="${CSS.escape(want)}"]`)?.click();
+  }, []);
+
+  const say = (text: string) => {
+    setToast({ text, shown: true });
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setToast({ text, shown: false }), 4000);
+  };
+
+  // 수식 줄: 지금 고른 칸의 주소와 내용
+  const show = (el: EventTarget | null) => {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+    const cell = el.dataset.cell;
+    if (!cell) return;
+    let value = el.value;
+    if (el instanceof HTMLInputElement) {
+      if (el.type === "radio") value = kinds.find((k) => k.value === el.value)?.label ?? "";
+      if (el.type === "checkbox") value = el.checked ? "동의함" : "";
+      if (el.type === "file") value = el.files?.[0]?.name ?? "";
+    }
+    setFx({ cell, value: value.replace(/\s+/g, " ") });
+  };
+
+  const onInput = (event: SyntheticEvent<HTMLFormElement>) => {
+    const el = event.target as Field;
+    if (el !== document.activeElement && el.type !== "file") return;
+    show(el);
+    setStatus("입력 중");
+    if (invalid && el.id === invalid) {
+      setInvalid("");
+      setNote({ text: GUIDE, bad: false });
+    }
+    if (el instanceof HTMLTextAreaElement) {
+      // 문의 내용이 길어지면 칸이 아래로 늘어난다
+      if (!bodyBase.current) bodyBase.current = el.parentElement?.clientHeight ?? 0;
+      el.style.height = "auto";
+      el.style.height = `${Math.max(el.scrollHeight, bodyBase.current)}px`;
+    }
+  };
+
+  const fail = (el: Field, text: string) => {
+    setInvalid(el.id);
+    setNote({ text, bad: true });
+    el.focus();
+  };
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setInvalid("");
+    const fields = [...event.currentTarget.querySelectorAll<Field>("[data-name]")];
+    const blank = fields.find((field) => !field.value.trim());
+    if (blank) return fail(blank, `${blank.dataset.name} 칸이 비어 있습니다`);
+    const mail = event.currentTarget.querySelector<HTMLInputElement>("#f-mail");
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) {
+      return fail(mail, "이메일 주소를 확인해 주세요");
+    }
+    const agree = event.currentTarget.querySelector<HTMLInputElement>("#f-agree");
+    if (agree && !agree.checked) return fail(agree, "개인정보 수집과 이용에 동의해 주세요");
+    setNote({ text: GUIDE, bad: false });
+    // TODO: 문의를 받을 곳(관리자 화면)이 정해지면 여기서 보낸다
+    say("문의를 받는 곳이 아직 연결되지 않았습니다");
+  };
+
+  const dropFile = () => {
+    if (!file.current) return;
+    file.current.value = "";
+    setFileName("");
+    setFx({ cell: "B8", value: "" });
+    file.current.focus();
+  };
+
+  const col = fx.cell.charAt(0);
+  const row = Number(fx.cell.slice(1));
+  const bad = (id: string) => (invalid === id ? true : undefined);
+  const rowHead = (n: number) => (
+    <div key={`r${n}`} className={n === row ? "g-row g-on" : "g-row"} aria-hidden="true" style={at(n)}>
+      {n}
+    </div>
+  );
+  const label = (n: number, text: string, htmlFor?: string, optional = false, span = 1) => {
+    const inner = (
+      <>
+        {text}
+        {optional && <i>선택</i>}
+      </>
+    );
+    return htmlFor ? (
+      <label className="g-head sq-lab" htmlFor={htmlFor} style={at(n, span)}>
+        {inner}
+      </label>
+    ) : (
+      <div className="g-head sq-lab" style={at(n, span)}>
+        {inner}
+      </div>
+    );
+  };
+  const readOnly = (n: number, name: string, text: ReactNode) => (
+    <>
+      {label(n, name)}
+      <div className="sq-in sq-ro" style={at(n)}>
+        <span className="sq-txt">{text}</span>
+      </div>
+    </>
+  );
+
+  return (
+    <>
+      <form
+        ref={form}
+        className={className ? `app sq-app ${className}` : "app sq-app"}
+        style={style}
+        onSubmit={onSubmit}
+        onFocus={(event) => show(event.target)}
+        onBlur={() => setStatus("준비")}
+        onInput={onInput}
+        onChange={(event) => show(event.target)}
+        noValidate
+      >
+        <div className="a-top">
+          <div className="a-brand">
+            <span className="a-logo">
+              <svg className="ic" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                <path d="M8 13h2" />
+                <path d="M14 13h2" />
+                <path d="M8 17h2" />
+                <path d="M14 17h2" />
+              </svg>
+            </span>
+            <b>워크스페이스 엔진</b>
+          </div>
+          <span className="a-sep" />
+          <span className="a-file">문의서.xlsx</span>
+          <span className="a-grow" />
+          <button className="a-btn a-main" type="submit">
+            <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+            문의 보내기
+          </button>
+        </div>
+        <div className="a-fx" aria-hidden="true">
+          <span className="a-addr">{fx.cell}</span>
+          <span className="a-fxm">fx</span>
+          <span className="a-val">{fx.value}</span>
+        </div>
+        <div className={note.bad ? "a-line sq-line bad" : "a-line sq-line"} role="status" aria-live="polite">
+          <span className="a-ok">
+            <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+          </span>
+          <span>{note.text}</span>
+        </div>
+        <div className="a-sheet">
+          <div className="a-grid sq-grid">
+            <div className="g-corner" aria-hidden="true" />
+            {["A", "B", "C", "D"].map((c) => (
+              <div key={c} className={c === col ? "g-col g-on" : "g-col"} aria-hidden="true">
+                {c}
+              </div>
+            ))}
+            {Array.from({ length: LAST_ROW }, (_, i) => rowHead(i + 1))}
+
+            <div className="sq-wide g-title" style={at(1)}>
+              문의서
+            </div>
+            <div className="sq-blank" style={at(2)} />
+
+            <div className="g-head sq-lab" id="l-kind" style={at(3)}>
+              문의 유형
+            </div>
+            <div className="sq-group" role="radiogroup" aria-labelledby="l-kind">
+              {kinds.map((k) => (
+                <label key={k.value} className="sq-pick" style={at(3)}>
+                  <input
+                    type="radio"
+                    name="kind"
+                    value={k.value}
+                    data-cell={k.cell}
+                    defaultChecked={k.value === "product"}
+                    onChange={() => setKind(k.value)}
+                  />
+                  <span>{k.label}</span>
+                </label>
+              ))}
+            </div>
+
+            {label(4, "회사", "f-org")}
+            <div className="sq-in" style={at(4)}>
+              <input id="f-org" name="org" autoComplete="organization" placeholder="회사 이름" maxLength={80} data-cell="B4" data-name="회사" aria-invalid={bad("f-org")} required />
+            </div>
+            {label(5, "이름", "f-name")}
+            <div className="sq-in" style={at(5)}>
+              <input id="f-name" name="name" autoComplete="name" placeholder="담당자 이름" maxLength={40} data-cell="B5" data-name="이름" aria-invalid={bad("f-name")} required />
+            </div>
+            {label(6, "이메일", "f-mail")}
+            <div className="sq-in" style={at(6)}>
+              <input id="f-mail" name="email" type="email" autoComplete="email" placeholder="답을 받을 이메일" maxLength={120} data-cell="B6" data-name="이메일" aria-invalid={bad("f-mail")} required />
+            </div>
+            {label(7, "연락처", "f-tel", true)}
+            <div className="sq-in" style={at(7)}>
+              <input id="f-tel" name="tel" type="tel" autoComplete="tel" placeholder="전화번호" maxLength={30} data-cell="B7" />
+            </div>
+            {label(8, "쓰는 양식", "f-file", true)}
+            <div className="sq-in" style={at(8)}>
+              <label className="sq-file">
+                <input
+                  ref={file}
+                  type="file"
+                  id="f-file"
+                  name="file"
+                  accept=".xlsx,.xls,.hwpx,.hwp,.pptx,.pdf,.csv"
+                  data-cell="B8"
+                  onChange={(event) => setFileName(event.target.files?.[0]?.name ?? "")}
+                />
+                <span className="sq-file-btn">파일 고르기</span>
+                <span className={fileName ? "sq-file-name has" : "sq-file-name"}>{fileName || FILE_HINT}</span>
+              </label>
+              {fileName && (
+                <button className="sq-file-x" type="button" onClick={dropFile}>
+                  빼기
+                </button>
+              )}
+            </div>
+            {label(9, "문의 내용", "f-body", false, 5)}
+            <div className="sq-in" style={at(9, 5)}>
+              <textarea
+                id="f-body"
+                name="body"
+                placeholder={kinds.find((k) => k.value === kind)?.hint}
+                maxLength={2000}
+                data-cell="B9"
+                data-name="문의 내용"
+                aria-invalid={bad("f-body")}
+                required
+              />
+            </div>
+            <div className="sq-blank" style={at(14)} />
+
+            <div className="sq-wide sq-sub" style={at(15)}>
+              개인정보 수집과 이용 안내
+            </div>
+            {readOnly(
+              16,
+              "수집 항목",
+              <>
+                이름, 회사, 이메일, 문의 내용
+                <br />
+                연락처와 양식 파일은 적거나 올리신 경우에만 수집합니다
+              </>,
+            )}
+            {readOnly(17, "이용 목적", "문의 내용 확인과 답변")}
+            {readOnly(18, "보유 기간", "[확정 필요]")}
+            {readOnly(19, "동의 거부", "동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 문의를 받을 수 없습니다")}
+            {label(20, "동의", "f-agree")}
+            <div className="sq-in" style={at(20)}>
+              <label className="sq-agree">
+                <input type="checkbox" id="f-agree" name="agree" data-cell="B20" aria-invalid={bad("f-agree")} required />
+                <span className="sq-box" aria-hidden="true">
+                  <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <span>개인정보 수집과 이용에 동의합니다 (필수)</span>
+              </label>
+              <Link className="sq-link" href="/privacy">
+                개인정보처리방침
+              </Link>
+            </div>
+            <div className="sq-blank" style={at(21)} />
+          </div>
+        </div>
+        <div className="sq-tabs" aria-hidden="true">
+          <span className="on">문의서</span>
+          <span className="a-grow" />
+          <span>{status}</span>
+          <span className="sq-zoom">100%</span>
+        </div>
+      </form>
+      <div className={toast.shown ? "toast in" : "toast"} role="status" aria-live="polite">
+        {toast.text}
+      </div>
+    </>
+  );
+}
