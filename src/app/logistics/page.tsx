@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import PrismFilm from "./PrismFilm";
+
+export const metadata: Metadata = {
+  title: "Prism 물류 재고 소개 영상 | 임포트(IMPORT)",
+  description:
+    "협력사에서 받은 재고 파일을 그대로 데이터셋으로 쓰고, 다음 달 파일이 오면 바뀐 칸만 반영하며, 값마다 출처가 남는 흐름을 보여 주는 영상입니다.",
+  alternates: { canonical: "/logistics" },
+  robots: { index: false, follow: true },
+};
+
+export default function LogisticsPage() {
+  return (
+    <section className="page">
+      <div className="wrap">
+        <div className="page-head">
+          <p className="t-tail">Prism</p>
+          <h1 className="t-title">물류 재고 관리</h1>
+          <p className="t-body">받은 파일 그대로, 다음 달엔 바뀐 칸만</p>
+        </div>
+        <PrismFilm />
+      </div>
+    </section>
+  );
+}

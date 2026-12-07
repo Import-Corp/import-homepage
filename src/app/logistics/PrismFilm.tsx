@@ -1,8 +1,8 @@
 "use client";
-// Prism 소개 영상(약 59초, 자막 + 나레이션). 라우트에서 <PrismFilm /> 하나만 놓으면 된다.
+// Prism 물류 재고 소개 영상(약 59초, 지금은 자막만). 같은 폴더 page.tsx 가 놓는다. 영상 코드는 _film/.
 // 영상은 섀도 DOM 안에서 그려져 홈페이지 스타일(Tailwind 초기화 등)과 서로 섞이지 않는다.
 // 영상 코드는 브라우저에서만 불러온다(서버 렌더링 때는 빈 상자).
-// 이 폴더는 workspace-engine 의 docs/film 에서 export-next.ts 로 만든 것이다. 손으로 고치지 말고 그쪽에서 고쳐 다시 내보낸다.
+// 이 파일과 _film/ 은 workspace-engine 의 docs/film 에서 export-next.ts 로 만든 것이다. 손으로 고치지 말고 그쪽에서 고쳐 다시 내보낸다.
 
 import { useEffect, useRef, type CSSProperties } from "react";
 
@@ -15,7 +15,7 @@ export interface PrismFilmProps {
   style?: CSSProperties;
 }
 
-type Entry = typeof import("./film/entry");
+type Entry = typeof import("./_film/entry");
 
 export default function PrismFilm({ theme = "light", voice = true, className, style }: PrismFilmProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,7 +28,7 @@ export default function PrismFilm({ theme = "light", voice = true, className, st
     const g = globalThis as { __PRISM_FILM_THEME__?: "light" | "dark" };
     g.__PRISM_FILM_THEME__ ??= theme;
 
-    import("./film/entry").then((m: Entry) => {
+    import("./_film/entry").then((m: Entry) => {
       if (cancelled) return;
       m.ensureFonts();
       const root = el.shadowRoot ?? el.attachShadow({ mode: "open" });
