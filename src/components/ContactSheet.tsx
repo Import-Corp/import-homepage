@@ -41,7 +41,8 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
   const [note, setNote] = useState({ text: GUIDE, bad: false });
   const [status, setStatus] = useState("준비");
   const [fileName, setFileName] = useState("");
-  const [invalid, setInvalid] = useState("");
+  // 칸 id → 그 칸이 막힌 이유. 이유는 칸 안에도 보인다
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [toast, setToast] = useState({ text: "", shown: false });
   const form = useRef<HTMLFormElement>(null);
   const file = useRef<HTMLInputElement>(null);
@@ -81,9 +82,12 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
     if (el !== document.activeElement && el.type !== "file") return;
     show(el);
     setStatus("입력 중");
-    if (invalid && el.id === invalid) {
-      setInvalid("");
-      setNote({ text: GUIDE, bad: false });
+    if (errors[el.id]) {
+      // 고치기 시작하면 그 칸의 표시를 지운다
+      const rest = { ...errors };
+      delete rest[el.id];
+      setErrors(rest);
+      if (!Object.keys(rest).length) setNote({ text: GUIDE, bad: false });
     }
     if (el instanceof HTMLTextAreaElement) {
       // 문의 내용이 길어지면 칸이 아래로 늘어난다
@@ -93,24 +97,50 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
     }
   };
 
-  const fail = (el: Field, text: string) => {
-    setInvalid(el.id);
-    setNote({ text, bad: true });
-    el.focus();
+  // 한 칸을 확인해 막힌 이유를 돌려준다. 괜찮으면 빈 글자
+  const check = (el: Field): string => {
+    const value = el.value.trim();
+    if (el.id === "f-agree") return (el as HTMLInputElement).checked ? "" : "동의가 필요합니다";
+    if (el.required && !value) return "비어 있습니다";
+    if (el.id === "f-mail" && !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(value)) {
+      return "이메일 주소를 확인해 주세요";
+    }
+    if (el.id === "f-tel" && value) {
+      const digits = value.replace(/\D/g, "").length;
+      if (!/^[\d+\-() ]+$/.test(value) || digits < 8 || digits > 15) return "전화번호를 확인해 주세요";
+    }
+    return "";
+  };
+
+  // 이메일과 연락처는 적고 칸을 벗어날 때 바로 확인한다
+  const onBlur = (event: SyntheticEvent<HTMLFormElement>) => {
+    setStatus("준비");
+    const el = event.target as Field;
+    if ((el.id !== "f-mail" && el.id !== "f-tel") || !el.value.trim()) return;
+    const why = check(el);
+    if (why) setErrors((now) => ({ ...now, [el.id]: why }));
   };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setInvalid("");
-    const fields = [...event.currentTarget.querySelectorAll<Field>("[data-name]")];
-    const blank = fields.find((field) => !field.value.trim());
-    if (blank) return fail(blank, `${blank.dataset.name} 칸이 비어 있습니다`);
-    const mail = event.currentTarget.querySelector<HTMLInputElement>("#f-mail");
-    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) {
-      return fail(mail, "이메일 주소를 확인해 주세요");
+    const fields = [...event.currentTarget.querySelectorAll<Field>("[data-check]")];
+    const found: Record<string, string> = {};
+    for (const field of fields) {
+      const why = check(field);
+      if (why) found[field.id] = why;
     }
-    const agree = event.currentTarget.querySelector<HTMLInputElement>("#f-agree");
-    if (agree && !agree.checked) return fail(agree, "개인정보 수집과 이용에 동의해 주세요");
+    setErrors(found);
+    const first = fields.find((field) => found[field.id]);
+    if (first) {
+      const more = Object.keys(found).length - 1;
+      const name = first.dataset.check;
+      setNote({
+        text: `${name} 칸: ${found[first.id]}${more ? ` (그 밖에 ${more}칸)` : ""}`,
+        bad: true,
+      });
+      first.focus();
+      return;
+    }
     setNote({ text: GUIDE, bad: false });
     // TODO: 문의를 받을 곳(관리자 화면)이 정해지면 여기서 보낸다
     say("문의를 받는 곳이 아직 연결되지 않았습니다");
@@ -126,7 +156,14 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
 
   const col = fx.cell.charAt(0);
   const row = Number(fx.cell.slice(1));
-  const bad = (id: string) => (invalid === id ? true : undefined);
+  const bad = (id: string) => (errors[id] ? true : undefined);
+  const why = (id: string) =>
+    errors[id] ? (
+      <span className="sq-why" id={`${id}-why`}>
+        {errors[id]}
+      </span>
+    ) : null;
+  const whyId = (id: string) => (errors[id] ? `${id}-why` : undefined);
   const rowHead = (n: number) => (
     <div key={`r${n}`} className={n === row ? "g-row g-on" : "g-row"} aria-hidden="true" style={at(n)}>
       {n}
@@ -166,7 +203,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
         style={style}
         onSubmit={onSubmit}
         onFocus={(event) => show(event.target)}
-        onBlur={() => setStatus("준비")}
+        onBlur={onBlur}
         onInput={onInput}
         onChange={(event) => show(event.target)}
         noValidate
@@ -247,19 +284,23 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
 
             {label(4, "회사", "f-org")}
             <div className="sq-in" style={at(4)}>
-              <input id="f-org" name="org" autoComplete="organization" placeholder="회사 이름" maxLength={80} data-cell="B4" data-name="회사" aria-invalid={bad("f-org")} required />
+              <input id="f-org" name="org" autoComplete="organization" placeholder="회사 이름" maxLength={80} data-cell="B4" data-check="회사" aria-invalid={bad("f-org")} aria-describedby={whyId("f-org")} required />
+              {why("f-org")}
             </div>
             {label(5, "이름", "f-name")}
             <div className="sq-in" style={at(5)}>
-              <input id="f-name" name="name" autoComplete="name" placeholder="담당자 이름" maxLength={40} data-cell="B5" data-name="이름" aria-invalid={bad("f-name")} required />
+              <input id="f-name" name="name" autoComplete="name" placeholder="담당자 이름" maxLength={40} data-cell="B5" data-check="이름" aria-invalid={bad("f-name")} aria-describedby={whyId("f-name")} required />
+              {why("f-name")}
             </div>
             {label(6, "이메일", "f-mail")}
             <div className="sq-in" style={at(6)}>
-              <input id="f-mail" name="email" type="email" autoComplete="email" placeholder="답을 받을 이메일" maxLength={120} data-cell="B6" data-name="이메일" aria-invalid={bad("f-mail")} required />
+              <input id="f-mail" name="email" type="email" autoComplete="email" placeholder="답을 받을 이메일" maxLength={120} data-cell="B6" data-check="이메일" aria-invalid={bad("f-mail")} aria-describedby={whyId("f-mail")} required />
+              {why("f-mail")}
             </div>
             {label(7, "연락처", "f-tel", true)}
             <div className="sq-in" style={at(7)}>
-              <input id="f-tel" name="tel" type="tel" autoComplete="tel" placeholder="전화번호" maxLength={30} data-cell="B7" />
+              <input id="f-tel" name="tel" type="tel" autoComplete="tel" placeholder="전화번호" maxLength={30} data-cell="B7" data-check="연락처" aria-invalid={bad("f-tel")} aria-describedby={whyId("f-tel")} />
+              {why("f-tel")}
             </div>
             {label(8, "쓰는 양식", "f-file", true)}
             <div className="sq-in" style={at(8)}>
@@ -290,10 +331,12 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
                 placeholder={kinds.find((k) => k.value === kind)?.hint}
                 maxLength={2000}
                 data-cell="B9"
-                data-name="문의 내용"
+                data-check="문의 내용"
                 aria-invalid={bad("f-body")}
+                aria-describedby={whyId("f-body")}
                 required
               />
+              {why("f-body")}
             </div>
             <div className="sq-blank" style={at(14)} />
 
@@ -315,7 +358,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
             {label(20, "동의", "f-agree")}
             <div className="sq-in" style={at(20)}>
               <label className="sq-agree">
-                <input type="checkbox" id="f-agree" name="agree" data-cell="B20" aria-invalid={bad("f-agree")} required />
+                <input type="checkbox" id="f-agree" name="agree" data-cell="B20" data-check="동의" aria-invalid={bad("f-agree")} aria-describedby={whyId("f-agree")} required />
                 <span className="sq-box" aria-hidden="true">
                   <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 6 9 17l-5-5" />
@@ -323,6 +366,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
                 </span>
                 <span>개인정보 수집과 이용에 동의합니다 (필수)</span>
               </label>
+              {why("f-agree")}
               <Link className="sq-link" href="/privacy">
                 개인정보처리방침
               </Link>
