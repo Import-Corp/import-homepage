@@ -1,7 +1,7 @@
 "use client";
 // 셀에 적는 문의서. 문의 화면(src/app/contact)에서 쓴다. 스타일은 src/styles/contact.css
 // Prism 화면처럼 표의 흰 칸에 문의를 적고, 위 줄의 「문의 보내기」로 보낸다.
-// 보낸 문의는 Prism 「임포트(주)」 문의함으로 간다(받는 곳 NEXT_PUBLIC_INQUIRY_URL). 숨은 칸 website 와 화면을 연 시각 t 로 봇을 거른다.
+// 보낸 문의는 Prism 「임포트(주)」 문의함으로 간다(받는 곳 NEXT_PUBLIC_INQUIRY_URL). 숨은 칸 contact_hp 와 화면을 연 뒤 지난 시간 t 로 봇을 거른다.
 
 import {
   useEffect,
@@ -155,7 +155,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
     setStatus("보내는 중");
     try {
       const data = new FormData(target);
-      data.set("t", String(opened.current));
+      data.set("t", String(Date.now() - opened.current)); // 화면을 연 뒤 지난 ms — 서버는 손님 시계와 견주지 않는다
       const res = await fetch(INQUIRY_URL, { method: "POST", body: data });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string };
       if (!res.ok || !json.ok) {
@@ -244,7 +244,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
         onChange={(event) => show(event.target)}
         noValidate
       >
-        <input className="sq-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
+        <input className="sq-trap" type="text" name="contact_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
         <div className="a-top">
           <div className="a-brand">
             <span className="a-logo">
