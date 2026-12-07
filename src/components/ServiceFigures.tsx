@@ -1,0 +1,480 @@
+import type { CSSProperties } from "react";
+
+export default function ServiceFigures() {
+  return (
+    <section className="figs" aria-label="해 드리는 일">
+      <figure className="fig rv" style={{ "--d": "0ms" } as CSSProperties}>
+        <svg viewBox="0 40 360 250" aria-hidden="true">
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 206.0)">
+            <rect
+              x="0"
+              y="14"
+              width="96"
+              height="64"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".55"
+              strokeWidth="1"
+              fill="none"
+              strokeDasharray="2 4"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 206.0)">
+            <rect
+              x="140"
+              y="0"
+              width="62"
+              height="62"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".55"
+              strokeWidth="1"
+              fill="none"
+              strokeDasharray="2 4"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 206.0)">
+            <rect
+              x="36"
+              y="128"
+              width="132"
+              height="50"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".55"
+              strokeWidth="1"
+              fill="none"
+              strokeDasharray="2 4"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 206.0)">
+            <rect
+              x="206"
+              y="112"
+              width="74"
+              height="92"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".55"
+              strokeWidth="1"
+              fill="none"
+              strokeDasharray="2 4"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <path
+            d="M92.7 136.2V210.2"
+            stroke="currentColor"
+            strokeOpacity=".55"
+            strokeWidth="1"
+            fill="none"
+            strokeDasharray="2 4"
+            vectorEffect="non-scaling-stroke"
+          />
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 137.0)">
+            <rect
+              x="0"
+              y="14"
+              width="96"
+              height="64"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 132.0)">
+            <rect
+              x="0"
+              y="14"
+              width="96"
+              height="64"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+            />
+          </g>
+          <path
+            d="M170.6 140.7V170.7"
+            stroke="currentColor"
+            strokeOpacity=".55"
+            strokeWidth="1"
+            fill="none"
+            strokeDasharray="2 4"
+            vectorEffect="non-scaling-stroke"
+          />
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 181.0)">
+            <rect
+              x="140"
+              y="0"
+              width="62"
+              height="62"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 176.0)">
+            <rect
+              x="140"
+              y="0"
+              width="62"
+              height="62"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+            />
+          </g>
+          <path
+            d="M184.3 136.0V236.0"
+            stroke="currentColor"
+            strokeOpacity=".55"
+            strokeWidth="1"
+            fill="none"
+            strokeDasharray="2 4"
+            vectorEffect="non-scaling-stroke"
+          />
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 111.0)">
+            <rect
+              x="36"
+              y="128"
+              width="132"
+              height="50"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 106.0)">
+            <rect
+              x="36"
+              y="128"
+              width="132"
+              height="50"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+            />
+          </g>
+          <path
+            d="M285.0 147.0V199.0"
+            stroke="currentColor"
+            strokeOpacity=".55"
+            strokeWidth="1"
+            fill="none"
+            strokeDasharray="2 4"
+            vectorEffect="non-scaling-stroke"
+          />
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 159.0)">
+            <rect
+              x="206"
+              y="112"
+              width="74"
+              height="92"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6957 -0.2752 0.5057 0.3793 36 154.0)">
+            <rect
+              x="206"
+              y="112"
+              width="74"
+              height="92"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+            />
+          </g>
+        </svg>
+        <figcaption>
+          <h3>들여옵니다</h3>
+          <p>흩어져 있는 새 기술 가운데 고객의 일에 쓸 것을 골라 가져옵니다</p>
+        </figcaption>
+      </figure>
+      <figure className="fig rv" style={{ "--d": "110ms" } as CSSProperties}>
+        <svg viewBox="0 40 360 250" aria-hidden="true">
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 222.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 216.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 198.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 192.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 174.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 168.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 150.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 144.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 126.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.6472 -0.2560 0.4704 0.3528 98.6 120.0)">
+            <rect
+              x="0"
+              y="0"
+              width="170"
+              height="112"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+            />
+          </g>
+        </svg>
+        <figcaption>
+          <h3>맞춥니다</h3>
+          <p>고객이 일하던 방식과 쓰던 양식에 맞게 다듬습니다</p>
+        </figcaption>
+      </figure>
+      <figure className="fig rv" style={{ "--d": "220ms" } as CSSProperties}>
+        <svg viewBox="0 40 360 250" aria-hidden="true">
+          <g transform="matrix(0.8090 -0.3200 0.5880 0.4410 42.0 194.0)">
+            <rect
+              width="220"
+              height="168"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <g transform="matrix(0.8090 -0.3200 0.5880 0.4410 42.0 186.0)">
+            <rect
+              width="220"
+              height="168"
+              rx="5"
+              stroke="currentColor"
+              strokeOpacity=".95"
+              strokeWidth="1.2"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+              style={{ fill: "#eef0f3", fillOpacity: ".08" }}
+            />
+            <path
+              d="M0 28H220M0 56H220M0 84H220M0 112H220M0 140H220M44 0V168M88 0V168M132 0V168M176 0V168"
+              stroke="currentColor"
+              strokeOpacity=".42"
+              strokeWidth="1"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              d="M8 14H30M52 14H76M96 14H118M8 42H26M8 70H32M8 98H24M8 126H30M140 42H164M184 70H208M52 126H74M140 154H166M184 14H206M96 154H116"
+              stroke="currentColor"
+              strokeOpacity=".5"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <rect
+              x="88"
+              y="84"
+              width="44"
+              height="28"
+              fill="#ffc000"
+              fillOpacity=".22"
+              stroke="#ffc000"
+              strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+          <path
+            d="M188.6 136.0V194.0"
+            stroke="currentColor"
+            strokeOpacity=".55"
+            strokeWidth="1"
+            fill="none"
+            strokeDasharray="2 4"
+            vectorEffect="non-scaling-stroke"
+          />
+          <g className="hover">
+            <g transform="matrix(0.8090 -0.3200 0.5880 0.4410 42.0 126.0)">
+              <rect
+                x="88"
+                y="84"
+                width="44"
+                height="28"
+                rx="5"
+                stroke="currentColor"
+                strokeOpacity=".42"
+                strokeWidth="1"
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+              />
+            </g>
+            <g transform="matrix(0.8090 -0.3200 0.5880 0.4410 42.0 122.0)">
+              <rect
+                x="88"
+                y="84"
+                width="44"
+                height="28"
+                rx="5"
+                stroke="currentColor"
+                strokeOpacity=".95"
+                strokeWidth="1.2"
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+                style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+              />
+            </g>
+          </g>
+        </svg>
+        <figcaption>
+          <h3>쉬워집니다</h3>
+          <p>늘 쓰던 문서 안에서, 하던 일이 더 쉬워집니다</p>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}

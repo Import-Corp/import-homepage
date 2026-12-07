@@ -1,1 +1,35 @@
 # Import Homepage
+
+(주)임포트 회사 홈페이지. Next.js(App Router), TypeScript.
+
+Node.js 20.9 이상이 필요하다.
+
+```bash
+npm install
+npm run dev
+```
+
+## 빌드와 실행
+
+```bash
+cp .env.example .env.local
+npm ci
+npm run build
+npm start
+```
+
+## 배포 전 설정
+
+`.env.example`의 값을 배포 환경에 넣고 **빌드한다.** 빌드할 때 HTML에 들어가므로, 값을 바꾸면 다시 빌드해야 한다.
+
+| 이름                       | 내용                                                            |
+| -------------------------- | --------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`     | 실제 주소. 대표 주소, 사이트맵, 공유 그림에 쓰인다. 없으면 빌드가 멈춘다 |
+| `GOOGLE_SITE_VERIFICATION` | 구글 서치 콘솔 확인 값                                          |
+| `NAVER_SITE_VERIFICATION`  | 네이버 서치어드바이저 확인 값                                   |
+
+배포한 뒤 두 곳에 `/sitemap.xml`을 제출한다.
+
+## 화면 제목과 설명
+
+`src/lib/site.ts`의 `pages`에서 고친다. 고객 사례는 예시, 개인정보처리방침은 초안이라 `noindex`로 검색에서 뺐다. 내용을 확정하면 `noindex`를 지운다.

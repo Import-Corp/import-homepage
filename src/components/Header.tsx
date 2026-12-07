@@ -1,133 +1,320 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
+
+type Item = {
+  label: string;
+  href: string;
+  panel?: { label: string; href: string; note: string }[];
+};
+
+const menu: Item[] = [
+  {
+    label: "서비스",
+    href: "/service",
+    panel: [
+      { label: "서비스 개요", href: "/service", note: "세 층으로 일하는 방식" },
+      { label: "Prism", href: "/prism", note: "엑셀 양식 그대로 쓰는 워크스페이스 엔진" },
+      { label: "도입 프로세스", href: "/process", note: "상담에서 유지보수까지" },
+    ],
+  },
+  { label: "고객 사례", href: "/cases" },
+  {
+    label: "회사",
+    href: "/company",
+    panel: [
+      { label: "회사 개요", href: "/company", note: "우리가 지키는 것" },
+      { label: "조직", href: "/org", note: "일을 끝까지 맡는 구조" },
+      { label: "오시는 길", href: "/location", note: "주소와 약도" },
+    ],
+  },
+  { label: "지원", href: "/contact" },
+];
+
+function Icon({
+  children,
+  size = 20,
+  className,
+}: {
+  children: ReactNode;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
 
 export default function Header() {
-  const t = useTranslations("nav");
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [currentLocale, setCurrentLocale] = useState(() => {
-    if (typeof window !== "undefined") {
-      const cookies = document.cookie.split("; ");
-      const localeCookie = cookies.find((c) => c.startsWith("locale="));
-      if (localeCookie) {
-        return localeCookie.split("=")[1];
-      }
-    }
-    return "ko";
-  });
-  const router = useRouter();
+  const pathname = usePathname();
+  const [panel, setPanel] = useState<string | null>(null);
+  const [dismissed, setDismissed] = useState(false);
+  const [sheet, setSheet] = useState<"closed" | "open" | "closing">("closed");
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const sheetBox = useRef<HTMLDivElement>(null);
+  const isCurrent = (item: Item) =>
+    item.panel
+      ? item.panel.some((sub) => sub.href === pathname)
+      : pathname === item.href || pathname.startsWith(item.href + "/");
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const toggleLocale = async () => {
-    const newLocale = currentLocale === "ko" ? "en" : "ko";
-    document.cookie = `locale=${newLocale}; path=/; max-age=31536000`;
-    setCurrentLocale(newLocale);
-    router.refresh();
+  const closeSheet = (restoreFocus = true) => {
+    setSheet((now) => (now === "open" ? "closing" : now));
+    if (restoreFocus) menuButton.current?.focus();
+  };
+  const leave = () => {
+    setPanel(null);
+    setDismissed(true);
+    closeSheet(false);
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   };
 
-  const navItems = [
-    { key: "home", href: "#home" },
-    { key: "about", href: "#about" },
-    { key: "services", href: "#services" },
-    { key: "history", href: "#history" },
-    { key: "team", href: "#team" },
-    { key: "contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    if (sheet === "closed") return;
+    if (sheet === "closing") {
+      const timer = setTimeout(() => setSheet("closed"), 170);
+      return () => clearTimeout(timer);
+    }
+    sheetBox.current?.getBoundingClientRect();
+    document.documentElement.classList.add("menu-open");
+    closeButton.current?.focus();
+    const wide = window.matchMedia("(min-width: 721px)");
+    const onWide = () => wide.matches && setSheet("closing");
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      wide.removeEventListener("change", onWide);
+    };
+  }, [sheet]);
+
+  useEffect(() => {
+    const onTouch = (event: globalThis.TouchEvent) => {
+      if (!(event.target as Element).closest?.(".nav-item")) setPanel(null);
+    };
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setPanel(null);
+      if (document.documentElement.classList.contains("menu-open")) {
+        setSheet("closing");
+        menuButton.current?.focus();
+      }
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active.closest(".nav-item")) active.blur();
+    };
+    const onBack = () => {
+      setPanel(null);
+      setSheet("closed");
+    };
+    const onSamePage = (event: globalThis.MouseEvent) => {
+      const link = (event.target as Element).closest?.("a");
+      if (event.ctrlKey || event.metaKey || event.shiftKey || !link || link.target) return;
+      if (link.origin === location.origin && link.pathname === location.pathname) {
+        window.scrollTo({ top: 0 });
+      }
+    };
+    document.addEventListener("click", onSamePage);
+    window.addEventListener("popstate", onBack);
+    document.addEventListener("touchstart", onTouch, { passive: true });
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onSamePage);
+      window.removeEventListener("popstate", onBack);
+      document.removeEventListener("touchstart", onTouch);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const openOnTouch = (event: TouchEvent, label: string) => {
+    if (panel === label) return;
+    event.preventDefault();
+    setDismissed(false);
+    setPanel(label);
+  };
+
+  const onSheetKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const stops = event.currentTarget.querySelectorAll<HTMLElement>("a, button");
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-navy shadow-lg py-3" : "bg-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link
-          href="#home"
-          className="text-2xl font-bold text-white tracking-tight"
-        >
-          IMPORT
-        </Link>
-
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <a
-              key={item.key}
-              href={item.href}
-              className="text-white/80 hover:text-white transition-colors text-sm font-medium"
-            >
-              {t(item.key)}
-            </a>
-          ))}
-          <button
-            onClick={toggleLocale}
-            className="ml-4 px-3 py-1.5 bg-blue rounded-full text-white text-sm font-medium hover:bg-blue/90 transition-colors"
-          >
-            {currentLocale === "ko" ? "EN" : "KO"}
-          </button>
-        </nav>
-
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-white"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            {isOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
+    <>
+      <header className="top">
+        <div className="wrap">
+          <Link href="/" aria-label="IMPORT 처음으로" onClick={leave}>
+            <img
+              className="logo"
+              src="/import-logo-dark.svg"
+              alt="IMPORT"
+              width={131}
+              height={30}
+            />
+          </Link>
+          <nav className="nav" aria-label="메뉴">
+            {menu.map((item) =>
+              item.panel ? (
+                <div
+                  key={item.label}
+                  className={["nav-item", panel === item.label && "open", dismissed && "dismissed"]
+                    .filter(Boolean)
+                    .join(" ")}
+                  onMouseEnter={() => setDismissed(false)}
+                  onFocus={() => setDismissed(false)}
+                >
+                  <Link
+                    className="nav-link"
+                    href={item.href}
+                    aria-haspopup="true"
+                    aria-current={isCurrent(item) || undefined}
+                    onClick={leave}
+                    onTouchEnd={(event) => openOnTouch(event, item.label)}
+                  >
+                    {item.label}
+                    <Icon className="nav-chev" size={14}>
+                      <path d="m6 9 6 6 6-6" />
+                    </Icon>
+                  </Link>
+                  <div className="nav-panel" style={{ "--cols": 3 } as CSSProperties}>
+                    {item.panel.map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        aria-current={sub.href === pathname ? "page" : undefined}
+                        onClick={leave}
+                      >
+                        <b>{sub.label}</b>
+                        <span>{sub.note}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={item.label}
+                  className="nav-link"
+                  href={item.href}
+                  aria-current={isCurrent(item) || undefined}
+                  onClick={leave}
+                >
+                  {item.label}
+                </Link>
+              ),
             )}
-          </svg>
-        </button>
-      </div>
-
-      {isOpen && (
-        <div className="md:hidden bg-navy absolute top-full left-0 right-0 shadow-lg">
-          <nav className="flex flex-col py-4">
-            {navItems.map((item) => (
-              <a
-                key={item.key}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="px-6 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-colors"
-              >
-                {t(item.key)}
-              </a>
-            ))}
-            <button
-              onClick={toggleLocale}
-              className="mx-6 mt-2 py-2 bg-blue rounded-full text-white text-sm font-medium"
-            >
-              {currentLocale === "ko" ? "English" : "한국어"}
-            </button>
           </nav>
+          <Link className="btn btn-line" href="/contact" onClick={leave}>
+            문의하기
+          </Link>
+          <button
+            ref={menuButton}
+            className="menu-btn"
+            type="button"
+            aria-label="메뉴 열기"
+            aria-expanded={sheet === "open"}
+            aria-controls="menu-sheet"
+            onClick={() => setSheet("open")}
+          >
+            <Icon>
+              <path d="M4 6h16" />
+              <path d="M4 12h16" />
+              <path d="M4 18h16" />
+            </Icon>
+          </button>
         </div>
-      )}
-    </header>
+      </header>
+      <div className="menu-veil" hidden={sheet === "closed"} onClick={() => closeSheet()} />
+      <div
+        ref={sheetBox}
+        className="menu-sheet"
+        id="menu-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="메뉴"
+        hidden={sheet === "closed"}
+        onKeyDown={onSheetKey}
+      >
+        <div className="menu-head">
+          <span className="menu-grip" aria-hidden="true" />
+          <button
+            ref={closeButton}
+            className="menu-close"
+            type="button"
+            aria-label="메뉴 닫기"
+            onClick={() => closeSheet()}
+          >
+            <Icon>
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </Icon>
+          </button>
+        </div>
+        <div className="menu-list">
+          {menu.map((item) => (
+            <div key={item.label} className="menu-group">
+              {item.panel ? (
+                <>
+                  <p className="menu-name">{item.label}</p>
+                  {item.panel.map((sub) => (
+                    <Link
+                      key={sub.href}
+                      className="menu-sub"
+                      href={sub.href}
+                      aria-current={sub.href === pathname ? "page" : undefined}
+                      onClick={leave}
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </>
+              ) : (
+                <Link
+                  className="menu-top"
+                  href={item.href}
+                  aria-current={isCurrent(item) || undefined}
+                  onClick={leave}
+                >
+                  {item.label}
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="menu-foot">
+          <Link className="btn btn-main" href="/contact" onClick={leave}>
+            문의하기
+          </Link>
+        </div>
+      </div>
+    </>
   );
 }
