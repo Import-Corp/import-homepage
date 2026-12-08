@@ -26,6 +26,7 @@ const FILE_HINT = "엑셀, 한글 양식 파일";
 const LAST_ROW = 21;
 const INQUIRY_URL = process.env.NEXT_PUBLIC_INQUIRY_URL || "https://workspace.import.town/api/inbox/inquiry";
 const SEND_FAIL = "보내지 못했습니다. 잠시 뒤 다시 보내 주세요";
+const sentText = (id: string) => (id ? `문의를 보냈습니다. 접수 번호 ${id} · 담당자가 이메일로 답드립니다` : "문의를 보냈습니다. 담당자가 이메일로 답드립니다");
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 const at = (row: number, span = 1): CSSProperties => ({
@@ -53,6 +54,8 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
   const opened = useRef(0);
   const busy = useRef(false);
   const [sending, setSending] = useState(false);
+  // 보낸 뒤: 접수 번호(받은 척하고 거른 때는 빈 글). null 이면 쓰는 중. 보낸 문의서는 적은 그대로 잠근다
+  const [sent, setSent] = useState<string | null>(null);
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => { opened.current = Date.now(); }, []);
 
@@ -164,13 +167,10 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
         setStatus("준비");
         return;
       }
-      target.reset();
-      setKind("product");
-      setFileName("");
-      setErrors({});
-      setFx({ cell: "B3", value: "제품 문의" });
-      setNote({ text: json.id ? `접수됐습니다. 접수 번호 ${json.id}` : "접수됐습니다", bad: false });
-      say(json.id ? `접수됐습니다. 접수 번호 ${json.id}` : "접수됐습니다");
+      // 칸을 비우지 않는다 — 보낸 문의서를 적은 그대로 잠가 「보냈다」가 화면에 남게(새 문의는 단추로)
+      setSent(json.id || "");
+      setNote({ text: sentText(json.id || ""), bad: false });
+      say(json.id ? `문의를 보냈습니다. 접수 번호 ${json.id}` : "문의를 보냈습니다");
       setStatus("보냄");
     } catch {
       setNote({ text: SEND_FAIL, bad: true });
@@ -180,6 +180,20 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
       busy.current = false;
       setSending(false);
     }
+  };
+
+  /** 새 문의 쓰기: 보낸 문의서를 비우고 처음으로 */
+  const restart = () => {
+    form.current?.reset();
+    setSent(null);
+    setKind("product");
+    setFileName("");
+    setErrors({});
+    setFx({ cell: "B3", value: "제품 문의" });
+    setNote({ text: GUIDE, bad: false });
+    setStatus("준비");
+    opened.current = Date.now();
+    requestAnimationFrame(() => form.current?.querySelector<HTMLInputElement>("#f-org")?.focus());
   };
 
   const dropFile = () => {
@@ -235,7 +249,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
     <>
       <form
         ref={form}
-        className={className ? `app sq-app ${className}` : "app sq-app"}
+        className={`app sq-app${sent !== null ? " sent" : ""}${className ? ` ${className}` : ""}`}
         style={style}
         onSubmit={onSubmit}
         onFocus={(event) => show(event.target)}
@@ -262,30 +276,47 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
           <span className="a-sep" />
           <span className="a-file">문의서.xlsx</span>
           <span className="a-grow" />
-          <button className="a-btn a-main" type="submit" disabled={sending} aria-busy={sending}>
+          {sent !== null ? (
+            <button key="restart" className="a-btn a-main" type="button" onClick={(e) => { e.preventDefault(); restart(); }}>
+              <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              새 문의 쓰기
+            </button>
+          ) : (
+          <button key="send" className="a-btn a-main" type="submit" disabled={sending} aria-busy={sending}>
             <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m22 2-7 20-4-9-9-4Z" />
               <path d="M22 2 11 13" />
             </svg>
             문의 보내기
           </button>
+          )}
         </div>
         <div className="a-fx" aria-hidden="true">
           <span className="a-addr">{fx.cell}</span>
           <span className="a-fxm">fx</span>
           <span className="a-val">{fx.value}</span>
         </div>
-        <div className={note.bad ? "a-line sq-line bad" : "a-line sq-line"} role="status" aria-live="polite">
+        <div className={note.bad ? "a-line sq-line bad" : sent !== null ? "a-line sq-line ok" : "a-line sq-line"} role="status" aria-live="polite">
           <span className="a-ok">
-            <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 16v-4" />
-              <path d="M12 8h.01" />
-            </svg>
+            {sent !== null ? (
+              <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            ) : (
+              <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+            )}
           </span>
           <span>{note.text}</span>
         </div>
-        <div className="a-sheet">
+        <div className="a-sheet" inert={sent !== null}>
           <div className="a-grid sq-grid">
             <div className="g-corner" aria-hidden="true" />
             {["A", "B", "C", "D"].map((c) => (

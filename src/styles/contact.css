@@ -11,6 +11,9 @@
 .sq-line { height: auto; min-height: 40px; padding: 8px 12px; font-size: 14px; color: var(--hand-ink); }
 .sq-line.bad { background: #fdf1e3; color: var(--warn-ink); }
 .sq-line.bad .a-ok { color: var(--warn); }
+/* 보낸 뒤: 확인 줄을 손 색으로 굵게, 적은 칸은 그대로 두고 잠금(새 문의 쓰기 단추로 다시) */
+.sq-line.ok { background: var(--hand-soft); color: var(--hand-ink); font-weight: 600; }
+.sq-app.sent .a-sheet { cursor: default; }
 .sq-app .a-sheet { height: auto; overflow: visible; }
 .sq-grid { width: 100%; background: var(--surface); grid-template-columns: 40px 124px repeat(3, minmax(0, 1fr)); grid-template-rows: 24px; grid-auto-rows: minmax(34px, auto); }
 .sq-grid > *, .sq-group > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
