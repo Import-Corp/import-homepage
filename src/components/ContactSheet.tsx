@@ -1,7 +1,7 @@
 "use client";
 // 셀에 적는 문의서. 문의 화면(src/app/contact)에서 쓴다. 스타일은 src/styles/contact.css
 // Prism 화면처럼 표의 흰 칸에 문의를 적고, 위 줄의 「문의 보내기」로 보낸다.
-// 받는 곳이 아직 연결되지 않아, 다 채워도 보낸 척하지 않고 그렇다고 알린다.
+// 보낸 문의는 Prism 「임포트(주)」 문의함으로 간다(받는 곳 NEXT_PUBLIC_INQUIRY_URL). 숨은 칸 contact_hp 와 화면을 연 뒤 지난 시간 t 로 봇을 거른다.
 
 import {
   useEffect,
@@ -24,6 +24,8 @@ type Kind = (typeof kinds)[number]["value"];
 const GUIDE = "흰 칸에 적고 문의 보내기를 눌러 주세요";
 const FILE_HINT = "엑셀, 한글 양식 파일";
 const LAST_ROW = 21;
+const INQUIRY_URL = process.env.NEXT_PUBLIC_INQUIRY_URL || "https://workspace.import.town/api/inbox/inquiry";
+const SEND_FAIL = "보내지 못했습니다. 잠시 뒤 다시 보내 주세요";
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 const at = (row: number, span = 1): CSSProperties => ({
@@ -48,7 +50,11 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
   const file = useRef<HTMLInputElement>(null);
   const bodyBase = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const opened = useRef(0);
+  const busy = useRef(false);
+  const [sending, setSending] = useState(false);
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => { opened.current = Date.now(); }, []);
 
   // 다른 화면에서 유형을 골라 들어온 때: /contact?type=support
   useEffect(() => {
@@ -121,9 +127,11 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
     if (why) setErrors((now) => ({ ...now, [el.id]: why }));
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const fields = [...event.currentTarget.querySelectorAll<Field>("[data-check]")];
+    if (busy.current) return;
+    const target = event.currentTarget;
+    const fields = [...target.querySelectorAll<Field>("[data-check]")];
     const found: Record<string, string> = {};
     for (const field of fields) {
       const why = check(field);
@@ -142,8 +150,36 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
       return;
     }
     setNote({ text: GUIDE, bad: false });
-    // TODO: 문의를 받을 곳(관리자 화면)이 정해지면 여기서 보낸다
-    say("문의를 받는 곳이 아직 연결되지 않았습니다");
+    busy.current = true;
+    setSending(true);
+    setStatus("보내는 중");
+    try {
+      const data = new FormData(target);
+      data.set("t", String(Date.now() - opened.current)); // 화면을 연 뒤 지난 ms — 서버는 손님 시계와 견주지 않는다
+      const res = await fetch(INQUIRY_URL, { method: "POST", body: data });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string };
+      if (!res.ok || !json.ok) {
+        setNote({ text: json.error || SEND_FAIL, bad: true });
+        say(json.error || SEND_FAIL);
+        setStatus("준비");
+        return;
+      }
+      target.reset();
+      setKind("product");
+      setFileName("");
+      setErrors({});
+      setFx({ cell: "B3", value: "제품 문의" });
+      setNote({ text: json.id ? `접수됐습니다. 접수 번호 ${json.id}` : "접수됐습니다", bad: false });
+      say(json.id ? `접수됐습니다. 접수 번호 ${json.id}` : "접수됐습니다");
+      setStatus("보냄");
+    } catch {
+      setNote({ text: SEND_FAIL, bad: true });
+      say(SEND_FAIL);
+      setStatus("준비");
+    } finally {
+      busy.current = false;
+      setSending(false);
+    }
   };
 
   const dropFile = () => {
@@ -208,6 +244,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
         onChange={(event) => show(event.target)}
         noValidate
       >
+        <input className="sq-trap" type="text" name="contact_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
         <div className="a-top">
           <div className="a-brand">
             <span className="a-logo">
@@ -225,7 +262,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
           <span className="a-sep" />
           <span className="a-file">문의서.xlsx</span>
           <span className="a-grow" />
-          <button className="a-btn a-main" type="submit">
+          <button className="a-btn a-main" type="submit" disabled={sending} aria-busy={sending}>
             <svg className="ic" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m22 2-7 20-4-9-9-4Z" />
               <path d="M22 2 11 13" />
@@ -353,7 +390,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
               </>,
             )}
             {readOnly(17, "이용 목적", "문의 내용 확인과 답변")}
-            {readOnly(18, "보유 기간", "문의를 받은 날부터 6개월")}
+            {readOnly(18, "보유 기간", "처리를 마친 날부터 1년")}
             {readOnly(19, "동의 거부", "동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 문의를 받을 수 없습니다")}
             {label(20, "동의", "f-agree")}
             <div className="sq-in" style={at(20)}>

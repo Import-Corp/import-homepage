@@ -27,6 +27,7 @@ npm start
 | `NEXT_PUBLIC_SITE_URL`     | 실제 주소. 대표 주소, 사이트맵, 공유 그림에 쓰인다. 없으면 Vercel에서는 프로젝트의 운영 주소를 쓰고, 다른 곳에서는 빌드가 멈춘다 |
 | `GOOGLE_SITE_VERIFICATION` | 구글 서치 콘솔 확인 값                                          |
 | `NAVER_SITE_VERIFICATION`  | 네이버 서치어드바이저 확인 값                                   |
+| `NEXT_PUBLIC_INQUIRY_URL`  | 문의서를 보낼 주소. 없으면 `https://workspace.import.town/api/inbox/inquiry`(Prism 문의함) |
 
 배포한 뒤 두 곳에 `/sitemap.xml`을 제출한다.
 
