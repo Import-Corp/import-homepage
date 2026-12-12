@@ -49,7 +49,7 @@ export default function FdePage() {
           </p>
           <img
             src="/art/work-group.webp"
-            alt="한 책상에 모인 네 사람의 손과 팔. 한 손은 펜으로 출력한 표를 짚고, 한 손은 노트북 위에 있다. 가운데 놓인 프리즘을 지난 빛이 옅은 초록빛으로 표와 노트북에 닿는다"
+            alt="한 책상에 모인 네 사람. 한 사람이 펜으로 출력한 표를 짚고, 다른 사람들은 서류와 노트북을 보며 함께 들여다본다. 가운데 놓인 프리즘을 지난 빛이 옅은 초록빛으로 표와 노트북에 닿는다"
             width={1536}
             height={864}
             fetchPriority="high"
