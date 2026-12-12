@@ -26,7 +26,6 @@ export default function PrismReel() {
   return (
     <video
       ref={ref}
-      className="cp-reel"
       src={VIDEO}
       poster={POSTER}
       controls
