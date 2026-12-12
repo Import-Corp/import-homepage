@@ -48,14 +48,15 @@ export default function FdePage() {
             흔히 FDE(Forward Deployed Engineer), 곧 현장에 들어가는 개발자라고 부릅니다
           </p>
           <img
-            src="/art/work-office.webp"
-            alt="옛 그림 속 사무실에서 사람들이 늘 하던 대로 일하고, 가운데 놓인 프리즘에서 나온 초록빛 선이 책상과 장부를 조용히 잇고 있는 모습"
+            src="/art/work-group.webp"
+            alt="옛 그림 속에서 여러 사람이 한 책상에 둘러앉아 장부를 짚어 보고, 프리즘이 장부 위에 띄운 초록빛 표를 함께 들여다보는 모습"
             width={1536}
             height={864}
             fetchPriority="high"
           />
-          <p className="ed-note" style={{ marginTop: 12, fontSize: 14 }}>
-            고객이 하던 일의 순서는 그대로 두고, 그 사이에 들어가 함께 일합니다
+          <p className="ed-cap">
+            고객과 개발자가 한 책상에 둘러앉아, 쓰던 장부를 짚어 가며 함께 만들고 써 봅니다. 하던
+            일의 순서는 그대로 두고, 그 사이에 들어가 함께 일합니다
           </p>
         </div>
       </section>

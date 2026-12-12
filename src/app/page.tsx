@@ -15,6 +15,70 @@ function More({ href, children }: { href: string; children: string }) {
   );
 }
 
+const troubles = [
+  "같은 숫자를 이 파일에서 저 파일로 다시 옮겨 적습니다",
+  "어느 파일이 최신인지, 이 숫자를 누가 언제 넣었는지 알기 어렵습니다",
+  "새 프로그램을 들여와도 익히기 어려워 다시 엑셀로 돌아갑니다",
+  "필요한 것을 설명했는데, 만들어진 것은 생각과 다릅니다",
+];
+
+const works: { name: string; body: string; href: string; icon: React.ReactNode }[] = [
+  {
+    name: "회사 프로그램 만들기",
+    body: "상담, 계약, 교육, 구매처럼 날마다 쓰는 프로그램을 새로 만들고, 쓰던 프로그램과 연결합니다",
+    href: "/development",
+    icon: (
+      <>
+        <rect x="14" y="20" width="68" height="48" rx="4" />
+        <path d="M14 32h68M26 44h20M26 54h32M36 76h24M48 68v8" />
+      </>
+    ),
+  },
+  {
+    name: "반복적인 일 줄이기",
+    body: "옮겨 적기, 맞춰 보기, 모아서 정리하기처럼 손으로 반복하던 일을 AI가 대신 하게 합니다",
+    href: "/service",
+    icon: (
+      <>
+        <path d="M30 34a22 22 0 0 1 38-6M66 62a22 22 0 0 1-38 6" />
+        <path d="M68 18v12H56M28 78V66h12" />
+        <circle cx="48" cy="48" r="6" />
+      </>
+    ),
+  },
+  {
+    name: "쓰던 문서 그대로 쓰기",
+    body: "우리 제품 Prism은 쓰던 엑셀 파일을 그대로 엽니다. 숫자가 어디서 왔고 언제 바뀌었는지가 자동으로 남습니다",
+    href: "/prism",
+    icon: (
+      <>
+        <rect x="18" y="16" width="60" height="64" rx="4" />
+        <path d="M18 32h60M18 48h60M18 64h60M38 16v64M58 16v64" />
+        <rect x="38" y="48" width="20" height="16" className="ed-ico-on" />
+      </>
+    ),
+  },
+  {
+    name: "만든 뒤에도 관리하기",
+    body: "다 만들었다고 떠나지 않습니다. 일이 바뀌면 프로그램도 따라 고치고, 문제가 생기면 바로 봅니다",
+    href: "/fde",
+    icon: (
+      <>
+        <path d="M48 14 76 26v20c0 18-12 30-28 36-16-6-28-18-28-36V26Z" />
+        <path d="m36 48 9 9 16-18" />
+      </>
+    ),
+  },
+];
+
+const flow = [
+  ["들어가서 봅니다", "일하는 자리 옆에서 무엇이 불편한지 찾습니다"],
+  ["작게 만들어 써 봅니다", "며칠 안에 써 볼 수 있는 것부터 만듭니다"],
+  ["보면서 고칩니다", "쓰는 모습을 보고 그 자리에서 고칩니다"],
+  ["넓히고 관리합니다", "옆의 일로 넓히고, 남아서 관리합니다"],
+  ["제품에 담습니다", "여러 곳에서 겪는 불편은 Prism에 담습니다"],
+];
+
 export default function HomePage() {
   return (
     <>
@@ -26,12 +90,58 @@ export default function HomePage() {
             반복적인 일을 AI로 줄입니다
           </p>
           <img
-            src="/art/work-desk.webp"
-            alt="옛 그림 속 사무원이 늘 하던 대로 장부를 쓰고, 책상 위 프리즘을 지난 빛이 초록빛 표로 떠올라 옆의 장부들과 이어진 모습"
+            src="/art/work-office.webp"
+            alt="옛 그림 속 사무실에서 여러 사람이 늘 하던 대로 장부를 쓰고, 가운데 놓인 프리즘에서 나온 초록빛 선과 표 화면이 책상과 장부를 모두 연결하고 있는 모습"
             width={1536}
             height={864}
             fetchPriority="high"
           />
+          <p className="ed-cap">
+            그림 속 사람들은 늘 하던 대로 장부를 씁니다. 달라진 것은 책상 가운데 놓인 프리즘
+            하나입니다. 흩어져 있던 장부가 서로 연결되고, 필요한 숫자가 눈앞에 바로 보입니다. 우리가
+            하려는 일이 이것입니다
+          </p>
+        </div>
+      </section>
+
+      <section className="ed" aria-labelledby="ed-why">
+        <div className="wrap">
+          <h2 id="ed-why">일하는 방식을 바꾸라는 말이 가장 어렵습니다</h2>
+          <div className="ed-body up">
+            <p>
+              새 프로그램을 들여오면 대개 일하는 방식부터 바꾸라고 합니다. 하지만 바쁜 사람에게 새로
+              배울 시간은 없습니다. 그래서 좋은 프로그램도 쓰이지 않고, 불편은 그대로 남습니다
+            </p>
+            <h3 className="ed-sub">이런 불편에서 시작합니다</h3>
+            <ul className="ed-points">
+              {troubles.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed" aria-labelledby="ed-do">
+        <div className="wrap">
+          <h2 id="ed-do">그래서 임포트는 이런 일을 합니다</h2>
+          <div className="ed-body up">
+            <p>
+              쓰던 문서와 일하던 순서는 그대로 둡니다. 그 위에 필요한 프로그램을 만들고, 반복적인
+              일은 AI에게 맡깁니다
+            </p>
+            <div className="ed-cards">
+              {works.map((work) => (
+                <Link key={work.name} href={work.href} className="ed-card">
+                  <h3>{work.name}</h3>
+                  <svg viewBox="0 0 96 96" width={96} height={96} fill="none" aria-hidden="true">
+                    {work.icon}
+                  </svg>
+                  <p>{work.body}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -46,12 +156,26 @@ export default function HomePage() {
             </p>
             <img
               src="/art/work-side.webp"
-              alt="옛 그림 속에서 한 사람은 장부를 쓰고, 다른 한 사람은 바로 옆에 앉아 프리즘을 들어 장부에 초록빛을 비추는 모습"
+              alt="옛 그림 속에서 한 사람은 장부를 쓰고, 다른 한 사람은 바로 옆에 앉아 프리즘을 들어 장부 위에 초록빛 표를 띄운 모습"
               width={1536}
               height={864}
               loading="lazy"
             />
-            <dl className="ed-rows ed-says" style={{ marginTop: 56 }}>
+            <p className="ed-cap">
+              장부를 쓰는 사람은 고객이고, 옆에 앉아 지켜보는 사람이 임포트의 개발자입니다
+            </p>
+            <h3 className="ed-sub">이런 순서로 일합니다</h3>
+            <ol className="ed-flow">
+              {flow.map(([name, body], index) => (
+                <li key={name}>
+                  <span>{index + 1}</span>
+                  <b>{name}</b>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ol>
+            <h3 className="ed-sub">약속하는 것</h3>
+            <dl className="ed-rows ed-says">
               <div>
                 <dt>해 달라는 것만 받아 적지 않습니다</dt>
                 <dd>일하는 모습을 보고 무엇이 불편한지 찾습니다</dd>
