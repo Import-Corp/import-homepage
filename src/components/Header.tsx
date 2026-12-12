@@ -20,25 +20,57 @@ type Item = {
 
 const menu: Item[] = [
   {
-    label: "서비스",
-    href: "/service",
-    panel: [
-      { label: "서비스 개요", href: "/service", note: "세 층으로 일하는 방식" },
-      { label: "Prism", href: "/prism", note: "엑셀 양식 그대로 쓰는 워크스페이스 엔진" },
-      { label: "도입 프로세스", href: "/process", note: "상담에서 유지보수까지" },
-    ],
-  },
-  { label: "고객 사례", href: "/cases" },
-  {
     label: "회사",
     href: "/company",
     panel: [
-      { label: "회사 개요", href: "/company", note: "우리가 지키는 것" },
+      { label: "회사 소개", href: "/company", note: "비전과 걸어온 길" },
       { label: "조직", href: "/org", note: "일을 끝까지 맡는 구조" },
       { label: "오시는 길", href: "/location", note: "주소와 약도" },
     ],
   },
-  { label: "지원", href: "/contact" },
+  {
+    label: "사업",
+    href: "/si",
+    panel: [
+      {
+        label: "시스템 통합",
+        href: "/si",
+        note: "금융, 공공, 제조의 업무 시스템",
+      },
+      {
+        label: "업무 자동화",
+        href: "/service",
+        note: "쓰던 문서 그대로, 세 층으로",
+      },
+      {
+        label: "도입 프로세스",
+        href: "/process",
+        note: "상담에서 유지보수까지",
+      },
+    ],
+  },
+  {
+    label: "제품",
+    href: "/prism",
+    panel: [
+      {
+        label: "Prism",
+        href: "/prism",
+        note: "엑셀 양식 그대로 쓰는 워크스페이스 엔진",
+      },
+      {
+        label: "물류 재고",
+        href: "/logistics",
+        note: "받은 파일 그대로, 바뀐 칸만 (영상)",
+      },
+      {
+        label: "이커머스 재고",
+        href: "/ecommerce",
+        note: "날짜를 바꾸면 따라 바뀌는 관리표 (영상)",
+      },
+    ],
+  },
+  { label: "수행 실적", href: "/projects" },
 ];
 
 function Icon({

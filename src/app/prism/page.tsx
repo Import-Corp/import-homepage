@@ -1,7 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata, prismJsonLd } from "@/lib/seo";
 import Link from "next/link";
-import PrismScreen from "@/components/PrismScreen";
+import ProductTour from "@/components/ProductTour";
 
 export const metadata = pageMetadata("/prism");
 
@@ -10,25 +10,34 @@ export default function PrismPage() {
     <>
       <JsonLd data={breadcrumbJsonLd("/prism")} />
       <JsonLd data={prismJsonLd} />
-      <section className="page">
+      <section className="hero2 pr-hero" aria-labelledby="prism-title">
         <div className="wrap">
-          <div className="page-head">
-            <nav className="subnav" aria-label="서비스 안의 화면">
-              <Link href="/service">서비스 개요</Link>{" "}
-              <Link href="/prism" aria-current="page">
-                Prism
-              </Link>{" "}
-              <Link href="/process">도입 프로세스</Link>
-            </nav>
-            <p className="t-tail">제품</p>
-            <h1 className="t-title">Prism</h1>
-            <p className="t-body">쓰는 순간, 문서가 회사 데이터가 됩니다</p>
+          <nav className="subnav" aria-label="제품 안의 화면">
+            <Link href="/prism" aria-current="page">
+              Prism
+            </Link>{" "}
+            <Link href="/logistics">물류 재고 영상</Link>{" "}
+            <Link href="/ecommerce">이커머스 재고 영상</Link>
+          </nav>
+          <p className="t-tail">제품</p>
+          <h1 className="t-hero" id="prism-title">
+            쓰는 순간, 문서가 <br />
+            <span className="hand">회사 데이터</span>가 됩니다
+          </h1>
+          <div className="hero2-sub">
+            <p className="t-body">
+              Prism. 하던 엑셀 양식 그대로 일하면, 그 일이 회사 데이터로 쌓입니다
+            </p>
+            <div className="hero2-act">
+              <Link className="btn btn-main" href="/contact">
+                도입 상담 받기
+              </Link>
+            </div>
           </div>
         </div>
-        <div className="shot-wrap">
-          <PrismScreen />
-          <p className="shot-note">연습 파일, 지어낸 값</p>
-        </div>
+        <ProductTour />
+      </section>
+      <section className="page pr-rest">
         <div className="wrap">
           <section className="blk">
             <h2 className="t-name">문서를 쓸 때마다 묻던 것들</h2>

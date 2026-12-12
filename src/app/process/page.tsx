@@ -11,8 +11,8 @@ export default function ProcessPage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <nav className="subnav" aria-label="서비스 안의 화면">
-              <Link href="/service">서비스 개요</Link> <Link href="/prism">Prism</Link>{" "}
+            <nav className="subnav" aria-label="사업 안의 화면">
+              <Link href="/si">시스템 통합</Link> <Link href="/service">업무 자동화</Link>{" "}
               <Link href="/process" aria-current="page">
                 도입 프로세스
               </Link>

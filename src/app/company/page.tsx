@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { facts, milestones, projects, years } from "@/data/projects";
 
 export const metadata = pageMetadata("/company");
 
@@ -12,13 +13,13 @@ export default function CompanyPage() {
         <div className="wrap">
           <nav className="subnav" aria-label="회사 안의 화면">
             <Link href="/company" aria-current="page">
-              회사 개요
+              회사 소개
             </Link>{" "}
             <Link href="/org">조직</Link> <Link href="/location">오시는 길</Link>
           </nav>
           <section className="co-sec co-two co-first">
             <div className="co-side">
-              <p className="t-tail">회사 개요</p>
+              <p className="t-tail">회사 소개</p>
               <h1 className="co-title">임포트 주식회사</h1>
               <p className="co-lead">
                 2023년 설립 이후 소개로 이어진 프로젝트를 맡으며 성장해 왔습니다.
@@ -46,7 +47,7 @@ export default function CompanyPage() {
               </div>
               <div>
                 <dt>구성원</dt>
-                <dd>11명</dd>
+                <dd>{facts.members}명</dd>
               </div>
               <div>
                 <dt>자격</dt>
@@ -62,54 +63,80 @@ export default function CompanyPage() {
           </section>
           <section className="co-sec co-two">
             <div className="co-side">
+              <h2 className="co-h2">우리가 하려는 일</h2>
+            </div>
+            <div className="co-vision">
+              <div>
+                <p className="t-tail">미션</p>
+                <p className="t-ask">새 기술을 고객이 하던 일 안으로 들여옵니다</p>
+                <p className="t-body">
+                  일하는 방식을 바꾸라고 하지 않습니다. 쓰던 문서와 하던 순서는 그대로 두고, 그
+                  안으로 새 기술을 가져옵니다
+                </p>
+              </div>
+              <div>
+                <p className="t-tail">비전</p>
+                <p className="t-ask">문서로 일하는 회사가, 일하던 그대로 데이터를 갖게 합니다</p>
+                <p className="t-body">
+                  현장의 업무 시스템을 만들며 배운 것을 제품으로 남깁니다. 쓰는 순간, 문서가 회사
+                  데이터가 됩니다
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="co-sec co-two">
+            <div className="co-side">
+              <h2 className="co-h2">숫자로 보는 임포트</h2>
+            </div>
+            <dl className="cp-stats co-stats">
+              <div>
+                <dt>설립</dt>
+                <dd>{facts.founded}</dd>
+              </div>
+              <div>
+                <dt>수행 프로젝트</dt>
+                <dd>
+                  {facts.projects}
+                  <small>건</small>
+                </dd>
+              </div>
+              <div>
+                <dt>함께한 기관과 기업</dt>
+                <dd>
+                  {facts.clients}
+                  <small>곳</small>
+                </dd>
+              </div>
+              <div>
+                <dt>구성원</dt>
+                <dd>
+                  {facts.members}
+                  <small>명</small>
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <section className="co-sec co-two">
+            <div className="co-side">
               <h2 className="co-h2">회사 연혁</h2>
             </div>
             <ol className="hs">
-              <li className="now">
-                <span className="co-year">2026</span>
-                <ul>
-                  <li>워크스페이스 엔진 Prism 출시</li>
-                  <li>IMM 자산운용사 AI 및 Admin 회계 시스템 개발 (겟스마트에이아이)</li>
-                  <li>소방안전원 시스템 유지보수</li>
-                  <li>에코비트 통합운영관리 시스템 용역 (겟스마트에이아이)</li>
-                  <li>삼성SDS LMS 개발 고도화 용역 (겟스마트에이아이)</li>
-                  <li>코리안리재보험 솔로몬시스템 고도화 용역</li>
-                  <li>에코비트 프로젝트 1, 2차 (겟스마트에이아이)</li>
-                </ul>
-              </li>
-              <li>
-                <span className="co-year">2025</span>
-                <ul>
-                  <li>{"Jeisys 메디칼 LMS & Webinars"}</li>
-                  <li>하나캐피탈 앱웹 접근성 강화 및 개선 사업</li>
-                  <li>KB손해보험 장기 GA TM 하이브리드 세일즈 시스템 구축</li>
-                  <li>{"소방안전원 교육관리 시스템 & 포탈 차세대 구축"}</li>
-                  <li>흥국생명 방카슈랑스 시스템 운영</li>
-                  <li>SK 온 MDM NPP(MRO) 고도화, PP 기준정보 내재화</li>
-                </ul>
-              </li>
-              <li>
-                <span className="co-year">2024</span>
-                <ul>
-                  <li>국가과학기술인력개발원 알파캠퍼스 시스템 고도화 사업</li>
-                  <li>SK 온 Infra 구매 프로세스 개선(Bi-on)</li>
-                  <li>삼성화재 TM 미러링 방식 전자청약 시스템 구축</li>
-                  <li>{"현대트랜시스 R&D 통합 관리 플랫폼 구축"}</li>
-                  <li>롯데손해보험 보이는 TM(TM Mirroring) 시스템 구축</li>
-                </ul>
-              </li>
-              <li>
-                <span className="co-year">2023</span>
-                <ul>
-                  <li>OCEAN-H 확산구축 및 BiOK 고도화</li>
-                  <li>㈜교원 N 구몬 앱 개발</li>
-                  <li>한국교직원공제회 모바일 APP 구축 및 홈페이지 개발</li>
-                  <li>신한은행 기업비대면 추가 DT 과제</li>
-                  <li>서울외국인주민지원센터 포탈 고도화 및 유지보수</li>
-                  <li>서울외국인주민지원센터 상담시스템 고도화 및 유지보수</li>
-                  <li>임포트 주식회사 법인 설립</li>
-                </ul>
-              </li>
+              {years.map((year, index) => (
+                <li key={year} className={index === 0 ? "now" : undefined}>
+                  <span className="co-year">{year}</span>
+                  <ul>
+                    {[
+                      ...(milestones[year]?.first ?? []),
+                      ...projects
+                        .filter((item) => item.year === year)
+                        .map((item) => (item.via ? `${item.title} (${item.via})` : item.title)),
+                      ...(milestones[year]?.last ?? []),
+                    ].map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
             </ol>
           </section>
         </div>

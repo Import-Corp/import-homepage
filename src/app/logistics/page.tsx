@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PrismFilm from "./PrismFilm";
 
 export const metadata: Metadata = {
@@ -14,6 +15,13 @@ export default function LogisticsPage() {
     <section className="page">
       <div className="wrap">
         <div className="page-head">
+          <nav className="subnav" aria-label="제품 안의 화면">
+            <Link href="/prism">Prism</Link>{" "}
+            <Link href="/logistics" aria-current="page">
+              물류 재고 영상
+            </Link>{" "}
+            <Link href="/ecommerce">이커머스 재고 영상</Link>{" "}
+          </nav>
           <p className="t-tail">Prism</p>
           <h1 className="t-title">물류 재고 관리</h1>
           <p className="t-body">받은 파일 그대로, 다음 달엔 바뀐 칸만</p>

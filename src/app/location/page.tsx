@@ -12,7 +12,7 @@ export default function LocationPage() {
       <section className="page co">
         <div className="wrap">
           <nav className="subnav" aria-label="회사 안의 화면">
-            <Link href="/company">회사 개요</Link> <Link href="/org">조직</Link>{" "}
+            <Link href="/company">회사 소개</Link> <Link href="/org">조직</Link>{" "}
             <Link href="/location" aria-current="page">
               오시는 길
             </Link>

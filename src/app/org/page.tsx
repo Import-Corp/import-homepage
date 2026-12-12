@@ -11,7 +11,7 @@ export default function OrganizationPage() {
       <section className="page co">
         <div className="wrap">
           <nav className="subnav" aria-label="회사 안의 화면">
-            <Link href="/company">회사 개요</Link>{" "}
+            <Link href="/company">회사 소개</Link>{" "}
             <Link href="/org" aria-current="page">
               조직
             </Link>{" "}

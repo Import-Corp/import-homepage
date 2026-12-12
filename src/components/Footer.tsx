@@ -9,17 +9,69 @@ const business = [
   ["연락처", company.phone],
 ];
 
+const columns = [
+  {
+    name: "회사",
+    links: [
+      ["회사 소개", "/company"],
+      ["조직", "/org"],
+      ["오시는 길", "/location"],
+    ],
+  },
+  {
+    name: "사업",
+    links: [
+      ["시스템 통합", "/si"],
+      ["업무 자동화", "/service"],
+      ["도입 프로세스", "/process"],
+    ],
+  },
+  {
+    name: "제품",
+    links: [
+      ["Prism", "/prism"],
+      ["물류 재고 영상", "/logistics"],
+      ["이커머스 재고 영상", "/ecommerce"],
+    ],
+  },
+  {
+    name: "더 보기",
+    links: [
+      ["수행 실적", "/projects"],
+      ["문의하기", "/contact"],
+      ["개인정보처리방침", "/privacy"],
+    ],
+  },
+];
+
 export default function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot foot2">
       <div className="wrap">
-        <img className="logo" src="/import-logo-dark.svg" alt="IMPORT" width={131} height={30} />
-        <nav className="foot-nav" aria-label="아래 메뉴">
-          <Link href="/service">서비스</Link>
-          <Link href="/cases">고객 사례</Link>
-          <Link href="/company">회사</Link>
-          <Link href="/contact">지원</Link>
-        </nav>
+        <div className="foot-top">
+          <div className="foot-brand">
+            <img
+              className="logo"
+              src="/import-logo-dark.svg"
+              alt="IMPORT"
+              width={131}
+              height={30}
+            />
+            <p>새 기술을, 하던 일 안으로</p>
+          </div>
+          <nav className="foot-cols" aria-label="아래 메뉴">
+            {columns.map((column) => (
+              <div key={column.name}>
+                <p className="foot-name">{column.name}</p>
+                {column.links.map(([label, href]) => (
+                  <Link key={href} href={href}>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </nav>
+        </div>
         <dl className="biz">
           {business.map(([label, value]) => (
             <div key={label}>
@@ -28,9 +80,7 @@ export default function Footer() {
             </div>
           ))}
         </dl>
-        <Link className="agree-link" href="/privacy">
-          개인정보처리방침
-        </Link>
+        <p className="foot-copy">© {company.englishName} Co., Ltd.</p>
       </div>
     </footer>
   );

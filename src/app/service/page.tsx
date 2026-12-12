@@ -15,13 +15,14 @@ export default function ServicePage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <nav className="subnav" aria-label="서비스 안의 화면">
+            <nav className="subnav" aria-label="사업 안의 화면">
+              <Link href="/si">시스템 통합</Link>{" "}
               <Link href="/service" aria-current="page">
-                서비스 개요
+                업무 자동화
               </Link>{" "}
-              <Link href="/prism">Prism</Link> <Link href="/process">도입 프로세스</Link>
+              <Link href="/process">도입 프로세스</Link>
             </nav>
-            <p className="t-tail">서비스</p>
+            <p className="t-tail">업무 자동화</p>
             <h1 className="t-title">일하는 방식을 바꾸라고 하지 않습니다</h1>
             <p className="t-body">
               쓰던 문서와 하던 순서는 그대로 두고, 그 안으로 새 기술을 들여옵니다
