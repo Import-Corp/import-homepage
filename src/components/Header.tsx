@@ -50,6 +50,15 @@ const menu: Item[] = [
     ],
   },
   {
+    label: "기술",
+    href: "/technology",
+    panel: [
+      { label: "핵심 기술", href: "/technology", note: "문서 일을 AI가 거들게 하는 여덟 가지" },
+      { label: "쓰임새", href: "/use-cases", note: "실제 일에서 쓰이는 모습 (Use Cases)" },
+      { label: "일하는 방식", href: "/fde", note: "고객 회사 안에서 함께 만듭니다 (FDE)" },
+    ],
+  },
+  {
     label: "제품",
     href: "/prism",
     panel: [

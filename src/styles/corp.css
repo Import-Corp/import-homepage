@@ -450,6 +450,7 @@
 }
 .pr-hero .t-hero {
   margin-top: 8px;
+  font-weight: 700;
 }
 .pr-rest {
   padding-top: 0;
@@ -502,4 +503,130 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+}
+
+/* 기술, 쓰임새, 일하는 방식 */
+.ed-hero .subnav {
+  margin-bottom: 40px;
+}
+.ed-hero p {
+  max-width: 860px;
+  line-height: 1.7;
+}
+.ed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ed-list > li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0 16px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--dk-line);
+}
+.ed-list > li:first-child {
+  padding-top: 0;
+}
+.ed-no {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 36px;
+  color: var(--dk-hand);
+  font-variant-numeric: tabular-nums;
+}
+.ed-list h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 36px;
+}
+.ed-list small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--dk-muted);
+}
+.ed-list p {
+  max-width: 680px;
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--dk-ink-2);
+}
+.ed-list .ed-eg {
+  margin-top: 14px;
+  padding-left: 16px;
+  border-left: 2px solid var(--dk-hand);
+  font-size: 16px;
+  color: var(--dk-muted);
+}
+.ed-tag {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 4px 10px;
+  border: 1px solid var(--dk-line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--dk-muted);
+}
+.ed-body > h3 {
+  margin-top: 56px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dk-hand);
+}
+.ed-body > h3:first-child,
+.ed-body > .ed-tag + h3 {
+  margin-top: 0;
+}
+.ed-body > h3 + p {
+  margin-top: 12px;
+}
+.ed-points {
+  max-width: 720px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ed-points li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--dk-line);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--dk-ink-2);
+}
+.ed-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ed-pair > div {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--dk-line);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.ed-pair > div:nth-child(odd) {
+  padding-right: 24px;
+  color: var(--dk-muted);
+}
+.ed-pair > .ed-pair-h {
+  padding-top: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dk-muted);
+}
+.ed-pair > .ed-pair-h:nth-child(even) {
+  color: var(--dk-hand);
+}
+@media (max-width: 720px) {
+  .ed-list > li {
+    grid-template-columns: 36px 1fr;
+    gap: 0 8px;
+  }
+  .ed-list h3 {
+    font-size: 20px;
+  }
+  .ed-pair > div {
+    font-size: 16px;
+  }
 }

@@ -27,6 +27,14 @@ const columns = [
     ],
   },
   {
+    name: "기술",
+    links: [
+      ["핵심 기술", "/technology"],
+      ["쓰임새", "/use-cases"],
+      ["일하는 방식", "/fde"],
+    ],
+  },
+  {
     name: "제품",
     links: [
       ["Prism", "/prism"],
