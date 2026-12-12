@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import SubNav from "@/components/SubNav";
 import PrismEcommerce from "./PrismEcommerce";
 
 export const metadata: Metadata = {
@@ -15,12 +15,7 @@ export default function EcommercePage() {
     <section className="page">
       <div className="wrap">
         <div className="page-head">
-          <nav className="subnav" aria-label="제품 안의 화면">
-            <Link href="/prism">Prism</Link> <Link href="/logistics">물류 재고 영상</Link>{" "}
-            <Link href="/ecommerce" aria-current="page">
-              이커머스 재고 영상
-            </Link>{" "}
-          </nav>
+          <SubNav group="prism" current="/ecommerce" />
           <p className="t-tail">Prism</p>
           <h1 className="t-title">이커머스 재고 관리</h1>
           <p className="t-body">

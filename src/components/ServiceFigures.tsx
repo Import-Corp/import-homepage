@@ -133,7 +133,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
               />
             </g>
           </g>
@@ -173,7 +173,7 @@ export default function ServiceFigures() {
                 strokeWidth="1"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -213,7 +213,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
               />
             </g>
           </g>
@@ -253,7 +253,7 @@ export default function ServiceFigures() {
                 strokeWidth="1"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -292,7 +292,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -323,7 +323,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -354,7 +354,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -385,7 +385,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -416,7 +416,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
               />
             </g>
           </g>
@@ -472,9 +472,9 @@ export default function ServiceFigures() {
               y="84"
               width="44"
               height="28"
-              fill="#ffc000"
+              fill="#34c672"
               fillOpacity=".22"
-              stroke="#ffc000"
+              stroke="#34c672"
               strokeWidth="1.6"
               vectorEffect="non-scaling-stroke"
             />
@@ -518,7 +518,7 @@ export default function ServiceFigures() {
                   strokeWidth="1.2"
                   fill="none"
                   vectorEffect="non-scaling-stroke"
-                  style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                  style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
                 />
               </g>
             </g>

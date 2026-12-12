@@ -1,3 +1,4 @@
+import { company } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import ContactSheet from "@/components/ContactSheet";
@@ -21,6 +22,9 @@ export default function ContactPage() {
               만들고 싶은 프로그램이나 지금 쓰는 엑셀 파일을 알려 주세요.
               <br />
               담당자가 직접 답해 드립니다
+            </p>
+            <p className="t-small ask-tel">
+              전화로 물어보셔도 됩니다. <a href={`tel:${company.phone}`}>{company.phone}</a>
             </p>
           </div>
           <ContactSheet />

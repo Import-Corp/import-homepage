@@ -9,7 +9,7 @@
   --dk-rim: rgba(255, 255, 255, 0.9);
   --dk-ink: #111318;
   --dk-ink-2: #454b55;
-  --dk-muted: #767c87;
+  --dk-muted: #6a707b;
   --dk-hand: #12804a;
   --r-8: 8px;
   --r-12: 12px;
@@ -140,9 +140,7 @@ a {
   right: 0;
   top: 0;
   height: var(--head);
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #ffffff;
   border-bottom: 1px solid var(--dk-line);
 }
 .top .wrap {
@@ -2625,7 +2623,7 @@ html:not(.js) .figs .rv {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
   gap: 16px;
-  align-items: end;
+  align-items: start;
   padding: 0 0 40px 34px;
   border-left: 1px solid var(--dk-line-strong);
 }
@@ -2636,7 +2634,7 @@ html:not(.js) .figs .rv {
   content: "";
   position: absolute;
   left: -7px;
-  bottom: 47px;
+  top: 7px;
   width: 13px;
   height: 13px;
   border-radius: 50%;
@@ -2645,7 +2643,7 @@ html:not(.js) .figs .rv {
   border: 2px solid var(--dk-ink-2);
 }
 .hs > li:last-child::before {
-  bottom: 11px;
+  top: 7px;
 }
 .hs > li.now::before {
   background: var(--dk-hand);
@@ -2673,7 +2671,7 @@ html:not(.js) .figs .rv {
   line-height: 27px;
   color: var(--dk-ink-2);
 }
-.hs ul li:last-child {
+.hs ul li:first-child {
   color: var(--dk-ink);
 }
 

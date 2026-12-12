@@ -630,3 +630,47 @@
     font-size: 16px;
   }
 }
+
+/* 홈의 제품 화면, 계약 기간, 문의 전화 */
+.ed-shot {
+  display: block;
+  margin-top: 48px;
+  border: 1px solid var(--dk-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ed-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pj-when {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--dk-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pj-when i {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(18, 128, 74, 0.1);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--dk-hand);
+}
+.ask-tel {
+  margin-top: 20px;
+}
+.ask-tel a {
+  color: var(--dk-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .pj-when {
+    margin-left: 0;
+    width: 100%;
+  }
+}

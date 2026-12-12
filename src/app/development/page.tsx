@@ -1,25 +1,27 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 import { projects, type Sector } from "@/data/projects";
 
 export const metadata = pageMetadata("/development");
 
-const fields: { sector: Sector; name: string; note: string }[] = [
+const fields: { sector: Sector; note: string }[] = [
   {
-    sector: "금융",
-    name: "금융",
+    sector: "금융·보험",
     note: "보험사가 전화로 상담하면서 고객과 같은 화면을 보고 가입까지 마치는 프로그램, 은행에서 보험을 파는 프로그램, 기업 고객이 지점에 가지 않고 은행 일을 보는 프로그램을 만들었습니다",
   },
   {
     sector: "공공",
-    name: "공공",
-    note: "공공기관의 홈페이지, 교육을 신청하고 관리하는 프로그램, 상담 프로그램을 새로 만들고 이어서 관리합니다",
+    note: "공공기관의 홈페이지와 모바일 앱, 교육을 신청하고 관리하는 프로그램, 상담 프로그램을 새로 만들고 이어서 관리합니다",
   },
   {
-    sector: "제조·기업",
-    name: "제조와 기업",
-    note: "품목이나 거래처처럼 회사 전체가 함께 쓰는 정보를 관리하는 프로그램, 구매와 연구개발을 관리하는 프로그램, 사내 교육 프로그램과 모바일 앱을 만들었습니다",
+    sector: "제조",
+    note: "품목이나 거래처처럼 회사 전체가 함께 쓰는 정보를 관리하는 프로그램, 구매와 연구개발을 관리하는 프로그램을 만들었습니다",
+  },
+  {
+    sector: "민간·IT",
+    note: "사내 교육 프로그램, 학습 앱, 시설 운영을 관리하는 프로그램을 만들었습니다",
   },
 ];
 
@@ -30,13 +32,7 @@ export default function DevelopmentPage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <nav className="subnav" aria-label="사업 안의 화면">
-              <Link href="/development" aria-current="page">
-                회사 프로그램 만들기
-              </Link>{" "}
-              <Link href="/service">반복적인 일 줄이기</Link>{" "}
-              <Link href="/process">시작하는 순서</Link>
-            </nav>
+            <SubNav group="work" current="/development" />
             <p className="t-tail">회사 프로그램 만들기</p>
             <h1 className="t-title">
               회사에서 쓰는 프로그램을 만들고, 만든 뒤에도 계속 관리합니다
@@ -75,7 +71,7 @@ export default function DevelopmentPage() {
           {fields.map((field) => (
             <section key={field.sector} className="blk si-field">
               <div className="si-head">
-                <h2 className="t-name">{field.name}</h2>
+                <h2 className="t-name">{field.sector}</h2>
                 <p className="t-body">{field.note}</p>
               </div>
               <ul className="si-list">
@@ -83,7 +79,7 @@ export default function DevelopmentPage() {
                   .filter((item) => item.sector === field.sector)
                   .map((item) => (
                     <li key={item.title}>
-                      <span>{item.year}</span>
+                      <span>{item.start}</span>
                       {item.title}
                     </li>
                   ))}

@@ -18,7 +18,8 @@ export default function ProjectsPage() {
               {facts.founded}년부터, 프로젝트 {facts.projects}건
             </h1>
             <p className="t-body">
-              한 번 함께 일한 고객이 다른 고객을 소개해 주어 여기까지 왔습니다
+              기관과 기업 {facts.clients}곳의 일을 했고, 그 가운데 {facts.repeat}곳은 일을 다시
+              맡겼습니다. 계약 기간은 2026년 12월 기준입니다
             </p>
           </div>
           <ProjectList />

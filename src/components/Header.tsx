@@ -29,54 +29,27 @@ const menu: Item[] = [
     ],
   },
   {
-    label: "사업",
-    href: "/development",
+    label: "하는 일",
+    href: "/fde",
     panel: [
+      { label: "일하는 방식", href: "/fde", note: "고객 회사 안에서 함께 만듭니다 (FDE)" },
       {
         label: "회사 프로그램 만들기",
         href: "/development",
-        note: "고객 회사 안에서 함께 만드는 프로그램",
+        note: "날마다 쓰는 프로그램을 만들고 관리",
       },
-      {
-        label: "반복적인 일 줄이기",
-        href: "/service",
-        note: "손으로 옮겨 적던 일을 AI가 대신",
-      },
-      {
-        label: "시작하는 순서",
-        href: "/process",
-        note: "첫 상담부터 쓰는 동안까지",
-      },
+      { label: "반복적인 일 줄이기", href: "/service", note: "손으로 옮겨 적던 일을 AI가 대신" },
+      { label: "활용 사례", href: "/use-cases", note: "실제 일에서 쓰이는 모습" },
     ],
   },
   {
-    label: "기술",
-    href: "/technology",
-    panel: [
-      { label: "핵심 기술", href: "/technology", note: "문서 일을 AI가 돕게 하는 여덟 가지" },
-      { label: "활용 사례", href: "/use-cases", note: "실제 일에서 쓰이는 모습 (Use Cases)" },
-      { label: "일하는 방식", href: "/fde", note: "고객 회사 안에서 함께 만듭니다 (FDE)" },
-    ],
-  },
-  {
-    label: "제품",
+    label: "Prism",
     href: "/prism",
     panel: [
-      {
-        label: "Prism",
-        href: "/prism",
-        note: "쓰던 엑셀 파일 그대로 쓰는 우리 제품",
-      },
-      {
-        label: "물류 재고",
-        href: "/logistics",
-        note: "받은 파일에서 바뀐 칸만 반영 (영상)",
-      },
-      {
-        label: "이커머스 재고",
-        href: "/ecommerce",
-        note: "날짜만 바꾸면 숫자가 따라 바뀜 (영상)",
-      },
+      { label: "Prism", href: "/prism", note: "쓰던 엑셀 파일 그대로 쓰는 우리 제품" },
+      { label: "핵심 기술", href: "/technology", note: "Prism에 담아 가는 여덟 가지" },
+      { label: "물류 재고", href: "/logistics", note: "받은 파일에서 바뀐 칸만 반영 (영상)" },
+      { label: "이커머스 재고", href: "/ecommerce", note: "날짜만 바꾸면 숫자가 따라 바뀜 (영상)" },
     ],
   },
   { label: "해 온 일", href: "/projects" },

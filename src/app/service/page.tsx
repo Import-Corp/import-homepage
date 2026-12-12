@@ -2,6 +2,7 @@ import LayerMotion from "@/components/LayerMotion";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 import ServiceFigures from "@/components/ServiceFigures";
 import ServiceLayers from "@/components/ServiceLayers";
 
@@ -15,13 +16,7 @@ export default function ServicePage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <nav className="subnav" aria-label="사업 안의 화면">
-              <Link href="/development">회사 프로그램 만들기</Link>{" "}
-              <Link href="/service" aria-current="page">
-                반복적인 일 줄이기
-              </Link>{" "}
-              <Link href="/process">시작하는 순서</Link>
-            </nav>
+            <SubNav group="work" current="/service" />
             <p className="t-tail">반복적인 일 줄이기</p>
             <h1 className="t-title">손으로 옮겨 적던 일을, AI가 대신하게 만듭니다</h1>
             <p className="t-body">

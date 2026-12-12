@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 
 export const metadata = pageMetadata("/use-cases");
 
@@ -80,13 +81,7 @@ export default function UseCasesPage() {
       <JsonLd data={breadcrumbJsonLd("/use-cases")} />
       <section className="ed-hero" aria-labelledby="uc-title">
         <div className="wrap">
-          <nav className="subnav" aria-label="기술 안의 화면">
-            <Link href="/technology">핵심 기술</Link>{" "}
-            <Link href="/use-cases" aria-current="page">
-              활용 사례
-            </Link>{" "}
-            <Link href="/fde">일하는 방식</Link>
-          </nav>
+          <SubNav group="work" current="/use-cases" />
           <h1 id="uc-title">이런 일에 씁니다</h1>
           <p>
             기술은 실제 일에 쓰일 때 뜻이 있습니다. 문서로 하는 일 세 가지를 골라, 무엇이 어려웠고

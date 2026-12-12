@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 
 export const metadata = pageMetadata("/fde");
 
@@ -40,12 +41,7 @@ export default function FdePage() {
       <JsonLd data={breadcrumbJsonLd("/fde")} />
       <section className="ed-hero" aria-labelledby="fde-title">
         <div className="wrap">
-          <nav className="subnav" aria-label="기술 안의 화면">
-            <Link href="/technology">핵심 기술</Link> <Link href="/use-cases">활용 사례</Link>{" "}
-            <Link href="/fde" aria-current="page">
-              일하는 방식
-            </Link>
-          </nav>
+          <SubNav group="work" current="/fde" />
           <h1 id="fde-title">고객이 일하는 곳에 들어가서 만듭니다</h1>
           <p>
             우리 개발자는 고객 회사 안에서 함께 일하며 프로그램을 만듭니다. 이렇게 일하는 개발자를

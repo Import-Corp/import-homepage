@@ -22,8 +22,8 @@ export default function CompanyPage() {
               <p className="t-tail">회사 소개</p>
               <h1 className="co-title">임포트 주식회사</h1>
               <p className="co-lead">
-                2023년에 세운 회사입니다. 한 번 함께 일한 고객이 다른 고객을 소개해 주어 여기까지
-                왔습니다.
+                2023년에 세운 회사입니다. 개발자가 고객 회사 안에 들어가 함께 일하며 프로그램을
+                만듭니다.
               </p>
               <p className="co-lead">
                 은행, 공공기관, 기업이 날마다 쓰는 프로그램을 만듭니다. 엑셀로 하던 일을 AI가
@@ -132,7 +132,10 @@ export default function CompanyPage() {
                       ...(milestones[year]?.first ?? []),
                       ...projects
                         .filter((item) => item.year === year)
-                        .map((item) => (item.via ? `${item.title} (${item.via})` : item.title)),
+                        .map(
+                          (item) =>
+                            `${Number(item.start.slice(5))}월 · ${item.title}${item.via ? ` (${item.via})` : ""}`,
+                        ),
                       ...(milestones[year]?.last ?? []),
                     ].map((line) => (
                       <li key={line}>{line}</li>

@@ -19,25 +19,19 @@ const columns = [
     ],
   },
   {
-    name: "사업",
+    name: "하는 일",
     links: [
+      ["일하는 방식", "/fde"],
       ["회사 프로그램 만들기", "/development"],
       ["반복적인 일 줄이기", "/service"],
-      ["시작하는 순서", "/process"],
-    ],
-  },
-  {
-    name: "기술",
-    links: [
-      ["핵심 기술", "/technology"],
       ["활용 사례", "/use-cases"],
-      ["일하는 방식", "/fde"],
     ],
   },
   {
-    name: "제품",
+    name: "Prism",
     links: [
       ["Prism", "/prism"],
+      ["핵심 기술", "/technology"],
       ["물류 재고 영상", "/logistics"],
       ["이커머스 재고 영상", "/ecommerce"],
     ],
@@ -65,7 +59,7 @@ export default function Footer() {
               width={131}
               height={30}
             />
-            <p>새 기술을, 하던 일 안으로</p>
+            <p>일하던 방식 그대로, 일은 더 쉽게</p>
           </div>
           <nav className="foot-cols" aria-label="아래 메뉴">
             {columns.map((column) => (

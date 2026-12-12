@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 
 export const metadata = pageMetadata("/technology");
 
@@ -72,12 +73,7 @@ export default function TechnologyPage() {
       <JsonLd data={breadcrumbJsonLd("/technology")} />
       <section className="ed-hero" aria-labelledby="tech-title">
         <div className="wrap">
-          <nav className="subnav" aria-label="기술 안의 화면">
-            <Link href="/technology" aria-current="page">
-              핵심 기술
-            </Link>{" "}
-            <Link href="/use-cases">활용 사례</Link> <Link href="/fde">일하는 방식</Link>
-          </nav>
+          <SubNav group="prism" current="/technology" />
           <h1 id="tech-title">문서로 하는 회사 일을, AI가 도울 수 있게</h1>
           <p>
             회사 일의 많은 부분은 문서를 쓰고 검토하는 일입니다. 그때 쌓이는 숫자와 판단한 이유를

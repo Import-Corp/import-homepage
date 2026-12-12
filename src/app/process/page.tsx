@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 
 export const metadata = pageMetadata("/process");
 
@@ -11,13 +12,7 @@ export default function ProcessPage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <nav className="subnav" aria-label="사업 안의 화면">
-              <Link href="/development">회사 프로그램 만들기</Link>{" "}
-              <Link href="/service">반복적인 일 줄이기</Link>{" "}
-              <Link href="/process" aria-current="page">
-                시작하는 순서
-              </Link>
-            </nav>
+            <SubNav group="work" />
             <p className="t-tail">시작하는 순서</p>
             <h1 className="t-title">일하던 방식 그대로 시작합니다</h1>
             <p className="t-body">새로 배울 것이 없습니다. 지금 쓰는 엑셀 파일 하나로 시작합니다</p>

@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata, prismJsonLd } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 import ProductTour from "@/components/ProductTour";
 
 export const metadata = pageMetadata("/prism");
@@ -12,13 +13,7 @@ export default function PrismPage() {
       <JsonLd data={prismJsonLd} />
       <section className="hero2 pr-hero" aria-labelledby="prism-title">
         <div className="wrap">
-          <nav className="subnav" aria-label="제품 안의 화면">
-            <Link href="/prism" aria-current="page">
-              Prism
-            </Link>{" "}
-            <Link href="/logistics">물류 재고 영상</Link>{" "}
-            <Link href="/ecommerce">이커머스 재고 영상</Link>
-          </nav>
+          <SubNav group="prism" current="/prism" />
           <p className="t-tail">제품</p>
           <h1 className="t-hero" id="prism-title">
             쓰는 순간, 문서가 <br />

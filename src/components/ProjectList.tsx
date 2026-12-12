@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { projects, sectors, years, type Sector } from "@/data/projects";
+import { isOngoing, period, projects, sectors, years, type Sector } from "@/data/projects";
 
 export default function ProjectList() {
   const [sector, setSector] = useState<Sector | null>(null);
@@ -35,6 +35,10 @@ export default function ProjectList() {
                     <span className="pj-sector">{item.sector}</span>
                     <b>{item.title}</b>
                     {item.via && <span className="pj-via">{item.via}</span>}
+                    <span className="pj-when">
+                      {period(item)}
+                      {isOngoing(item) && <i>진행 중</i>}
+                    </span>
                   </li>
                 ))}
               </ul>
