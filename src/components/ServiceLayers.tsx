@@ -9,8 +9,8 @@ export default function ServiceLayers() {
       >
         <defs>
           <radialGradient id="l3-pool">
-            <stop offset="0" stopColor="#1b1f26" />
-            <stop offset="1" stopColor="#0f1115" />
+            <stop offset="0" stopColor="#e9ecf0" />
+            <stop offset="1" stopColor="#ffffff" />
           </radialGradient>
           <filter id="l3-glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="8" />

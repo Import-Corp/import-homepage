@@ -207,7 +207,7 @@ export default function Header() {
           <Link href="/" aria-label="IMPORT 처음으로" onClick={leave}>
             <img
               className="logo"
-              src="/import-logo-dark.svg"
+              src="/import-logo-light.svg"
               alt="IMPORT"
               width={131}
               height={30}

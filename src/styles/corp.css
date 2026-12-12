@@ -135,10 +135,28 @@
   font-weight: 600;
   color: var(--dk-muted);
 }
+/* 맺는 띠와 푸터는 어두운 바탕 */
+.ed-cta,
+.foot2 {
+  --dk-bg: #0f1115;
+  --dk-line: rgba(255, 255, 255, 0.1);
+  --dk-line-strong: rgba(255, 255, 255, 0.28);
+  --dk-ink: #eef0f3;
+  --dk-ink-2: #b9bfc9;
+  --dk-muted: #8b919c;
+  --dk-hand: #34c672;
+  background: var(--dk-bg);
+  color: var(--dk-ink);
+}
+.foot2 {
+  border-top-color: var(--dk-line);
+}
 .ed-cta {
   margin-top: 0;
   padding: 0 0 136px;
-  background: var(--dk-well);
+}
+.ed-cta .btn-line:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 .ed-cta > .wrap::before {
   margin-bottom: 0;
