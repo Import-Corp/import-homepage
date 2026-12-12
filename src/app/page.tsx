@@ -26,52 +26,34 @@ const troubles = [
   "필요한 것을 설명했는데, 만들어진 것은 생각과 다릅니다",
 ];
 
-const works: { name: string; body: string; href: string; icon: React.ReactNode }[] = [
+const works: { name: string; body: string; href: string; img: string; alt: string }[] = [
   {
     name: "회사 프로그램 만들기",
     body: "상담, 계약, 교육, 구매처럼 날마다 쓰는 프로그램을 새로 만들고, 쓰던 프로그램과 연결합니다",
     href: "/development",
-    icon: (
-      <>
-        <rect x="14" y="20" width="68" height="48" rx="4" />
-        <path d="M14 32h68M26 44h20M26 54h32M36 76h24M48 68v8" />
-      </>
-    ),
+    img: "/art/svc-build.webp",
+    alt: "어깨 너머로 본 큰 모니터. 표와 입력 칸이 있는 회사 프로그램이 떠 있고, 옆에 손으로 그린 화면 그림이 놓여 있다",
   },
   {
     name: "반복적인 일 줄이기",
     body: "옮겨 적기, 맞춰 보기, 모아서 정리하기처럼 손으로 반복하던 일을 AI가 대신 하게 합니다",
     href: "/service",
-    icon: (
-      <>
-        <path d="M30 34a22 22 0 0 1 38-6M66 62a22 22 0 0 1-38 6" />
-        <path d="M68 18v12H56M28 78V66h12" />
-        <circle cx="48" cy="48" r="6" />
-      </>
-    ),
+    img: "/art/svc-repeat.webp",
+    alt: "위에서 내려다본 책상. 왼쪽에 쌓인 서류 더미에서 나온 초록빛이 프리즘을 지나 오른쪽 노트북의 정리된 표로 이어진다",
   },
   {
     name: "쓰던 문서 그대로 쓰기",
     body: "우리 제품 Prism은 쓰던 엑셀 파일을 그대로 엽니다. 숫자가 어디서 왔고 언제 바뀌었는지가 자동으로 남습니다",
     href: "/prism",
-    icon: (
-      <>
-        <rect x="18" y="16" width="60" height="64" rx="4" />
-        <path d="M18 32h60M18 48h60M18 64h60M38 16v64M58 16v64" />
-        <rect x="38" y="48" width="20" height="16" className="ed-ico-on" />
-      </>
-    ),
+    img: "/art/svc-doc.webp",
+    alt: "출력한 표 위에 놓인 프리즘. 초록빛이 종이의 칸과 뒤쪽 노트북 화면의 같은 칸을 잇는다",
   },
   {
     name: "만든 뒤에도 관리하기",
     body: "일이 바뀌면 프로그램도 따라 고치고, 문제가 생기면 바로 봅니다. 잘 쓰일 때까지 함께합니다",
     href: "/fde",
-    icon: (
-      <>
-        <path d="M48 14 76 26v20c0 18-12 30-28 36-16-6-28-18-28-36V26Z" />
-        <path d="m36 48 9 9 16-18" />
-      </>
-    ),
+    img: "/art/svc-care.webp",
+    alt: "해 질 녘의 사무실. 빈 책상들 너머 한 자리에 두 사람이 남아 모니터를 함께 보고 있다",
   },
 ];
 
@@ -155,10 +137,8 @@ export default function HomePage() {
             <div className="ed-cards">
               {works.map((work) => (
                 <Link key={work.name} href={work.href} className="ed-card">
+                  <img src={work.img} alt={work.alt} width={1200} height={800} loading="lazy" />
                   <h3>{work.name}</h3>
-                  <svg viewBox="0 0 96 96" width={96} height={96} fill="none" aria-hidden="true">
-                    {work.icon}
-                  </svg>
                   <p>{work.body}</p>
                 </Link>
               ))}

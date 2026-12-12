@@ -701,30 +701,28 @@
 .ed-card {
   display: flex;
   flex-direction: column;
-  padding: 28px;
+  padding: 0 0 28px;
   background: #f6f7f8;
   border-radius: 4px;
+  overflow: hidden;
   transition: background 0.2s;
+}
+.ed-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 .ed-card:hover {
   background: #eef0f2;
 }
 .ed-card h3 {
+  margin: 24px 28px 8px;
   font-size: 20px;
   font-weight: 600;
 }
-.ed-card svg {
-  margin: 40px auto;
-  stroke: var(--dk-ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.ed-card .ed-ico-on {
-  fill: #12804a;
-  stroke: #12804a;
-}
 .ed-card p {
+  margin: 0 28px;
   font-size: 15px;
   line-height: 1.7;
   color: var(--dk-ink-2);
