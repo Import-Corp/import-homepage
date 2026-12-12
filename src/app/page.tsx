@@ -114,13 +114,14 @@ export default function HomePage() {
           <p className="ed-with">{known.join(", ")} 등과 일했습니다</p>
           <img
             src="/art/work-office.webp"
-            alt="창밖으로 한강과 남산이 보이는 서울의 사무실. 책상에 출력한 표와 노트북, 유리 프리즘이 놓여 있고, 프리즘을 지난 빛이 초록빛으로 갈라져 표와 노트북 화면에 닿는다"
+            alt="창밖으로 한강과 남산이 보이는 서울의 사무실. 사람들이 모니터 앞에서 일하고, 서류를 들고 지나가고, 창가에서 이야기한다. 앞 책상의 프리즘을 지난 빛이 초록빛으로 갈라져 출력한 표와 노트북 화면에 닿는다"
             width={1536}
             height={864}
             fetchPriority="high"
           />
           <p className="ed-cap">
-            책상 위의 종이와 노트북은 그대로입니다. 달라진 것은 그 사이에 놓인 프리즘 하나입니다
+            사람들은 늘 하던 대로 종이와 노트북으로 일합니다. 달라진 것은 책상에 놓인 프리즘
+            하나입니다
           </p>
         </div>
       </section>
@@ -177,14 +178,12 @@ export default function HomePage() {
             </p>
             <img
               src="/art/work-side.webp"
-              alt="의자 두 개가 나란히 놓인 창가 책상. 펜으로 표시한 출력 표와 서류 더미, 노트북 사이에 프리즘이 놓여 있고, 프리즘을 지난 초록빛이 표와 노트북 화면을 잇는다"
+              alt="창가 책상에 나란히 앉은 두 사람. 한 사람은 출력한 표에 펜으로 표시하고, 옆 사람은 노트북을 만지며 함께 들여다본다. 앞에 놓인 프리즘을 지난 초록빛이 표와 노트북 화면을 잇는다"
               width={1536}
               height={864}
               loading="lazy"
             />
-            <p className="ed-cap">
-              고객의 책상에 의자를 하나 더 놓고, 쓰던 표를 같이 보며 만듭니다
-            </p>
+            <p className="ed-cap">고객 옆자리에 앉아, 쓰던 표를 같이 보며 만듭니다</p>
             <h3 className="ed-sub">이런 순서로 일합니다</h3>
             <ol className="ed-flow">
               {flow.map(([name, body], index) => (
