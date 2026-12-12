@@ -24,7 +24,9 @@ export default function LogisticsPage() {
           </nav>
           <p className="t-tail">Prism</p>
           <h1 className="t-title">물류 재고 관리</h1>
-          <p className="t-body">받은 파일 그대로, 다음 달엔 바뀐 칸만</p>
+          <p className="t-body">
+            협력 회사가 보낸 재고 파일을 그대로 올립니다. 다음 달 파일이 오면 바뀐 칸만 반영합니다
+          </p>
         </div>
         <PrismFilm />
       </div>

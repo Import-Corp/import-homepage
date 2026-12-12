@@ -22,11 +22,12 @@ export default function CompanyPage() {
               <p className="t-tail">회사 소개</p>
               <h1 className="co-title">임포트 주식회사</h1>
               <p className="co-lead">
-                2023년에 세운 뒤, 한 번 일한 고객의 소개로 다음 일을 맡으며 자라 왔습니다.
+                2023년에 세운 회사입니다. 한 번 함께 일한 고객이 다른 고객을 소개해 주어 여기까지
+                왔습니다.
               </p>
               <p className="co-lead">
-                금융과 공공 분야에서 쓰는 업무 프로그램을 만들고, 문서 일을 덜어 주는 제품을
-                만듭니다.
+                은행, 공공기관, 기업이 날마다 쓰는 프로그램을 만듭니다. 엑셀로 하던 일을 AI가 거들어
+                주는 제품 Prism도 만듭니다.
               </p>
             </div>
             <dl className="co-info">
@@ -47,7 +48,7 @@ export default function CompanyPage() {
                 <dd>시스템 통합, 소프트웨어 개발</dd>
               </div>
               <div>
-                <dt>구성원</dt>
+                <dt>직원</dt>
                 <dd>{facts.members}명</dd>
               </div>
               <div>
@@ -69,18 +70,19 @@ export default function CompanyPage() {
             <div className="co-vision">
               <div>
                 <p className="t-tail">지금 하는 일</p>
-                <p className="t-ask">새 기술을 고객이 하던 일 안으로 들여옵니다</p>
+                <p className="t-ask">하던 방식은 그대로 두고, 일을 더 쉽게 만듭니다</p>
                 <p className="t-body">
-                  일하는 방식을 바꾸라고 하지 않습니다. 쓰던 문서와 하던 순서는 그대로 두고, 그
-                  안으로 새 기술을 가져옵니다
+                  AI 같은 새 기술을 쓰려면 일하는 방식을 통째로 바꿔야 할 때가 많습니다. 우리는 쓰던
+                  엑셀 파일과 일하던 순서는 그대로 두고, 그 안에 새 기술을 넣어 드립니다
                 </p>
               </div>
               <div>
                 <p className="t-tail">가려는 곳</p>
-                <p className="t-ask">문서로 일하는 회사가, 일하던 그대로 데이터를 갖게 합니다</p>
+                <p className="t-ask">평소처럼 일하기만 해도, 회사의 기록이 쌓이게 합니다</p>
                 <p className="t-body">
-                  고객의 일터에서 프로그램을 만들며 배운 것을 제품으로 남깁니다. 쓰는 순간, 문서가
-                  회사 데이터가 됩니다
+                  많은 회사가 엑셀 파일로 일하지만, 그 안의 숫자는 파일 속에 흩어져 있습니다.
+                  평소처럼 칸을 채우면 그 내용이 회사 기록으로 모여서, 나중에 찾고 모아 보기 쉽게
+                  만들려 합니다
                 </p>
               </div>
             </div>
@@ -109,7 +111,7 @@ export default function CompanyPage() {
                 </dd>
               </div>
               <div>
-                <dt>구성원</dt>
+                <dt>직원</dt>
                 <dd>
                   {facts.members}
                   <small>명</small>

@@ -19,7 +19,10 @@ export default function OrganizationPage() {
           </nav>
           <section className="co-sec co-first">
             <h1 className="co-title">조직</h1>
-            <p className="co-lead">상담부터 개발, 연구까지 한 회사 안에서 합니다</p>
+            <p className="co-lead">
+              무엇이 필요한지 듣는 일부터 만드는 일, 새 기술을 연구하는 일까지 우리 직원이 직접
+              합니다
+            </p>
           </section>
           <section className="co-sec">
             <div

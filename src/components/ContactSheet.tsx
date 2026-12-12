@@ -15,14 +15,14 @@ import {
 import Link from "next/link";
 
 const kinds = [
-  { value: "product", label: "제품 문의", cell: "B3", hint: "쓰는 문서와 궁금한 점을 적어 주세요" },
+  { value: "product", label: "제품 문의", cell: "B3", hint: "어떤 일이 불편한지, 무엇이 궁금한지 적어 주세요" },
   { value: "support", label: "쓰는 중 도움", cell: "C3", hint: "쓰는 제품과 겪는 문제를 적어 주세요" },
   { value: "etc", label: "기타", cell: "D3", hint: "문의할 내용을 적어 주세요" },
 ] as const;
 type Kind = (typeof kinds)[number]["value"];
 
 const GUIDE = "흰 칸에 적고 문의 보내기를 눌러 주세요";
-const FILE_HINT = "엑셀, 한글 양식 파일";
+const FILE_HINT = "지금 쓰는 엑셀, 한글 파일";
 const LAST_ROW = 21;
 const INQUIRY_URL = process.env.NEXT_PUBLIC_INQUIRY_URL || "https://workspace.import.town/api/inbox/inquiry";
 const SEND_FAIL = "보내지 못했습니다. 잠시 뒤 다시 보내 주세요";
@@ -370,7 +370,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
               <input id="f-tel" name="tel" type="tel" autoComplete="tel" placeholder="전화번호" maxLength={30} data-cell="B7" data-check="연락처" aria-invalid={bad("f-tel")} aria-describedby={whyId("f-tel")} />
               {why("f-tel")}
             </div>
-            {label(8, "쓰는 양식", "f-file", true)}
+            {label(8, "쓰는 파일", "f-file", true)}
             <div className="sq-in" style={at(8)}>
               <label className="sq-file">
                 <input
@@ -417,7 +417,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
               <>
                 이름, 회사, 이메일, 문의 내용
                 <br />
-                연락처와 양식 파일은 적거나 올리신 경우에만 수집합니다
+                연락처와 파일은 적거나 올리신 경우에만 수집합니다
               </>,
             )}
             {readOnly(17, "이용 목적", "문의 내용 확인과 답변")}

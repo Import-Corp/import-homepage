@@ -23,10 +23,12 @@ export default function EcommercePage() {
           </nav>
           <p className="t-tail">Prism</p>
           <h1 className="t-title">이커머스 재고 관리</h1>
-          <p className="t-body">날짜가 바뀌면 관리표의 숫자가 따라 바뀝니다</p>
+          <p className="t-body">
+            쇼핑몰 재고 파일을 올려 두면, 날짜만 바꿔도 관리표의 숫자가 따라 바뀝니다
+          </p>
         </div>
         <PrismEcommerce />
-        <p className="shot-note">연습 파일, 지어낸 값</p>
+        <p className="shot-note">실제 제품 화면입니다. 보이는 숫자는 연습용으로 지어낸 것입니다</p>
       </div>
     </section>
   );

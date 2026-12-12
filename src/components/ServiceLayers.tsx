@@ -220,11 +220,11 @@ export default function ServiceLayers() {
           <span className="lyr-no">01</span>
           <div>
             <h2 className="lyr-name">
-              앱 <span>Apps</span>
+              도구 <span>Apps</span>
             </h2>
             <p className="lyr-line">필요한 순간, 필요한 도구를 꺼내 씁니다</p>
             <p className="lyr-sub">
-              기본 앱에 더해, 일에 필요한 도구를 골라 더할 수 있습니다
+              기본 도구에 더해, 일에 필요한 도구를 골라 더할 수 있습니다
             </p>
           </div>
         </li>
@@ -234,20 +234,20 @@ export default function ServiceLayers() {
             <h2 className="lyr-name">
               문서 <span>Workspace</span>
             </h2>
-            <p className="lyr-line">익숙한 엑셀 양식 그대로 사용합니다</p>
-            <p className="lyr-sub">일하던 환경 그대로 쓰고 살펴봅니다</p>
+            <p className="lyr-line">쓰던 엑셀 파일을 그대로 엽니다</p>
+            <p className="lyr-sub">늘 보던 화면에서 쓰고 확인합니다</p>
           </div>
         </li>
         <li data-l="3">
           <span className="lyr-no">03</span>
           <div>
             <h2 className="lyr-name">
-              회사 데이터 <span>Data</span>
+              회사 기록 <span>Data</span>
             </h2>
             <p className="lyr-line">
               일할수록 회사의 <b className="hand">업무 지도</b>가 완성됩니다
             </p>
-            <p className="lyr-sub">문서와 일에서 나온 데이터와 그 사이의 관계, 출처, 바뀐 기록이 쌓입니다</p>
+            <p className="lyr-sub">문서에 적은 숫자가 어디서 왔는지, 서로 어떻게 이어지는지, 언제 바뀌었는지가 쌓입니다</p>
           </div>
         </li>
       </ol>

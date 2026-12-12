@@ -23,9 +23,9 @@ const menu: Item[] = [
     label: "회사",
     href: "/company",
     panel: [
-      { label: "회사 소개", href: "/company", note: "하려는 일과 걸어온 길" },
-      { label: "조직", href: "/org", note: "일을 끝까지 맡는 구조" },
-      { label: "오시는 길", href: "/location", note: "주소와 약도" },
+      { label: "회사 소개", href: "/company", note: "어떤 회사이고 무엇을 해 왔는지" },
+      { label: "조직", href: "/org", note: "누가 어떤 일을 맡는지" },
+      { label: "오시는 길", href: "/location", note: "주소와 지도" },
     ],
   },
   {
@@ -33,19 +33,19 @@ const menu: Item[] = [
     href: "/si",
     panel: [
       {
-        label: "업무 시스템 개발",
+        label: "회사 프로그램 만들기",
         href: "/si",
-        note: "금융, 공공, 제조의 업무 프로그램",
+        note: "은행, 공공기관, 기업이 쓰는 프로그램",
       },
       {
-        label: "업무 자동화",
+        label: "되풀이하는 일 줄이기",
         href: "/service",
-        note: "쓰던 문서 그대로, 세 층으로",
+        note: "손으로 옮겨 적던 일을 AI가 대신",
       },
       {
-        label: "도입 순서",
+        label: "시작하는 순서",
         href: "/process",
-        note: "상담부터 쓰는 동안의 관리까지",
+        note: "첫 상담부터 쓰는 동안까지",
       },
     ],
   },
@@ -65,17 +65,17 @@ const menu: Item[] = [
       {
         label: "Prism",
         href: "/prism",
-        note: "엑셀 양식 그대로 쓰는 문서 도구",
+        note: "쓰던 엑셀 파일 그대로 쓰는 우리 제품",
       },
       {
         label: "물류 재고",
         href: "/logistics",
-        note: "받은 파일 그대로, 바뀐 칸만 (영상)",
+        note: "받은 파일에서 바뀐 칸만 반영 (영상)",
       },
       {
         label: "이커머스 재고",
         href: "/ecommerce",
-        note: "날짜를 바꾸면 따라 바뀌는 관리표 (영상)",
+        note: "날짜만 바꾸면 숫자가 따라 바뀜 (영상)",
       },
     ],
   },

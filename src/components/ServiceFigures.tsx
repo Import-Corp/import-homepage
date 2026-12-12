@@ -259,8 +259,8 @@ export default function ServiceFigures() {
           </g>
         </svg>
         <figcaption>
-          <h3>들여옵니다</h3>
-          <p>흩어져 있는 새 기술 가운데 고객의 일에 쓸 것을 골라 가져옵니다</p>
+          <h3>골라 옵니다</h3>
+          <p>수많은 새 기술 가운데 고객의 일에 정말 쓸모 있는 것만 골라 옵니다</p>
         </figcaption>
       </figure>
       <figure className="fig rv" style={{ "--d": "110ms" } as CSSProperties}>
@@ -423,7 +423,7 @@ export default function ServiceFigures() {
         </svg>
         <figcaption>
           <h3>맞춥니다</h3>
-          <p>고객이 일하던 방식과 쓰던 양식에 맞게 다듬습니다</p>
+          <p>고객이 일하던 순서와 쓰던 파일에 맞게 다듬습니다</p>
         </figcaption>
       </figure>
       <figure className="fig rv" style={{ "--d": "220ms" } as CSSProperties}>
@@ -526,7 +526,7 @@ export default function ServiceFigures() {
         </svg>
         <figcaption>
           <h3>쉬워집니다</h3>
-          <p>늘 쓰던 문서 안에서, 하던 일이 더 쉬워집니다</p>
+          <p>늘 쓰던 문서를 그대로 쓰는데, 하던 일이 더 쉬워집니다</p>
         </figcaption>
       </figure>
     </section>

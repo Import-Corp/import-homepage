@@ -17,7 +17,9 @@ export default function ProjectsPage() {
             <h1 className="t-title">
               {facts.founded}년부터, 프로젝트 {facts.projects}건
             </h1>
-            <p className="t-body">한 번 일한 고객의 소개로 다음 일을 맡으며 자라 왔습니다</p>
+            <p className="t-body">
+              한 번 함께 일한 고객이 다른 고객을 소개해 주어 여기까지 왔습니다
+            </p>
           </div>
           <ProjectList />
           <div className="btns pj-act">
@@ -25,7 +27,7 @@ export default function ProjectsPage() {
               문의하기
             </Link>{" "}
             <Link className="btn btn-line" href="/si">
-              업무 시스템 개발 보기
+              회사 프로그램 만들기 보기
             </Link>
           </div>
         </div>

@@ -19,7 +19,7 @@ const fields: { sector: Sector; name: string; note: string }[] = [
   {
     sector: "제조·기업",
     name: "제조와 기업",
-    note: "품목과 거래처처럼 회사의 기준이 되는 정보를 관리하는 프로그램, 구매와 연구개발을 관리하는 프로그램, 사내 교육 프로그램과 모바일 앱을 만들었습니다",
+    note: "품목이나 거래처처럼 회사 전체가 함께 쓰는 정보를 관리하는 프로그램, 구매와 연구개발을 관리하는 프로그램, 사내 교육 프로그램과 모바일 앱을 만들었습니다",
   },
 ];
 
@@ -32,15 +32,17 @@ export default function SiPage() {
           <div className="page-head">
             <nav className="subnav" aria-label="사업 안의 화면">
               <Link href="/si" aria-current="page">
-                업무 시스템 개발
+                회사 프로그램 만들기
               </Link>{" "}
-              <Link href="/service">업무 자동화</Link> <Link href="/process">도입 순서</Link>
+              <Link href="/service">되풀이하는 일 줄이기</Link>{" "}
+              <Link href="/process">시작하는 순서</Link>
             </nav>
-            <p className="t-tail">업무 시스템 개발</p>
-            <h1 className="t-title">회사에서 쓰는 프로그램을 만들고, 끝까지 맡습니다</h1>
+            <p className="t-tail">회사 프로그램 만들기</p>
+            <h1 className="t-title">회사에서 쓰는 프로그램을 만들고, 만든 뒤에도 돌봅니다</h1>
             <p className="t-body">
-              2023년부터 금융, 공공, 제조 분야에서 {projects.length}건을 맡았습니다. 흔히 시스템
-              통합(SI)이라고 부르는 일입니다
+              보험 상담 화면이나 회사의 구매 관리처럼, 회사마다 필요한 프로그램을 주문받아 만드는
+              일입니다. 흔히 시스템 통합(SI)이라고 부릅니다. 2023년부터 {projects.length}건을
+              맡았습니다
             </p>
           </div>
           <section className="blk">
@@ -54,17 +56,17 @@ export default function SiPage() {
               <article className="pan">
                 <span className="t-num hand">02</span>
                 <h3 className="t-name">더 좋게 고치기</h3>
-                <p className="t-small">쓰고 있는 프로그램에 새 기능을 더합니다</p>
+                <p className="t-small">지금 쓰는 프로그램에 필요한 기능을 더합니다</p>
               </article>
               <article className="pan">
                 <span className="t-num hand">03</span>
                 <h3 className="t-name">맡아서 돌보기</h3>
-                <p className="t-small">만든 뒤에도 남아 살피고 고칩니다</p>
+                <p className="t-small">만든 뒤에도 문제없이 돌아가는지 살피고 고칩니다</p>
               </article>
               <article className="pan">
                 <span className="t-num hand">04</span>
                 <h3 className="t-name">모바일 앱과 웹</h3>
-                <p className="t-small">앱과 홈페이지를 만들고, 누구나 쓰기 쉽게 고칩니다</p>
+                <p className="t-small">휴대폰 앱과 홈페이지를 만들고, 누구나 쓰기 쉽게 고칩니다</p>
               </article>
             </div>
           </section>
