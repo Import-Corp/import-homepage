@@ -27,7 +27,7 @@ export default function HomePage() {
           </p>
           <img
             src="/art/hero.webp"
-            alt="밖에서 흘러 들어온 가는 실과 구슬이, 그대로 놓인 표 문서의 칸마다 내려앉는 모습"
+            alt="밖에서 흘러 들어온 데이터 줄기가 표 화면의 칸마다 이어지고, 닿은 칸이 초록으로 켜진 모습"
             width={1536}
             height={864}
             fetchPriority="high"
@@ -46,9 +46,9 @@ export default function HomePage() {
             </p>
             <img
               src="/art/name.webp"
-              alt="그대로 놓인 표 문서의 칸에서 실이 올라와, 구슬들이 서로 이어진 그물을 이룬 모습"
+              alt="표 화면의 칸에서 선이 올라와, 위에 떠 있는 점과 카드가 서로 이어진 모습"
               width={1400}
-              height={1068}
+              height={933}
               loading="lazy"
             />
             <p className="ed-note">문서는 그대로 두고, 칸에 적힌 값들이 서로 이어집니다</p>
@@ -67,7 +67,7 @@ export default function HomePage() {
             </p>
             <img
               src="/art/si.webp"
-              alt="아래부터 돌 받침, 점과 선이 이어진 유리판, 표 문서, 구슬이 놓인 유리판이 차례로 떠 있고 가는 실이 층 사이를 잇는 모습"
+              alt="아래부터 시스템 판, 점과 선이 이어진 판, 표 화면, AI 도우미가 놓인 판이 차례로 떠 있고 선이 층 사이를 잇는 모습"
               width={1400}
               height={788}
               loading="lazy"
