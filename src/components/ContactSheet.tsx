@@ -16,7 +16,7 @@ import Link from "next/link";
 
 const kinds = [
   { value: "product", label: "제품 문의", cell: "B3", hint: "쓰는 문서와 궁금한 점을 적어 주세요" },
-  { value: "support", label: "유지보수 지원", cell: "C3", hint: "쓰는 제품과 겪는 문제를 적어 주세요" },
+  { value: "support", label: "쓰는 중 도움", cell: "C3", hint: "쓰는 제품과 겪는 문제를 적어 주세요" },
   { value: "etc", label: "기타", cell: "D3", hint: "문의할 내용을 적어 주세요" },
 ] as const;
 type Kind = (typeof kinds)[number]["value"];

@@ -21,9 +21,9 @@ const columns = [
   {
     name: "사업",
     links: [
-      ["시스템 통합", "/si"],
+      ["업무 시스템 개발", "/si"],
       ["업무 자동화", "/service"],
-      ["도입 프로세스", "/process"],
+      ["도입 순서", "/process"],
     ],
   },
   {
@@ -37,7 +37,7 @@ const columns = [
   {
     name: "더 보기",
     links: [
-      ["수행 실적", "/projects"],
+      ["해 온 일", "/projects"],
       ["문의하기", "/contact"],
       ["개인정보처리방침", "/privacy"],
     ],

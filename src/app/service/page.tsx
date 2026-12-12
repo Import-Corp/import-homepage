@@ -16,11 +16,11 @@ export default function ServicePage() {
         <div className="wrap">
           <div className="page-head">
             <nav className="subnav" aria-label="사업 안의 화면">
-              <Link href="/si">시스템 통합</Link>{" "}
+              <Link href="/si">업무 시스템 개발</Link>{" "}
               <Link href="/service" aria-current="page">
                 업무 자동화
               </Link>{" "}
-              <Link href="/process">도입 프로세스</Link>
+              <Link href="/process">도입 순서</Link>
             </nav>
             <p className="t-tail">업무 자동화</p>
             <h1 className="t-title">일하는 방식을 바꾸라고 하지 않습니다</h1>
@@ -37,7 +37,7 @@ export default function ServicePage() {
             <div className="rows">
               <Link className="row" href="/prism">
                 <h3 className="t-name">Prism</h3>
-                <p className="t-body">엑셀 양식 그대로 쓰는 워크스페이스 엔진</p>
+                <p className="t-body">엑셀 양식 그대로 쓰는 문서 도구</p>
               </Link>
             </div>
           </section>
@@ -53,7 +53,7 @@ export default function ServicePage() {
                 Prism 보기
               </Link>{" "}
               <Link className="btn btn-line" href="/process">
-                도입 프로세스 보기
+                도입 순서 보기
               </Link>
             </div>
           </section>

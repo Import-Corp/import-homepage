@@ -13,11 +13,11 @@ export default function ProjectsPage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="t-tail">수행 실적</p>
+            <p className="t-tail">해 온 일</p>
             <h1 className="t-title">
               {facts.founded}년부터, 프로젝트 {facts.projects}건
             </h1>
-            <p className="t-body">소개로 이어진 프로젝트를 맡으며 성장해 왔습니다</p>
+            <p className="t-body">한 번 일한 고객의 소개로 다음 일을 맡으며 자라 왔습니다</p>
           </div>
           <ProjectList />
           <div className="btns pj-act">
@@ -25,7 +25,7 @@ export default function ProjectsPage() {
               문의하기
             </Link>{" "}
             <Link className="btn btn-line" href="/si">
-              시스템 통합 보기
+              업무 시스템 개발 보기
             </Link>
           </div>
         </div>

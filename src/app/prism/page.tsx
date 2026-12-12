@@ -91,18 +91,18 @@ export default function PrismPage() {
               </article>
               <article className="pan">
                 <span className="t-num hand">02</span>
-                <h3 className="t-name">출처와 판단 기록</h3>
+                <h3 className="t-name">출처와 확인 기록</h3>
                 <p className="t-small">값마다 어디서 왔는지, 누가 확인했는지 남습니다</p>
               </article>
               <article className="pan">
                 <span className="t-num hand">03</span>
-                <h3 className="t-name">버전 비교와 점검</h3>
+                <h3 className="t-name">바뀐 곳 비교와 점검</h3>
                 <p className="t-small">바뀐 셀과 빠진 곳을 내려받기 전에 봅니다</p>
               </article>
               <article className="pan">
                 <span className="t-num hand">04</span>
-                <h3 className="t-name">말로 청하기</h3>
-                <p className="t-small">말로 청하면 Prism이 할 일을 찾아 초안으로 둡니다</p>
+                <h3 className="t-name">말로 부탁하기</h3>
+                <p className="t-small">말로 부탁하면 Prism이 할 일을 찾아 먼저 써 둡니다</p>
               </article>
             </div>
           </section>
@@ -115,20 +115,20 @@ export default function PrismPage() {
               </div>
               <div className="row">
                 <h3 className="t-name">ERP는 그대로</h3>
-                <p className="t-body">ERP 원장은 두고, 문서의 데이터를 회사 데이터로 잇습니다</p>
+                <p className="t-body">ERP에 있는 원래 기록은 그대로 두고, 문서의 데이터를 회사 데이터로 잇습니다</p>
               </div>
               <div className="row">
                 <h3 className="t-name">양식도 그대로</h3>
                 <p className="t-body">엑셀, 한글, 파워포인트 문서를 쓰던 모양대로 엽니다</p>
               </div>
               <div className="row">
-                <h3 className="t-name">AI는 초안까지</h3>
+                <h3 className="t-name">AI는 먼저 써 두기까지</h3>
                 <p className="t-body">미리 보고 사람이 정합니다</p>
               </div>
             </div>
             <div className="btns">
               <Link className="btn btn-main" href="/process">
-                도입 프로세스 보기
+                도입 순서 보기
               </Link>{" "}
               <Link className="btn btn-line" href="/contact">
                 도입 상담 받기

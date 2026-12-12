@@ -72,7 +72,7 @@ export default function ContactForm() {
                 checked={kind === "support"}
                 onChange={() => setKind("support")}
               />
-              <span>유지보수 지원</span>
+              <span>쓰는 중 도움</span>
             </label>{" "}
             <label>
               <input

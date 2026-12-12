@@ -12,14 +12,14 @@ export default function ProcessPage() {
         <div className="wrap">
           <div className="page-head">
             <nav className="subnav" aria-label="사업 안의 화면">
-              <Link href="/si">시스템 통합</Link> <Link href="/service">업무 자동화</Link>{" "}
+              <Link href="/si">업무 시스템 개발</Link> <Link href="/service">업무 자동화</Link>{" "}
               <Link href="/process" aria-current="page">
-                도입 프로세스
+                도입 순서
               </Link>
             </nav>
-            <p className="t-tail">도입 프로세스</p>
+            <p className="t-tail">도입 순서</p>
             <h1 className="t-title">하던 방식 그대로 시작합니다</h1>
-            <p className="t-body">새 업무를 요구하지 않습니다. 지금 쓰는 문서에서 시작합니다</p>
+            <p className="t-body">새로 배울 일을 만들지 않습니다. 지금 쓰는 문서에서 시작합니다</p>
           </div>
           <ol className="flow" aria-label="도입 네 단계">
             <li className="flow-step">
@@ -34,27 +34,27 @@ export default function ProcessPage() {
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">02</span>
-              <h2 className="flow-name">구축</h2>
+              <h2 className="flow-name">연결</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
                 <dd>양식을 열고 회사 데이터에 잇습니다</dd>
                 <dt>준비하실 것</dt>
-                <dd>실무 담당자 한두 분</dd>
+                <dd>그 일을 직접 하시는 한두 분</dd>
               </dl>
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">03</span>
-              <h2 className="flow-name">운영</h2>
+              <h2 className="flow-name">사용</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
                 <dd>쓰는 동안 함께 고칩니다</dd>
                 <dt>준비하실 것</dt>
-                <dd>정기적인 의견</dd>
+                <dd>써 보신 의견</dd>
               </dl>
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">04</span>
-              <h2 className="flow-name">유지보수</h2>
+              <h2 className="flow-name">관리</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
                 <dd>바뀌는 양식을 따라갑니다</dd>
@@ -72,7 +72,7 @@ export default function ProcessPage() {
               </div>
               <div className="row">
                 <h3 className="t-name">데이터는 고객의 것</h3>
-                <p className="t-body">작성되는 모든 데이터의 소유권은 고객사에 있습니다</p>
+                <p className="t-body">쓰면서 생기는 모든 데이터는 고객 회사의 것입니다</p>
               </div>
             </div>
             <div className="btns">

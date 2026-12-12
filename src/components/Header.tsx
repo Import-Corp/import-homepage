@@ -23,7 +23,7 @@ const menu: Item[] = [
     label: "회사",
     href: "/company",
     panel: [
-      { label: "회사 소개", href: "/company", note: "비전과 걸어온 길" },
+      { label: "회사 소개", href: "/company", note: "하려는 일과 걸어온 길" },
       { label: "조직", href: "/org", note: "일을 끝까지 맡는 구조" },
       { label: "오시는 길", href: "/location", note: "주소와 약도" },
     ],
@@ -33,9 +33,9 @@ const menu: Item[] = [
     href: "/si",
     panel: [
       {
-        label: "시스템 통합",
+        label: "업무 시스템 개발",
         href: "/si",
-        note: "금융, 공공, 제조의 업무 시스템",
+        note: "금융, 공공, 제조의 업무 프로그램",
       },
       {
         label: "업무 자동화",
@@ -43,9 +43,9 @@ const menu: Item[] = [
         note: "쓰던 문서 그대로, 세 층으로",
       },
       {
-        label: "도입 프로세스",
+        label: "도입 순서",
         href: "/process",
-        note: "상담에서 유지보수까지",
+        note: "상담부터 쓰는 동안의 관리까지",
       },
     ],
   },
@@ -56,7 +56,7 @@ const menu: Item[] = [
       {
         label: "Prism",
         href: "/prism",
-        note: "엑셀 양식 그대로 쓰는 워크스페이스 엔진",
+        note: "엑셀 양식 그대로 쓰는 문서 도구",
       },
       {
         label: "물류 재고",
@@ -70,7 +70,7 @@ const menu: Item[] = [
       },
     ],
   },
-  { label: "수행 실적", href: "/projects" },
+  { label: "해 온 일", href: "/projects" },
 ];
 
 function Icon({
