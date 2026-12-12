@@ -25,6 +25,7 @@ const columns = [
       ["회사 프로그램 만들기", "/development"],
       ["반복적인 일 줄이기", "/service"],
       ["활용 사례", "/use-cases"],
+      ["시작하는 순서", "/process"],
     ],
   },
   {

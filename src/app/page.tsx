@@ -15,6 +15,10 @@ function More({ href, children }: { href: string; children: string }) {
   );
 }
 
+const known = ["삼성SDS", "신한은행", "SK온", "KB손해보험", "삼성화재", "현대트랜시스"].filter(
+  (name) => clients.includes(name),
+);
+
 const troubles = [
   "같은 숫자를 이 파일에서 저 파일로 다시 옮겨 적습니다",
   "어느 파일이 최신인지, 이 숫자를 누가 언제 넣었는지 알기 어렵습니다",
@@ -60,7 +64,7 @@ const works: { name: string; body: string; href: string; icon: React.ReactNode }
   },
   {
     name: "만든 뒤에도 관리하기",
-    body: "다 만들었다고 떠나지 않습니다. 일이 바뀌면 프로그램도 따라 고치고, 문제가 생기면 바로 봅니다",
+    body: "일이 바뀌면 프로그램도 따라 고치고, 문제가 생기면 바로 봅니다. 잘 쓰일 때까지 함께합니다",
     href: "/fde",
     icon: (
       <>
@@ -75,7 +79,7 @@ const flow = [
   ["들어가서 봅니다", "일하는 자리 옆에서 무엇이 불편한지 찾습니다"],
   ["작게 만들어 써 봅니다", "며칠 안에 써 볼 수 있는 것부터 만듭니다"],
   ["보면서 고칩니다", "쓰는 모습을 보고 그 자리에서 고칩니다"],
-  ["넓히고 관리합니다", "옆의 일로 넓히고, 남아서 관리합니다"],
+  ["옆의 일로 넓힙니다", "한 가지가 풀리면 그 옆의 일로 넓혀 갑니다"],
   ["제품에 담습니다", "여러 곳에서 겪는 불편은 Prism에 담습니다"],
 ];
 
@@ -89,17 +93,35 @@ export default function HomePage() {
             임포트의 개발자는 고객 회사 안에 들어가 함께 일합니다. 날마다 쓰는 프로그램을 만들고,
             반복적인 일을 AI로 줄입니다
           </p>
+          <dl className="ed-facts">
+            <div>
+              <dt>설립</dt>
+              <dd>{facts.founded}년</dd>
+            </div>
+            <div>
+              <dt>프로젝트</dt>
+              <dd>{facts.projects}건</dd>
+            </div>
+            <div>
+              <dt>함께한 기관과 기업</dt>
+              <dd>{facts.clients}곳</dd>
+            </div>
+            <div>
+              <dt>일을 다시 맡긴 곳</dt>
+              <dd>{facts.repeat}곳</dd>
+            </div>
+          </dl>
+          <p className="ed-with">{known.join(", ")} 등과 일했습니다</p>
           <img
             src="/art/work-office.webp"
-            alt="옛 그림처럼 차분하게 그린 지금의 사무실. 한 사람은 출력한 표를 펜으로 확인하고, 한 사람은 노트북으로 일하고, 한 사람은 책장 앞에서 자료를 읽고, 두 사람은 창가에서 이야기한다. 책상 위 프리즘을 지난 빛이 옅은 초록빛으로 표와 노트북에 닿는다"
+            alt="옛 그림처럼 차분하게 그린 서울의 사무실. 한 사람은 출력한 표를 펜으로 확인하고, 한 사람은 노트북으로 일하고, 한 사람은 책장 앞에서 자료를 읽고, 두 사람은 창가에서 이야기한다. 책상 위 프리즘을 지난 빛이 옅은 초록빛으로 표와 노트북에 닿는다"
             width={1536}
             height={864}
             fetchPriority="high"
           />
           <p className="ed-cap">
-            그림 속 사람들은 늘 하던 대로 종이와 노트북으로 일합니다. 달라진 것은 책상에 놓인 프리즘
-            하나입니다. 흩어져 있던 표와 자료가 서로 연결되고, 필요한 숫자가 바로 보입니다. 우리가
-            하려는 일이 이것입니다
+            사람들은 늘 하던 대로 종이와 노트북으로 일합니다. 달라진 것은 책상에 놓인 프리즘
+            하나입니다
           </p>
         </div>
       </section>
@@ -174,21 +196,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-            <h3 className="ed-sub">약속하는 것</h3>
-            <dl className="ed-rows ed-says">
-              <div>
-                <dt>해 달라는 것만 받아 적지 않습니다</dt>
-                <dd>일하는 모습을 보고 무엇이 불편한지 찾습니다</dd>
-              </div>
-              <div>
-                <dt>정해진 만큼만 하고 멈추지 않습니다</dt>
-                <dd>불편이 없어질 때까지 고칩니다</dd>
-              </div>
-              <div>
-                <dt>만들어 드리고 떠나지 않습니다</dt>
-                <dd>잘 쓰일 때까지 함께합니다</dd>
-              </div>
-            </dl>
             <More href="/fde">일하는 방식 자세히 보기</More>
           </div>
         </div>
@@ -228,8 +235,7 @@ export default function HomePage() {
           <h2 id="ed-prism">고객 회사에서 본 불편으로 만든 제품, Prism</h2>
           <div className="ed-body up">
             <p>
-              많은 회사가 엑셀 파일을 주고받으며 일합니다. 그러다 보면 어느 파일이 최신인지, 이
-              숫자를 누가 언제 넣었는지 알기 어렵습니다. Prism에서는 쓰던 엑셀 파일 그대로 일해도,
+              많은 회사가 엑셀 파일을 주고받으며 일합니다. Prism에서는 쓰던 엑셀 파일 그대로 일해도,
               숫자마다 어디서 왔는지, 언제 바뀌었는지, 누가 확인했는지가 자동으로 남습니다
             </p>
             <Link href="/prism" className="ed-shot">

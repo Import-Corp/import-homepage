@@ -15,9 +15,9 @@ import {
 import Link from "next/link";
 
 const kinds = [
-  { value: "product", label: "제품 문의", cell: "B3", hint: "어떤 일이 불편한지, 무엇이 궁금한지 적어 주세요" },
+  { value: "product", label: "개발·제품 문의", cell: "B3", hint: "만들고 싶은 프로그램이나 불편한 일, 궁금한 점을 적어 주세요" },
   { value: "support", label: "쓰는 중 도움", cell: "C3", hint: "쓰는 제품과 겪는 문제를 적어 주세요" },
-  { value: "etc", label: "기타", cell: "D3", hint: "문의할 내용을 적어 주세요" },
+  { value: "etc", label: "투자·제휴·기타", cell: "D3", hint: "투자, 제휴, 그 밖에 문의할 내용을 적어 주세요" },
 ] as const;
 type Kind = (typeof kinds)[number]["value"];
 
@@ -40,7 +40,7 @@ export interface ContactSheetProps {
 
 export default function ContactSheet({ className, style }: ContactSheetProps) {
   const [kind, setKind] = useState<Kind>("product");
-  const [fx, setFx] = useState({ cell: "B3", value: "제품 문의" });
+  const [fx, setFx] = useState({ cell: "B3", value: "개발·제품 문의" });
   const [note, setNote] = useState({ text: GUIDE, bad: false });
   const [status, setStatus] = useState("준비");
   const [fileName, setFileName] = useState("");
@@ -189,7 +189,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
     setKind("product");
     setFileName("");
     setErrors({});
-    setFx({ cell: "B3", value: "제품 문의" });
+    setFx({ cell: "B3", value: "개발·제품 문의" });
     setNote({ text: GUIDE, bad: false });
     setStatus("준비");
     opened.current = Date.now();

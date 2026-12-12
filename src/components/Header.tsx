@@ -40,6 +40,7 @@ const menu: Item[] = [
       },
       { label: "반복적인 일 줄이기", href: "/service", note: "손으로 옮겨 적던 일을 AI가 대신" },
       { label: "활용 사례", href: "/use-cases", note: "실제 일에서 쓰이는 모습" },
+      { label: "시작하는 순서", href: "/process", note: "문의부터 쓰기 시작할 때까지" },
     ],
   },
   {
