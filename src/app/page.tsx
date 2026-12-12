@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
-import HeroField from "@/components/HeroField";
 import PrismReel from "@/components/PrismReel";
 import { clients, countBy, facts, milestones, projects, sectors, years } from "@/data/projects";
 
@@ -14,7 +13,14 @@ export default function HomePage() {
   return (
     <>
       <section className="cp-hero" aria-labelledby="hero-title">
-        <HeroField />
+        <img
+          className="cp-art"
+          src="/art/hero.webp"
+          alt=""
+          width={1536}
+          height={864}
+          fetchPriority="high"
+        />
         <div className="wrap">
           <p className="cp-code" aria-hidden="true">
             <i>import</i> {"{ AI, 데이터, 자동화 }"} <i>from</i> <b>&quot;새 기술&quot;</b>
@@ -81,30 +87,14 @@ export default function HomePage() {
               쓰던 문서와 하던 순서는 그대로 둡니다. 그래야 새 기술이 일이 아니라 도움이 됩니다
             </p>
           </div>
-          <div
-            className="cp-gate up"
-            role="img"
-            aria-label="AI, 데이터, 자동화가 중괄호 안의 하던 일(엑셀과 한글 문서, 업무 시스템)로 들어오는 그림"
-          >
-            <ul className="cp-in">
-              <li>AI</li>
-              <li>데이터</li>
-              <li>자동화</li>
-            </ul>
-            <span className="cp-flow" />
-            <div className="cp-brace">
-              <span>{"{"}</span>
-              <div>
-                <p>하던 일</p>
-                <ul>
-                  <li>엑셀과 한글 문서</li>
-                  <li>업무 시스템</li>
-                  <li>일하던 순서</li>
-                </ul>
-              </div>
-              <span>{"}"}</span>
-            </div>
-          </div>
+          <img
+            className="cp-pic up"
+            src="/art/name.webp"
+            alt="빛나는 구슬 셋이 중괄호 안의 문서와 표 쪽으로 들어오는 그림"
+            width={1200}
+            height={900}
+            loading="lazy"
+          />
         </div>
       </section>
 
@@ -121,12 +111,7 @@ export default function HomePage() {
           </div>
           <div className="cp-biz up">
             <Link className="pan" href="/si">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <rect x="6" y="8" width="36" height="9" rx="2" />
-                <rect x="6" y="20" width="36" height="9" rx="2" />
-                <rect x="6" y="32" width="36" height="9" rx="2" />
-                <path d="M12 12.5h4M12 24.5h4M12 36.5h4" />
-              </svg>
+              <img src="/art/si.webp" alt="" width={1200} height={800} loading="lazy" />
               <h3 className="t-name">시스템 통합</h3>
               <p className="t-small">
                 금융의 영업과 청약, 공공의 포털과 교육관리, 제조의 기준정보까지. 업무 시스템을
@@ -137,14 +122,7 @@ export default function HomePage() {
               </span>
             </Link>
             <Link className="pan" href="/service">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <circle cx="24" cy="24" r="6" />
-                <circle cx="9" cy="12" r="3" />
-                <circle cx="39" cy="12" r="3" />
-                <circle cx="9" cy="36" r="3" />
-                <circle cx="39" cy="36" r="3" />
-                <path d="m11.5 14 8 6M36.5 14l-8 6M11.5 34l8-6M36.5 34l-8-6" />
-              </svg>
+              <img src="/art/ai.webp" alt="" width={1200} height={800} loading="lazy" />
               <h3 className="t-name">AI와 데이터 솔루션</h3>
               <p className="t-small">
                 연구소가 AI 솔루션과 데이터 솔루션을 개발합니다. 쓰던 문서와 하던 순서 위에서 업무를
@@ -155,11 +133,7 @@ export default function HomePage() {
               </span>
             </Link>
             <Link className="pan" href="/prism">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <rect x="7" y="7" width="34" height="34" rx="3" />
-                <path d="M7 17h34M7 27h34M19 7v34M30 7v34" />
-                <rect className="on" x="19" y="17" width="11" height="10" />
-              </svg>
+              <img src="/art/prism.webp" alt="" width={1200} height={800} loading="lazy" />
               <h3 className="t-name">제품, Prism</h3>
               <p className="t-small">
                 엑셀 양식 그대로 쓰는 워크스페이스 엔진. 쓰는 순간, 문서가 회사 데이터가 됩니다
