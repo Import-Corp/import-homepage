@@ -5,9 +5,9 @@
 }
 .ed-hero h1 {
   font-size: clamp(32px, 4vw, 56px);
-  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 .ed-hero p {
   margin-top: 20px;
@@ -34,9 +34,9 @@
 }
 .ed h2 {
   font-size: clamp(28px, 3.2vw, 44px);
-  font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 .ed-body {
   margin: 56px 0 0 31.5%;
@@ -245,15 +245,15 @@
 }
 .cp-stats dd {
   font-size: clamp(36px, 4.4vw, 60px);
-  font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 .cp-stats small {
   margin-left: 4px;
   font-size: 0.4em;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
   color: var(--dk-ink-2);
 }
@@ -305,7 +305,7 @@
 .foot-name {
   margin-bottom: 4px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--dk-muted);
 }
 .foot-copy {
@@ -404,7 +404,7 @@
   flex: none;
   width: 84px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--dk-hand);
 }
 .pj-via {
