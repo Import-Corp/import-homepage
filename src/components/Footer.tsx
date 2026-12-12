@@ -21,8 +21,8 @@ const columns = [
   {
     name: "사업",
     links: [
-      ["회사 프로그램 만들기", "/si"],
-      ["되풀이하는 일 줄이기", "/service"],
+      ["회사 프로그램 만들기", "/development"],
+      ["반복적인 일 줄이기", "/service"],
       ["시작하는 순서", "/process"],
     ],
   },
@@ -30,7 +30,7 @@ const columns = [
     name: "기술",
     links: [
       ["핵심 기술", "/technology"],
-      ["쓰임새", "/use-cases"],
+      ["활용 사례", "/use-cases"],
       ["일하는 방식", "/fde"],
     ],
   },

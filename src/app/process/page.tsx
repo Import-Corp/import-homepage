@@ -12,14 +12,14 @@ export default function ProcessPage() {
         <div className="wrap">
           <div className="page-head">
             <nav className="subnav" aria-label="사업 안의 화면">
-              <Link href="/si">회사 프로그램 만들기</Link>{" "}
-              <Link href="/service">되풀이하는 일 줄이기</Link>{" "}
+              <Link href="/development">회사 프로그램 만들기</Link>{" "}
+              <Link href="/service">반복적인 일 줄이기</Link>{" "}
               <Link href="/process" aria-current="page">
                 시작하는 순서
               </Link>
             </nav>
             <p className="t-tail">시작하는 순서</p>
-            <h1 className="t-title">하던 방식 그대로 시작합니다</h1>
+            <h1 className="t-title">일하던 방식 그대로 시작합니다</h1>
             <p className="t-body">새로 배울 것이 없습니다. 지금 쓰는 엑셀 파일 하나로 시작합니다</p>
           </div>
           <ol className="flow" aria-label="시작하는 네 단계">
@@ -35,10 +35,10 @@ export default function ProcessPage() {
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">02</span>
-              <h2 className="flow-name">잇기</h2>
+              <h2 className="flow-name">연결하기</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
-                <dd>그 파일을 회사의 다른 자료와 이어, 숫자가 저절로 들어오게 합니다</dd>
+                <dd>그 파일을 회사의 다른 자료와 연결해, 숫자가 자동으로 들어오게 합니다</dd>
                 <dt>준비하실 것</dt>
                 <dd>그 일을 직접 하시는 한두 분</dd>
               </dl>
@@ -55,7 +55,7 @@ export default function ProcessPage() {
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">04</span>
-              <h2 className="flow-name">돌보기</h2>
+              <h2 className="flow-name">관리하기</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
                 <dd>파일의 모양이 바뀌면 거기에 맞춰 고칩니다</dd>

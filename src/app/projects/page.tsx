@@ -26,7 +26,7 @@ export default function ProjectsPage() {
             <Link className="btn btn-main" href="/contact">
               문의하기
             </Link>{" "}
-            <Link className="btn btn-line" href="/si">
+            <Link className="btn btn-line" href="/development">
               회사 프로그램 만들기 보기
             </Link>
           </div>

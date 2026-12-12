@@ -59,7 +59,7 @@ const cases: Case[] = [
       "다음 날 자료가 오면 날짜만 바꿉니다. 관리표의 숫자가 따라 바뀝니다",
     ],
     change: [
-      "날마다 되풀이하던 옮겨 적기가 날짜 바꾸기 한 번으로 줄어듭니다",
+      "날마다 반복하던 옮겨 적기가 날짜 바꾸기 한 번으로 줄어듭니다",
       "어제 숫자와 오늘 숫자를 나란히 볼 수 있습니다",
     ],
     link: { href: "/ecommerce", label: "이커머스 재고 영상 보기" },
@@ -83,7 +83,7 @@ export default function UseCasesPage() {
           <nav className="subnav" aria-label="기술 안의 화면">
             <Link href="/technology">핵심 기술</Link>{" "}
             <Link href="/use-cases" aria-current="page">
-              쓰임새
+              활용 사례
             </Link>{" "}
             <Link href="/fde">일하는 방식</Link>
           </nav>
@@ -145,7 +145,7 @@ export default function UseCasesPage() {
             </Link>
           </div>
           <div className="ed-body">
-            <p>되풀이해서 옮겨 적는 문서 하나를 알려 주세요. 그 일부터 함께 살펴봅니다</p>
+            <p>반복해서 옮겨 적는 문서 하나를 알려 주세요. 그 일부터 함께 살펴봅니다</p>
           </div>
         </div>
       </section>

@@ -1,11 +1,11 @@
 export default function ServiceLayers() {
   return (
-    <section className="lyr" aria-label="세 층">
+    <section className="lyr" aria-label="구성">
       <svg
         className="pic pic-3"
         viewBox="0 0 650 836"
         role="img"
-        aria-label="세 층 그림. 위는 앱 유리 판, 가운데는 엑셀 양식의 워크스페이스, 아래는 관계망이 그려진 회사 데이터 판. 앱의 도구가 셀의 확인으로, 확인된 값이 회사 데이터로 이어짐"
+        aria-label="구성 그림. 위는 앱 유리 판, 가운데는 엑셀 양식의 워크스페이스, 아래는 관계망이 그려진 회사 데이터 판. 앱의 도구가 셀의 확인으로, 확인된 값이 회사 데이터로 이어짐"
       >
         <defs>
           <radialGradient id="l3-pool">

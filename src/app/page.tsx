@@ -21,10 +21,10 @@ export default function HomePage() {
     <>
       <section className="ed-hero" aria-labelledby="hero-title">
         <div className="wrap">
-          <h1 id="hero-title">하던 방식 그대로, 일은 더 쉽게</h1>
+          <h1 id="hero-title">일하던 방식 그대로, 일은 더 쉽게</h1>
           <p>
             임포트는 은행, 공공기관, 기업이 날마다 쓰는 프로그램을 만드는 회사입니다. 엑셀로 하던
-            일을 AI가 거들어 주는 제품 Prism도 만듭니다
+            일을 AI가 도와주는 제품 Prism도 만듭니다
           </p>
           <img
             src="/art/hero.webp"
@@ -69,25 +69,25 @@ export default function HomePage() {
               합니다. 고객 회사에서 일하며 알게 된 불편을 모아 우리 제품을 만듭니다
             </p>
             <img
-              src="/art/si.webp"
-              alt="아래부터 시스템 판, 점과 선이 이어진 판, 표 화면, AI 도우미가 놓인 판이 차례로 떠 있고 선이 층 사이를 잇는 모습"
+              src="/art/layers.webp"
+              alt="아래부터 시스템 판, 점과 선이 이어진 판, 표 화면, AI 도우미가 놓인 판이 차례로 떠 있고 선이 판 사이를 연결한 모습"
               width={1400}
               height={788}
               loading="lazy"
             />
             <p className="ed-note">
-              맨 아래부터 회사 프로그램, 서로 이어진 정보, 엑셀 같은 문서, 일을 거드는 AI입니다
+              맨 아래부터 회사 프로그램, 서로 이어진 정보, 엑셀 같은 문서, 일을 돕는 AI입니다
             </p>
             <div className="ed-item">
               <h3>회사 프로그램 만들기</h3>
               <p>
-                은행과 보험사, 공공기관, 제조 회사가 날마다 쓰는 프로그램을 주문받아 만듭니다. 다
-                만든 뒤에도 문제없이 돌아가도록 계속 돌봅니다
+                개발자가 고객 회사에 들어가 함께 일하며, 은행과 보험사, 공공기관, 제조 회사가 날마다
+                쓰는 프로그램을 만듭니다. 다 만든 뒤에도 문제없이 돌아가도록 계속 관리합니다
               </p>
-              <More href="/si">만든 프로그램 보기</More>
+              <More href="/development">만든 프로그램 보기</More>
             </div>
             <div className="ed-item">
-              <h3>되풀이하는 일 줄이기</h3>
+              <h3>반복적인 일 줄이기</h3>
               <p>
                 사람이 손으로 옮겨 적고 하나하나 맞춰 보던 일을 AI가 대신하게 만듭니다. 쓰던 문서와
                 일하던 순서는 바꾸지 않습니다

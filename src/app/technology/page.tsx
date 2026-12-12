@@ -8,9 +8,9 @@ const techs: { name: string; term: string; body: string; example: string }[] = [
   {
     name: "일할수록 넓어지는 업무 지도",
     term: "온톨로지 · Self-Evolving Ontology",
-    body: "문서를 쓰고 검토하다 보면 회사에서 쓰는 말과 그 사이의 관계가 드러납니다. 이것을 이어 붙여 회사의 업무 지도를 만들고, 다음 문서를 쓸 때 다시 꺼내 씁니다",
+    body: "문서를 쓰고 검토하다 보면 회사에서 쓰는 말과 그 사이의 관계가 드러납니다. 이것을 연결해 회사의 업무 지도를 만들고, 다음 문서를 쓸 때 다시 꺼내 씁니다",
     example:
-      "제안서에 되풀이해 나오는 펀드, 운용사, 운용하는 사람을 이어 두면, 다음 제안서에서 다시 찾지 않아도 됩니다",
+      "제안서에 반복해서 나오는 펀드, 운용사, 운용하는 사람을 연결해 두면, 다음 제안서에서 다시 찾지 않아도 됩니다",
   },
   {
     name: "파일 종류를 가리지 않는 문서",
@@ -60,10 +60,10 @@ const techs: { name: string; term: string; body: string; example: string }[] = [
 ];
 
 const layers = [
-  ["일을 거드는 AI", "허락받은 범위 안에서 자료를 모으고 초안을 씁니다"],
+  ["일을 돕는 AI", "허락받은 범위 안에서 자료를 모으고 초안을 씁니다"],
   ["문서", "엑셀처럼 익숙한 화면에서 쓰고 검토합니다"],
-  ["업무 지도", "회사에서 쓰는 말과 판단한 이유를 서로 잇습니다"],
-  ["연결과 확인", "회사의 다른 프로그램과 잇고, 숫자의 근거를 확인합니다"],
+  ["업무 지도", "회사에서 쓰는 말과 판단한 이유를 서로 연결합니다"],
+  ["연결과 확인", "회사의 다른 프로그램과 연결하고, 숫자의 근거를 확인합니다"],
 ];
 
 export default function TechnologyPage() {
@@ -76,16 +76,16 @@ export default function TechnologyPage() {
             <Link href="/technology" aria-current="page">
               핵심 기술
             </Link>{" "}
-            <Link href="/use-cases">쓰임새</Link> <Link href="/fde">일하는 방식</Link>
+            <Link href="/use-cases">활용 사례</Link> <Link href="/fde">일하는 방식</Link>
           </nav>
-          <h1 id="tech-title">문서로 하는 회사 일을, AI가 거들 수 있게</h1>
+          <h1 id="tech-title">문서로 하는 회사 일을, AI가 도울 수 있게</h1>
           <p>
             회사 일의 많은 부분은 문서를 쓰고 검토하는 일입니다. 그때 쌓이는 숫자와 판단한 이유를
             버리지 않고 다음 일에 다시 쓰게 하는 것이 우리 기술의 목표입니다
           </p>
           <img
-            src="/art/si.webp"
-            alt="시스템 판, 점과 선이 이어진 판, 표 화면, AI 도우미가 놓인 판이 차례로 떠 있고 선이 층 사이를 잇는 모습"
+            src="/art/layers.webp"
+            alt="시스템 판, 점과 선이 이어진 판, 표 화면, AI 도우미가 놓인 판이 차례로 떠 있고 선이 판 사이를 연결한 모습"
             width={1400}
             height={788}
             fetchPriority="high"
@@ -95,10 +95,11 @@ export default function TechnologyPage() {
 
       <section className="ed" aria-labelledby="tech-layers">
         <div className="wrap">
-          <h2 id="tech-layers">네 층으로 이루어집니다</h2>
+          <h2 id="tech-layers">네 가지가 함께 움직입니다</h2>
           <div className="ed-body up">
             <p>
-              위 그림의 맨 위층부터 차례대로입니다. 층마다 맡은 일이 다르고, 서로 이어져 있습니다
+              위 그림에서 위에 있는 판부터 차례대로입니다. 저마다 맡은 일이 다르고, 서로 연결되어
+              있습니다
             </p>
             <dl className="ed-rows">
               {layers.map(([name, note]) => (

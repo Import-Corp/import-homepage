@@ -30,15 +30,15 @@ const menu: Item[] = [
   },
   {
     label: "사업",
-    href: "/si",
+    href: "/development",
     panel: [
       {
         label: "회사 프로그램 만들기",
-        href: "/si",
-        note: "은행, 공공기관, 기업이 쓰는 프로그램",
+        href: "/development",
+        note: "고객 회사 안에서 함께 만드는 프로그램",
       },
       {
-        label: "되풀이하는 일 줄이기",
+        label: "반복적인 일 줄이기",
         href: "/service",
         note: "손으로 옮겨 적던 일을 AI가 대신",
       },
@@ -53,8 +53,8 @@ const menu: Item[] = [
     label: "기술",
     href: "/technology",
     panel: [
-      { label: "핵심 기술", href: "/technology", note: "문서 일을 AI가 거들게 하는 여덟 가지" },
-      { label: "쓰임새", href: "/use-cases", note: "실제 일에서 쓰이는 모습 (Use Cases)" },
+      { label: "핵심 기술", href: "/technology", note: "문서 일을 AI가 돕게 하는 여덟 가지" },
+      { label: "활용 사례", href: "/use-cases", note: "실제 일에서 쓰이는 모습 (Use Cases)" },
       { label: "일하는 방식", href: "/fde", note: "고객 회사 안에서 함께 만듭니다 (FDE)" },
     ],
   },

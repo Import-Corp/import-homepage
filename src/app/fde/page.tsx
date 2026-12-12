@@ -7,7 +7,7 @@ export const metadata = pageMetadata("/fde");
 const steps: { name: string; body: string }[] = [
   {
     name: "들어가서 봅니다",
-    body: "회의실에서 설명만 듣지 않습니다. 실제로 일하는 자리 옆에서 어떤 파일을 열고, 어디서 막히고, 무엇을 되풀이하는지 직접 봅니다",
+    body: "회의실에서 설명만 듣지 않습니다. 실제로 일하는 자리 옆에서 어떤 파일을 열고, 어디서 막히고, 무엇을 반복하는지 직접 봅니다",
   },
   {
     name: "작게 만들어 바로 써 봅니다",
@@ -15,10 +15,10 @@ const steps: { name: string; body: string }[] = [
   },
   {
     name: "쓰는 모습을 보며 고칩니다",
-    body: "써 보면 생각과 다른 점이 꼭 나옵니다. 옆에서 보고 그 자리에서 고칩니다. 불편이 없어질 때까지 되풀이합니다",
+    body: "써 보면 생각과 다른 점이 꼭 나옵니다. 옆에서 보고 그 자리에서 고칩니다. 불편이 없어질 때까지 반복합니다",
   },
   {
-    name: "넓히고, 남아서 돌봅니다",
+    name: "넓히고, 남아서 관리합니다",
     body: "한 가지 일이 풀리면 옆의 일로 넓힙니다. 다 만든 뒤에도 떠나지 않고, 일이 바뀌면 프로그램도 따라 고칩니다",
   },
   {
@@ -41,7 +41,7 @@ export default function FdePage() {
       <section className="ed-hero" aria-labelledby="fde-title">
         <div className="wrap">
           <nav className="subnav" aria-label="기술 안의 화면">
-            <Link href="/technology">핵심 기술</Link> <Link href="/use-cases">쓰임새</Link>{" "}
+            <Link href="/technology">핵심 기술</Link> <Link href="/use-cases">활용 사례</Link>{" "}
             <Link href="/fde" aria-current="page">
               일하는 방식
             </Link>

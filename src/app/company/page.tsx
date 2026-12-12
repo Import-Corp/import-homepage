@@ -26,8 +26,8 @@ export default function CompanyPage() {
                 왔습니다.
               </p>
               <p className="co-lead">
-                은행, 공공기관, 기업이 날마다 쓰는 프로그램을 만듭니다. 엑셀로 하던 일을 AI가 거들어
-                주는 제품 Prism도 만듭니다.
+                은행, 공공기관, 기업이 날마다 쓰는 프로그램을 만듭니다. 엑셀로 하던 일을 AI가
+                도와주는 제품 Prism도 만듭니다.
               </p>
             </div>
             <dl className="co-info">
@@ -70,7 +70,7 @@ export default function CompanyPage() {
             <div className="co-vision">
               <div>
                 <p className="t-tail">지금 하는 일</p>
-                <p className="t-ask">하던 방식은 그대로 두고, 일을 더 쉽게 만듭니다</p>
+                <p className="t-ask">일하던 방식은 그대로 두고, 일을 더 쉽게 만듭니다</p>
                 <p className="t-body">
                   AI 같은 새 기술을 쓰려면 일하는 방식을 통째로 바꿔야 할 때가 많습니다. 우리는 쓰던
                   엑셀 파일과 일하던 순서는 그대로 두고, 그 안에 새 기술을 넣어 드립니다

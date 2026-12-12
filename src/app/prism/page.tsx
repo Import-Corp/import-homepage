@@ -115,7 +115,7 @@ export default function PrismPage() {
               </div>
               <div className="row">
                 <h3 className="t-name">회사 프로그램은 그대로</h3>
-                <p className="t-body">회사 관리 프로그램(ERP)에 있는 원래 기록은 건드리지 않고, 문서의 숫자와 이어 줍니다</p>
+                <p className="t-body">회사 관리 프로그램(ERP)에 있는 원래 기록은 건드리지 않고, 문서의 숫자와 연결합니다</p>
               </div>
               <div className="row">
                 <h3 className="t-name">파일도 그대로</h3>

@@ -16,16 +16,16 @@ export default function ServicePage() {
         <div className="wrap">
           <div className="page-head">
             <nav className="subnav" aria-label="사업 안의 화면">
-              <Link href="/si">회사 프로그램 만들기</Link>{" "}
+              <Link href="/development">회사 프로그램 만들기</Link>{" "}
               <Link href="/service" aria-current="page">
-                되풀이하는 일 줄이기
+                반복적인 일 줄이기
               </Link>{" "}
               <Link href="/process">시작하는 순서</Link>
             </nav>
-            <p className="t-tail">되풀이하는 일 줄이기</p>
+            <p className="t-tail">반복적인 일 줄이기</p>
             <h1 className="t-title">손으로 옮겨 적던 일을, AI가 대신하게 만듭니다</h1>
             <p className="t-body">
-              이 파일의 숫자를 저 파일에 옮겨 적고, 맞는지 하나하나 견주어 보는 일. 이런 일을 AI가
+              이 파일의 숫자를 저 파일에 옮겨 적고, 맞는지 하나하나 비교하는 일. 이런 일을 AI가
               대신하게 만듭니다
             </p>
             <p className="t-body">
@@ -33,7 +33,7 @@ export default function ServicePage() {
             </p>
           </div>
           <ServiceFigures />
-          <h2 className="t-name lyr-title">세 층으로 이루어집니다</h2>
+          <h2 className="t-name lyr-title">도구, 문서, 회사 기록이 함께 움직입니다</h2>
           <ServiceLayers />
           <section className="blk">
             <h2 className="t-name">제품</h2>
