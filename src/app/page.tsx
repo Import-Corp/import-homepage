@@ -27,7 +27,7 @@ export default function HomePage() {
           </p>
           <img
             src="/art/hero.webp"
-            alt="책상에서 모니터의 엑셀 표를 보며 일하는 사람. 옆에 같은 모양의 종이 양식이 놓여 있다"
+            alt="밖에서 흘러 들어온 가는 실과 구슬이, 그대로 놓인 표 문서의 칸마다 내려앉는 모습"
             width={1536}
             height={864}
             fetchPriority="high"
@@ -46,11 +46,12 @@ export default function HomePage() {
             </p>
             <img
               src="/art/name.webp"
-              alt="손에 든 종이 양식과 노트북 화면의 표가 똑같은 모습"
+              alt="그대로 놓인 표 문서의 칸에서 실이 올라와, 구슬들이 서로 이어진 그물을 이룬 모습"
               width={1400}
-              height={933}
+              height={1068}
               loading="lazy"
             />
+            <p className="ed-note">문서는 그대로 두고, 칸에 적힌 값들이 서로 이어집니다</p>
             <More href="/company">회사 소개 보기</More>
           </div>
         </div>
@@ -66,11 +67,15 @@ export default function HomePage() {
             </p>
             <img
               src="/art/si.webp"
-              alt="두 사람이 모니터의 업무 시스템 화면을 함께 살펴보는 모습"
+              alt="아래부터 돌 받침, 점과 선이 이어진 유리판, 표 문서, 구슬이 놓인 유리판이 차례로 떠 있고 가는 실이 층 사이를 잇는 모습"
               width={1400}
-              height={933}
+              height={788}
               loading="lazy"
             />
+            <p className="ed-note">
+              아래부터 업무 시스템, 이어진 데이터, 문서, 그 위에서 일을 돕는 AI. 층마다 서로
+              이어집니다
+            </p>
             <div className="ed-item">
               <h3>업무 시스템 개발</h3>
               <p>
