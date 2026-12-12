@@ -26,8 +26,8 @@ export default function HomePage() {
             반복적인 일을 AI로 줄입니다
           </p>
           <img
-            src="/art/hero.webp"
-            alt="밖에서 흘러 들어온 데이터 줄기가 표 화면의 칸마다 이어지고, 닿은 칸이 초록으로 켜진 모습"
+            src="/art/work-desk.webp"
+            alt="옛 그림 속 사무원이 늘 하던 대로 장부를 쓰고, 책상 위 프리즘을 지난 빛이 초록빛 표로 떠올라 옆의 장부들과 이어진 모습"
             width={1536}
             height={864}
             fetchPriority="high"
@@ -45,8 +45,8 @@ export default function HomePage() {
               이렇게 일하는 개발자를 FDE(Forward Deployed Engineer)라고 부릅니다
             </p>
             <img
-              src="/art/fde.webp"
-              alt="나란히 이어진 투명한 상자들 가운데 초록 상자 하나가 같은 크기로 끼워져 있고, 그 위에 표 화면이 이어진 모습"
+              src="/art/work-side.webp"
+              alt="옛 그림 속에서 한 사람은 장부를 쓰고, 다른 한 사람은 바로 옆에 앉아 프리즘을 들어 장부에 초록빛을 비추는 모습"
               width={1536}
               height={864}
               loading="lazy"

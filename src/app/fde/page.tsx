@@ -48,8 +48,8 @@ export default function FdePage() {
             흔히 FDE(Forward Deployed Engineer), 곧 현장에 들어가는 개발자라고 부릅니다
           </p>
           <img
-            src="/art/fde.webp"
-            alt="나란히 이어진 투명한 상자들 가운데 초록 상자 하나가 같은 크기로 끼워져 있고, 그 위에 표 화면이 이어진 모습"
+            src="/art/work-office.webp"
+            alt="옛 그림 속 사무실에서 사람들이 늘 하던 대로 일하고, 가운데 놓인 프리즘에서 나온 초록빛 선이 책상과 장부를 조용히 잇고 있는 모습"
             width={1536}
             height={864}
             fetchPriority="high"
