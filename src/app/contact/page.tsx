@@ -26,6 +26,11 @@ export default function ContactPage() {
             <p className="t-small ask-tel">
               전화로 물어보셔도 됩니다. <a href={`tel:${company.phone}`}>{company.phone}</a>
             </p>
+            <p className="t-small ask-tel ask-mail">
+              메일 <a href={`mailto:${company.email}`}>{company.email}</a>
+              <br />
+              개발 문의 <a href={`mailto:${company.devEmail}`}>{company.devEmail}</a>
+            </p>
           </div>
           <ContactSheet />
         </div>

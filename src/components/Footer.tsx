@@ -7,6 +7,7 @@ const business = [
   ["사업자등록번호", company.registrationNumber],
   ["주소", company.address],
   ["연락처", company.phone],
+  ["메일", company.email],
 ];
 
 const columns = [

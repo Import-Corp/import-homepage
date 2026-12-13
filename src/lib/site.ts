@@ -11,6 +11,8 @@ export const company = {
   registrationNumber: "321-88-02811",
   address: "서울특별시 강남구 영동대로 602, 6층 티211",
   phone: "010-2954-5558",
+  email: "admin@import.town",
+  devEmail: "dev@import.town",
 };
 
 type Page = {

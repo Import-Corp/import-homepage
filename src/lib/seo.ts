@@ -65,6 +65,7 @@ export const siteJsonLd = {
       logo: `${SITE_URL}/logo.png`,
       description: pages["/"].description,
       telephone: `+82-${company.phone.slice(1)}`,
+      email: company.email,
       address: {
         "@type": "PostalAddress",
         addressCountry: "KR",

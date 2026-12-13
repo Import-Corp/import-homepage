@@ -28,7 +28,7 @@ export default function OrganizationPage() {
             <div
               className="og"
               role="img"
-              aria-label="조직도. 대표이사 박근영 아래에 사업 부문과 연구소가 있습니다. 사업 부문은 영업과 시스템 개발, 연구소는 AI 솔루션 개발, 데이터 서비스, 데이터 솔루션 개발을 맡습니다"
+              aria-label="조직도. 대표이사 박근영 아래에 사업 부문과 연구소가 있습니다. 사업 부문은 영업과 시스템 구축, 연구소는 AI 솔루션 개발, 데이터 서비스, 데이터 솔루션 개발을 맡습니다"
             >
               <div className="og-ceo">
                 <p className="og-tag">대표</p>
@@ -45,7 +45,7 @@ export default function OrganizationPage() {
                       <div className="og-dept">영업</div>
                     </div>
                     <div className="og-col">
-                      <div className="og-dept">시스템 개발</div>
+                      <div className="og-dept">시스템 구축</div>
                     </div>
                   </div>
                 </div>

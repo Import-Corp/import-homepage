@@ -2,6 +2,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { facts, milestones, projects, years } from "@/data/projects";
+import { company } from "@/lib/site";
 
 export const metadata = pageMetadata("/company");
 
@@ -46,6 +47,12 @@ export default function CompanyPage() {
               <div>
                 <dt>주요 사업</dt>
                 <dd>시스템 통합, 소프트웨어 개발</dd>
+              </div>
+              <div>
+                <dt>메일</dt>
+                <dd>
+                  <a href={`mailto:${company.email}`}>{company.email}</a>
+                </dd>
               </div>
               <div>
                 <dt>자격</dt>
