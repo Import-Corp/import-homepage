@@ -186,9 +186,8 @@ export default function HomePage() {
           </h2>
           <div className="ed-body up">
             <p>
-              직원 {facts.members}명이 기관과 기업 {facts.clients}곳의 일을 했습니다. 그 가운데{" "}
-              {facts.repeat}곳은 일을 다시 맡겼고, {facts.founded}년 3월에 시작한 계약이 지금도
-              이어지고 있습니다
+              기관과 기업 {facts.clients}곳의 일을 했습니다. 그 가운데 {facts.repeat}곳은 일을 다시
+              맡겼고, {facts.founded}년 3월에 시작한 계약이 지금도 이어지고 있습니다
             </p>
             <dl className="ed-rows">
               {sectors.map((sector) => (

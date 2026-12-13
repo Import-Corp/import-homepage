@@ -48,10 +48,6 @@ export default function CompanyPage() {
                 <dd>시스템 통합, 소프트웨어 개발</dd>
               </div>
               <div>
-                <dt>직원</dt>
-                <dd>{facts.members}명</dd>
-              </div>
-              <div>
                 <dt>자격</dt>
                 <dd>소프트웨어사업자 (컴퓨터 관련 서비스 사업)</dd>
               </div>
@@ -111,10 +107,10 @@ export default function CompanyPage() {
                 </dd>
               </div>
               <div>
-                <dt>직원</dt>
+                <dt>일을 다시 맡긴 곳</dt>
                 <dd>
-                  {facts.members}
-                  <small>명</small>
+                  {facts.repeat}
+                  <small>곳</small>
                 </dd>
               </div>
             </dl>

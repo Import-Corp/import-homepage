@@ -26,7 +26,7 @@ export const projects: Project[] = [
     client: "IMM",
     title: "IMM 자산운용사 AI 및 Admin 회계 시스템 개발",
     sector: "금융·보험",
-    via: "겟스마트에이아이",
+    via: "겟스마트에이아이를 통해 수행",
   },
   {
     year: 2026,
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     client: "에코비트",
     title: "에코비트 통합운영관리 시스템 용역",
     sector: "민간·IT",
-    via: "겟스마트에이아이",
+    via: "겟스마트에이아이를 통해 수행",
   },
   {
     year: 2026,
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     client: "삼성SDS",
     title: "삼성SDS LMS 개발 고도화 용역",
     sector: "민간·IT",
-    via: "겟스마트에이아이",
+    via: "겟스마트에이아이를 통해 수행",
   },
   {
     year: 2026,
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     client: "에코비트",
     title: "에코비트 프로젝트 1, 2차",
     sector: "민간·IT",
-    via: "겟스마트에이아이",
+    via: "겟스마트에이아이를 통해 수행",
   },
   {
     year: 2025,
@@ -233,7 +233,6 @@ export const repeatClients = clients.filter(
 
 export const facts = {
   founded: 2023,
-  members: 11,
   projects: projects.length,
   clients: clients.length,
   repeat: repeatClients.length,
