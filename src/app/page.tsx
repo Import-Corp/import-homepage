@@ -1,255 +1,256 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import ProductTour from "@/components/ProductTour";
-import ServiceFigures from "@/components/ServiceFigures";
-import CaseHighlights from "@/components/CaseHighlights";
-import { cases } from "@/data/cases";
+import { clientNames, clients, countBy, facts, sectors } from "@/data/projects";
 
 export const metadata = pageMetadata("/");
+
+function More({ href, children }: { href: string; children: string }) {
+  return (
+    <Link className="ed-more" href={href}>
+      {children}
+      <svg width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    </Link>
+  );
+}
+
+const known = ["삼성SDS", "신한은행", "SK온", "KB손해보험", "삼성화재", "현대트랜시스"].filter(
+  (name) => clients.includes(name),
+);
+
+const troubles = [
+  "같은 숫자를 이 파일에서 저 파일로 다시 옮겨 적습니다",
+  "어느 파일이 최신인지, 이 숫자를 누가 언제 넣었는지 알기 어렵습니다",
+  "새 프로그램을 들여와도 익히기 어려워 다시 엑셀로 돌아갑니다",
+  "필요한 것을 설명했는데, 만들어진 것은 생각과 다릅니다",
+];
+
+const works: { name: string; body: string; href: string; img: string; alt: string }[] = [
+  {
+    name: "회사 프로그램 만들기",
+    body: "상담, 계약, 교육, 구매처럼 날마다 쓰는 프로그램을 새로 만들고, 쓰던 프로그램과 연결합니다",
+    href: "/development",
+    img: "/art/svc-build.webp",
+    alt: "어깨 너머로 본 큰 모니터. 표와 입력 칸이 있는 회사 프로그램이 떠 있고, 옆에 손으로 그린 화면 그림이 놓여 있다",
+  },
+  {
+    name: "반복적인 일 줄이기",
+    body: "옮겨 적기, 맞춰 보기, 모아서 정리하기처럼 손으로 반복하던 일을 AI가 대신 하게 합니다",
+    href: "/service",
+    img: "/art/svc-repeat.webp",
+    alt: "위에서 내려다본 책상. 왼쪽에 쌓인 서류 더미에서 나온 초록빛이 프리즘을 지나 오른쪽 노트북의 정리된 표로 이어진다",
+  },
+  {
+    name: "쓰던 문서 그대로 쓰기",
+    body: "우리 제품 Prism은 쓰던 엑셀 파일을 그대로 엽니다. 숫자가 어디서 왔고 언제 바뀌었는지가 자동으로 남습니다",
+    href: "/prism",
+    img: "/art/svc-doc.webp",
+    alt: "출력한 표 위에 놓인 프리즘. 초록빛이 종이의 칸과 뒤쪽 노트북 화면의 같은 칸을 잇는다",
+  },
+  {
+    name: "만든 뒤에도 관리하기",
+    body: "일이 바뀌면 프로그램도 따라 고치고, 문제가 생기면 바로 봅니다. 잘 쓰일 때까지 함께합니다",
+    href: "/fde",
+    img: "/art/svc-care.webp",
+    alt: "해 질 녘의 사무실. 빈 책상들 너머 한 자리에 두 사람이 남아 모니터를 함께 보고 있다",
+  },
+];
+
+const flow = [
+  ["들어가서 봅니다", "일하는 자리 옆에서 무엇이 불편한지 찾습니다"],
+  ["작게 만들어 써 봅니다", "며칠 안에 써 볼 수 있는 것부터 만듭니다"],
+  ["보면서 고칩니다", "쓰는 모습을 보고 그 자리에서 고칩니다"],
+  ["옆의 일로 넓힙니다", "한 가지가 풀리면 그 옆의 일로 넓혀 갑니다"],
+  ["제품에 담습니다", "여러 곳에서 겪는 불편은 Prism에 담습니다"],
+];
 
 export default function HomePage() {
   return (
     <>
-      <section className="hero2" aria-labelledby="hero-title">
+      <section className="ed-hero" aria-labelledby="hero-title">
         <div className="wrap">
-          <h1 className="t-hero" id="hero-title">
-            쓰는 순간, 문서가 <br />
-            <span className="hand">회사 데이터</span>가 됩니다
-          </h1>
-          <div className="hero2-sub">
-            <p className="t-body">하던 엑셀 양식 그대로 일하면, 그 일이 회사 데이터로 쌓입니다</p>
-            <div className="hero2-act">
-              <Link className="lnk" href="/service">
-                서비스 보기
-                <svg
-                  className="ic"
-                  width={16}
-                  height={16}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </Link>{" "}
-              <Link className="btn btn-main" href="/contact">
-                도입 상담 받기
-              </Link>
-            </div>
-          </div>
-        </div>
-        <ProductTour />
-      </section>
-      <section className="m-sec" aria-labelledby="m-do">
-        <div className="wrap">
-          <div className="m-head up">
-            <div>
-              <p className="t-tail">하는 일</p>
-              <h2 className="t-title" id="m-do">
-                일하는 방식을 바꾸라고 하지 않습니다
-              </h2>
-              <p className="t-body">새 기술을 고객이 하던 일 안으로 가져옵니다</p>
-            </div>
-            <Link className="lnk" href="/service">
-              서비스 개요 보기
-              <svg
-                className="ic"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </Link>
-          </div>
-          <ServiceFigures />
-        </div>
-      </section>
-      <section className="m-sec" aria-labelledby="m-prism">
-        <div className="wrap">
-          <div className="m-head up">
-            <div>
-              <p className="t-tail">제품</p>
-              <h2 className="t-title" id="m-prism">
-                우리가 만든 제품, Prism
-              </h2>
-              <p className="t-body">
-                엑셀 양식 그대로 쓰는 워크스페이스 엔진. 문서의 값마다 넷이 남습니다
-              </p>
-            </div>
-            <Link className="lnk" href="/prism">
-              Prism 보기
-              <svg
-                className="ic"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </Link>
-          </div>
-          <div className="pans pans-4 up">
-            <article className="pan">
-              <h3 className="t-name hand">출처</h3>
-              <p className="t-small">어디서 온 값인가</p>
-            </article>
-            <article className="pan">
-              <h3 className="t-name hand">기준일</h3>
-              <p className="t-small">언제의 값인가</p>
-            </article>
-            <article className="pan">
-              <h3 className="t-name hand">버전</h3>
-              <p className="t-small">몇 번째로 바뀐 값인가</p>
-            </article>
-            <article className="pan">
-              <h3 className="t-name hand">판단</h3>
-              <p className="t-small">누가 확인했는가</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section className="m-sec" aria-labelledby="m-flow">
-        <div className="wrap">
-          <div className="m-head up">
-            <div>
-              <p className="t-tail">도입 프로세스</p>
-              <h2 className="t-title" id="m-flow">
-                하던 방식 그대로 시작합니다
-              </h2>
-              <p className="t-body">새 업무를 요구하지 않습니다. 지금 쓰는 문서에서 시작합니다</p>
-            </div>
-            <Link className="lnk" href="/process">
-              도입 프로세스 보기
-              <svg
-                className="ic"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </Link>
-          </div>
-          <ol className="flow up" aria-label="도입 네 단계">
-            <li className="flow-step">
-              <span className="flow-dot" aria-hidden="true" />
-              <span className="t-num">01</span>
-              <h3 className="flow-name">상담</h3>
-              <p className="t-body">업무와 문서를 함께 봅니다</p>
-            </li>
-            <li className="flow-step">
-              <span className="flow-dot" aria-hidden="true" />
-              <span className="t-num">02</span>
-              <h3 className="flow-name">구축</h3>
-              <p className="t-body">양식을 열고 회사 데이터에 잇습니다</p>
-            </li>
-            <li className="flow-step">
-              <span className="flow-dot" aria-hidden="true" />
-              <span className="t-num">03</span>
-              <h3 className="flow-name">운영</h3>
-              <p className="t-body">쓰는 동안 함께 고칩니다</p>
-            </li>
-            <li className="flow-step">
-              <span className="flow-dot" aria-hidden="true" />
-              <span className="t-num">04</span>
-              <h3 className="flow-name">유지보수</h3>
-              <p className="t-body">바뀌는 양식을 따라갑니다</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-      <section className="asks up" aria-labelledby="asks-title">
-        <div className="wrap">
-          <h2 className="t-title" id="asks-title">
-            고객의 업무 안에서, 끝까지 해결합니다
-          </h2>
-          <div className="ask-grid">
-            <div className="ask-item">
-              <h3 className="t-ask">요구사항만 받아 적지 않습니다</h3>
-              <p className="t-body">실제 업무에서 문제를 찾습니다</p>
-            </div>
-            <div className="ask-item">
-              <h3 className="t-ask">정해진 범위에서 멈추지 않습니다</h3>
-              <p className="t-body">업무가 풀릴 때까지 고칩니다</p>
-            </div>
-            <div className="ask-item">
-              <h3 className="t-ask">납품하고 떠나지 않습니다</h3>
-              <p className="t-body">쓰이고 자리 잡을 때까지 함께합니다</p>
-            </div>
-            <div className="ask-item">
-              <h3 className="t-ask">고객의 데이터를 가져가지 않습니다</h3>
-              <p className="t-body">데이터는 언제나 고객의 것입니다</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      {cases.length > 0 && (
-        <section className="m-sec" aria-labelledby="m-case">
-          <div className="wrap">
-            <div className="m-head up">
-              <div>
-                <p className="t-tail">고객 사례</p>
-                <h2 className="t-title" id="m-case">
-                  먼저 쓴 회사가 대신 말합니다
-                </h2>
-                <p className="t-body">도입한 회사와 그 회사에서 달라진 일을 모았습니다</p>
-              </div>
-              <Link className="lnk" href="/cases">
-                모든 사례 보기
-                <svg
-                  className="ic"
-                  width={16}
-                  height={16}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </Link>
-            </div>
-            <CaseHighlights />
-          </div>
-        </section>
-      )}
-      <section className="m-cta" aria-labelledby="m-cta">
-        <div className="wrap up">
-          <h2 className="t-title" id="m-cta">
-            업무 하나로 시작합니다
-          </h2>
-          <p className="t-body">
-            지금 쓰는 양식 하나면 됩니다. 첫 문서를 함께 완성하고, 결과를 본 뒤 다음을 정합니다
+          <h1 id="hero-title">일하던 방식 그대로, 일은 더 쉽게</h1>
+          <p>
+            임포트의 개발자는 고객 회사 안에 들어가 함께 일합니다. 날마다 쓰는 프로그램을 만들고,
+            반복적인 일을 AI로 줄입니다
           </p>
-          <Link className="btn btn-main" href="/contact">
-            도입 상담 받기
-          </Link>
+          <dl className="ed-facts">
+            <div>
+              <dt>설립</dt>
+              <dd>{facts.founded}년</dd>
+            </div>
+            <div>
+              <dt>프로젝트</dt>
+              <dd>{facts.projects}건</dd>
+            </div>
+            <div>
+              <dt>함께한 기관과 기업</dt>
+              <dd>{facts.clients}곳</dd>
+            </div>
+            <div>
+              <dt>일을 다시 맡긴 곳</dt>
+              <dd>{facts.repeat}곳</dd>
+            </div>
+          </dl>
+          <p className="ed-with">{known.join(", ")} 등과 일했습니다</p>
+          <img
+            src="/art/work-office.webp"
+            alt="창밖으로 한강과 남산이 보이는 서울의 사무실. 사람들이 모니터 앞에서 일하고, 서류를 들고 지나가고, 창가에서 이야기한다. 앞 책상의 프리즘을 지난 빛이 초록빛으로 갈라져 출력한 표와 노트북 화면에 닿는다"
+            width={1536}
+            height={864}
+            fetchPriority="high"
+          />
+          <p className="ed-cap">
+            사람들은 늘 하던 대로 종이와 노트북으로 일합니다. 달라진 것은 책상에 놓인 프리즘
+            하나입니다
+          </p>
+        </div>
+      </section>
+
+      <section className="ed" aria-labelledby="ed-why">
+        <div className="wrap">
+          <h2 id="ed-why">일하는 방식을 바꾸라는 말이 가장 어렵습니다</h2>
+          <div className="ed-body up">
+            <p>
+              새 프로그램을 들여오면 대개 일하는 방식부터 바꾸라고 합니다. 하지만 바쁜 사람에게 새로
+              배울 시간은 없습니다. 그래서 좋은 프로그램도 쓰이지 않고, 불편은 그대로 남습니다
+            </p>
+            <h3 className="ed-sub">이런 불편에서 시작합니다</h3>
+            <ul className="ed-points">
+              {troubles.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed" aria-labelledby="ed-do">
+        <div className="wrap">
+          <h2 id="ed-do">그래서 임포트는 이런 일을 합니다</h2>
+          <div className="ed-body up">
+            <p>
+              쓰던 문서와 일하던 순서는 그대로 둡니다. 그 위에 필요한 프로그램을 만들고, 반복적인
+              일은 AI에게 맡깁니다
+            </p>
+            <div className="ed-cards">
+              {works.map((work) => (
+                <Link key={work.name} href={work.href} className="ed-card">
+                  <img src={work.img} alt={work.alt} width={1200} height={800} loading="lazy" />
+                  <h3>{work.name}</h3>
+                  <p>{work.body}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed" aria-labelledby="ed-way">
+        <div className="wrap">
+          <h2 id="ed-way">고객이 일하는 곳에 들어가서 만듭니다</h2>
+          <div className="ed-body up">
+            <p>
+              필요한 것을 말로 다 설명하기는 어렵습니다. 그래서 우리는 묻는 대신 옆에서 봅니다.
+              불편한 일 하나를 골라 며칠 안에 써 볼 수 있는 것을 만들고, 쓰는 모습을 보며 고칩니다.
+              이렇게 일하는 개발자를 FDE(Forward Deployed Engineer)라고 부릅니다
+            </p>
+            <img
+              src="/art/work-side.webp"
+              alt="창가 책상에 나란히 앉은 두 사람. 한 사람은 출력한 표에 펜으로 표시하고, 옆 사람은 노트북을 만지며 함께 들여다본다. 앞에 놓인 프리즘을 지난 초록빛이 표와 노트북 화면을 잇는다"
+              width={1536}
+              height={864}
+              loading="lazy"
+            />
+            <p className="ed-cap">고객 옆자리에 앉아, 쓰던 표를 같이 보며 만듭니다</p>
+            <h3 className="ed-sub">이런 순서로 일합니다</h3>
+            <ol className="ed-flow">
+              {flow.map(([name, body], index) => (
+                <li key={name}>
+                  <span>{index + 1}</span>
+                  <b>{name}</b>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ol>
+            <More href="/fde">일하는 방식 자세히 보기</More>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed" aria-labelledby="ed-work">
+        <div className="wrap">
+          <h2 id="ed-work">
+            {facts.founded}년부터, 프로젝트 {facts.projects}건
+          </h2>
+          <div className="ed-body up">
+            <p>
+              기관과 기업 {facts.clients}곳의 일을 했습니다. 그 가운데 {facts.repeat}곳은 일을 다시
+              맡겼고, {facts.founded}년 3월에 시작한 계약이 지금도 이어지고 있습니다
+            </p>
+            <dl className="ed-rows">
+              {sectors.map((sector) => (
+                <div key={sector}>
+                  <dt>{sector}</dt>
+                  <dd>{countBy(sector)}건</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="ed-names" aria-label="프로젝트로 함께한 기관과 기업">
+              {clientNames.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+            <More href="/projects">해 온 일과 계약 기간 모두 보기</More>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed" aria-labelledby="ed-prism">
+        <div className="wrap">
+          <h2 id="ed-prism">고객 회사에서 본 불편으로 만든 제품, Prism</h2>
+          <div className="ed-body up">
+            <p>
+              많은 회사가 엑셀 파일을 주고받으며 일합니다. Prism에서는 쓰던 엑셀 파일 그대로 일해도,
+              숫자마다 어디서 왔는지, 언제 바뀌었는지, 누가 확인했는지가 자동으로 남습니다
+            </p>
+            <p>
+              지금은 고객 실증 단계입니다. 국내 벤처캐피탈 고객사 한 곳과 실제 업무 데이터로 실증을
+              진행하고 있습니다. ERP 연동부터 제안서 작성, 검토, 제출까지 한 사이클을 완주했고,
+              고객사로부터 좋은 반응을 얻었습니다
+            </p>
+            <Link href="/prism" className="ed-shot">
+              <img
+                src="/art/prism-screen.webp"
+                alt="Prism 화면. 회사 프로그램에서 받은 펀드 여덟 개의 금액 표가 열려 있다"
+                width={1976}
+                height={1092}
+                loading="lazy"
+              />
+            </Link>
+            <p className="ed-note">
+              실제 제품 화면입니다. 보이는 숫자는 연습용으로 지어낸 것입니다
+            </p>
+            <More href="/prism">Prism이 움직이는 모습 보기</More>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed ed-cta" aria-labelledby="ed-cta">
+        <div className="wrap">
+          <div className="ed-cta-head">
+            <h2 id="ed-cta">작은 일 하나부터 시작합니다</h2>
+            <Link className="btn btn-line" href="/contact">
+              문의하기
+            </Link>
+          </div>
+          <div className="ed-body">
+            <p>
+              새로 만들 프로그램이든, 지금 쓰는 엑셀 파일 하나든 좋습니다. 먼저 함께 살펴보고 다음을
+              정합니다
+            </p>
+          </div>
         </div>
       </section>
     </>

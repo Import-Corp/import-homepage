@@ -1,4 +1,3 @@
-import { holdScroll } from "./hold";
 import { mapMarkup } from "./markup";
 import { IDLE, S, SAY, STEP, TALK, KIND, C, at0 } from "./model";
 export function mountTour(host) {
@@ -677,7 +676,6 @@ export function mountTour(host) {
     if (signal.aborted) return;
     st = "";
     go("q");
-    if (!calm) release = holdScroll(host, signal);
     requestAnimationFrame(tick);
   });
   return function () {

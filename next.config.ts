@@ -7,6 +7,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost && `https://${ve
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: siteUrl ? { NEXT_PUBLIC_SITE_URL: siteUrl } : {},
+  redirects: async () => [{ source: "/si", destination: "/development", permanent: true }],
 };
 
 export default function config(phase: string) {

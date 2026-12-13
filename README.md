@@ -33,4 +33,4 @@ npm start
 
 ## 화면 제목과 설명
 
-`src/lib/site.ts`의 `pages`에서 고친다. 고객 사례는 아직 없고(`src/data/cases.ts`), 개인정보처리방침은 초안이라 `noindex`로 검색에서 뺐다. 내용을 확정하면 `noindex`를 지운다.
+`src/lib/site.ts`의 `pages`에서 고친다. 수행 실적과 회사 연혁, 홈의 숫자(프로젝트 수, 함께한 곳 수, 구성원 수)는 모두 `src/data/projects.ts` 한 곳에서 나온다. 프로젝트를 한 줄 더하면 홈, 회사 소개, 시스템 통합, 수행 실적 화면이 함께 바뀐다. 고객 사례는 아직 없고(`src/data/cases.ts`), 개인정보처리방침은 초안이라 `noindex`로 검색에서 뺐다. 내용을 확정하면 `noindex`를 지운다.

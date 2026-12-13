@@ -20,25 +20,40 @@ type Item = {
 
 const menu: Item[] = [
   {
-    label: "서비스",
-    href: "/service",
-    panel: [
-      { label: "서비스 개요", href: "/service", note: "세 층으로 일하는 방식" },
-      { label: "Prism", href: "/prism", note: "엑셀 양식 그대로 쓰는 워크스페이스 엔진" },
-      { label: "도입 프로세스", href: "/process", note: "상담에서 유지보수까지" },
-    ],
-  },
-  { label: "고객 사례", href: "/cases" },
-  {
     label: "회사",
     href: "/company",
     panel: [
-      { label: "회사 개요", href: "/company", note: "우리가 지키는 것" },
-      { label: "조직", href: "/org", note: "일을 끝까지 맡는 구조" },
-      { label: "오시는 길", href: "/location", note: "주소와 약도" },
+      { label: "회사 소개", href: "/company", note: "어떤 회사이고 무엇을 해 왔는지" },
+      { label: "조직", href: "/org", note: "누가 어떤 일을 맡는지" },
+      { label: "오시는 길", href: "/location", note: "주소와 지도" },
     ],
   },
-  { label: "지원", href: "/contact" },
+  {
+    label: "하는 일",
+    href: "/fde",
+    panel: [
+      { label: "일하는 방식", href: "/fde", note: "고객 회사 안에서 함께 만듭니다 (FDE)" },
+      {
+        label: "회사 프로그램 만들기",
+        href: "/development",
+        note: "날마다 쓰는 프로그램을 만들고 관리",
+      },
+      { label: "반복적인 일 줄이기", href: "/service", note: "손으로 옮겨 적던 일을 AI가 대신" },
+      { label: "활용 사례", href: "/use-cases", note: "실제 일에서 쓰이는 모습" },
+      { label: "시작하는 순서", href: "/process", note: "문의부터 쓰기 시작할 때까지" },
+    ],
+  },
+  {
+    label: "Prism",
+    href: "/prism",
+    panel: [
+      { label: "Prism", href: "/prism", note: "쓰던 엑셀 파일 그대로 쓰는 우리 제품" },
+      { label: "핵심 기술", href: "/technology", note: "Prism에 담아 가는 여덟 가지" },
+      { label: "물류 재고", href: "/logistics", note: "받은 파일에서 바뀐 칸만 반영 (영상)" },
+      { label: "이커머스 재고", href: "/ecommerce", note: "날짜만 바꾸면 숫자가 따라 바뀜 (영상)" },
+    ],
+  },
+  { label: "해 온 일", href: "/projects" },
 ];
 
 function Icon({
@@ -175,7 +190,7 @@ export default function Header() {
           <Link href="/" aria-label="IMPORT 처음으로" onClick={leave}>
             <img
               className="logo"
-              src="/import-logo-dark.svg"
+              src="/import-logo-light.svg"
               alt="IMPORT"
               width={131}
               height={30}

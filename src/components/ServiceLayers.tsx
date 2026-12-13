@@ -1,16 +1,16 @@
 export default function ServiceLayers() {
   return (
-    <section className="lyr" aria-label="세 층">
+    <section className="lyr" aria-label="구성">
       <svg
         className="pic pic-3"
         viewBox="0 0 650 836"
         role="img"
-        aria-label="세 층 그림. 위는 앱 유리 판, 가운데는 엑셀 양식의 워크스페이스, 아래는 관계망이 그려진 회사 데이터 판. 앱의 도구가 셀의 확인으로, 확인된 값이 회사 데이터로 이어짐"
+        aria-label="구성 그림. 위는 앱 유리 판, 가운데는 엑셀 양식의 워크스페이스, 아래는 관계망이 그려진 회사 데이터 판. 앱의 도구가 셀의 확인으로, 확인된 값이 회사 데이터로 이어짐"
       >
         <defs>
           <radialGradient id="l3-pool">
-            <stop offset="0" stopColor="#1b1f26" />
-            <stop offset="1" stopColor="#0f1115" />
+            <stop offset="0" stopColor="#e9ecf0" />
+            <stop offset="1" stopColor="#ffffff" />
           </radialGradient>
           <filter id="l3-glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="8" />
@@ -22,7 +22,7 @@ export default function ServiceLayers() {
         <ellipse cx="325" cy="430" rx="325" ry="400" fill="url(#l3-pool)" />
         <g className="l3 l3-carbon">
           <g transform="translate(0 12) matrix(0.809 -0.32 0.588 0.441 4 648)">
-            <rect width="520" height="374" rx="20" fill="#151f45" />
+            <rect width="520" height="374" rx="20" fill="#0c2b1c" />
           </g>
           <g transform="matrix(0.809 -0.32 0.588 0.441 4 648)">
             <rect
@@ -30,7 +30,7 @@ export default function ServiceLayers() {
               height="374"
               rx="20"
               fill="none"
-              stroke="#4f7cff"
+              stroke="#12804a"
               strokeWidth="6"
               opacity=".6"
               filter="url(#l3-glow)"
@@ -39,20 +39,20 @@ export default function ServiceLayers() {
               width="520"
               height="374"
               rx="20"
-              fill="#1f2e63"
-              stroke="#a9c0f2"
+              fill="#123f2a"
+              stroke="#b9d9c8"
               strokeOpacity=".55"
               strokeWidth="1.5"
             />
             <g className="l3-net">
               <path
                 d="M58 226L90 110M90 110L200 62M200 62L340 56M340 56L436 122M436 122L470 236M470 236L386 306M386 306L270 326M270 326L150 296M150 296L58 226M245 200L200 62M245 200L436 122M245 200L386 306M245 200L150 296M245 200L128 196M128 196L90 110M128 196L58 226M245 200L340 56"
-                stroke="#a9c0f2"
+                stroke="#b9d9c8"
                 strokeOpacity=".6"
                 strokeWidth="2"
                 fill="none"
               />
-              <g fill="#dfe8ff">
+              <g fill="#dcefe5">
                 <circle cx="90" cy="110" r="13" />
                 <circle cx="200" cy="62" r="9" />
                 <circle cx="340" cy="56" r="9" />
@@ -70,11 +70,11 @@ export default function ServiceLayers() {
               cx="245"
               cy="200"
               r="20"
-              fill="#8fa9ef"
+              fill="#6fb894"
               opacity=".55"
               filter="url(#l3-soft)"
             />
-            <circle cx="245" cy="200" r="12" fill="#eef3ff" />
+            <circle cx="245" cy="200" r="12" fill="#eef7f2" />
           </g>
           <g className="l3-stack">
             <g transform="translate(0 0) matrix(0.809 -0.32 0.588 0.441 4 648)">
@@ -84,8 +84,8 @@ export default function ServiceLayers() {
                 width="62"
                 height="46"
                 rx="8"
-                fill="#2a3f86"
-                stroke="#a9c0f2"
+                fill="#0f5c37"
+                stroke="#b9d9c8"
                 strokeWidth="1.5"
               />
             </g>
@@ -96,8 +96,8 @@ export default function ServiceLayers() {
                 width="62"
                 height="46"
                 rx="8"
-                fill="#2a3f86"
-                stroke="#a9c0f2"
+                fill="#0f5c37"
+                stroke="#b9d9c8"
                 strokeWidth="1.5"
               />
             </g>
@@ -108,8 +108,8 @@ export default function ServiceLayers() {
                 width="62"
                 height="46"
                 rx="8"
-                fill="#2a3f86"
-                stroke="#a9c0f2"
+                fill="#0f5c37"
+                stroke="#b9d9c8"
                 strokeWidth="1.5"
               />
             </g>
@@ -155,7 +155,7 @@ export default function ServiceLayers() {
         <path
           className="l3-link l3-link-2"
           d="M319.8 333.2V657.8"
-          stroke="#8fa9ef"
+          stroke="#6fb894"
           strokeWidth="3"
           fill="none"
         />
@@ -220,11 +220,11 @@ export default function ServiceLayers() {
           <span className="lyr-no">01</span>
           <div>
             <h2 className="lyr-name">
-              앱 레이어 <span>Apps</span>
+              도구 <span>Apps</span>
             </h2>
             <p className="lyr-line">필요한 순간, 필요한 도구를 꺼내 씁니다</p>
             <p className="lyr-sub">
-              기본 앱과 앱 스토어를 통해 업무에 필요한 도구를 확장할 수 있습니다
+              기본 도구에 더해, 일에 필요한 도구를 골라 더할 수 있습니다
             </p>
           </div>
         </li>
@@ -232,22 +232,22 @@ export default function ServiceLayers() {
           <span className="lyr-no">02</span>
           <div>
             <h2 className="lyr-name">
-              워크스페이스 <span>Workspace</span>
+              문서 <span>Workspace</span>
             </h2>
-            <p className="lyr-line">익숙한 엑셀 양식 그대로 사용합니다</p>
-            <p className="lyr-sub">기존 업무 환경을 유지하면서 작성하고 검토합니다</p>
+            <p className="lyr-line">쓰던 엑셀 파일을 그대로 엽니다</p>
+            <p className="lyr-sub">늘 보던 화면에서 쓰고 확인합니다</p>
           </div>
         </li>
         <li data-l="3">
           <span className="lyr-no">03</span>
           <div>
             <h2 className="lyr-name">
-              회사 데이터 <span>Ontology</span>
+              회사 기록 <span>Data</span>
             </h2>
             <p className="lyr-line">
               일할수록 회사의 <b className="hand">업무 지도</b>가 완성됩니다
             </p>
-            <p className="lyr-sub">문서와 업무에서 발생한 데이터, 관계, 출처와 이력이 축적됩니다</p>
+            <p className="lyr-sub">문서에 적은 숫자가 어디서 왔는지, 서로 어떻게 이어지는지, 언제 바뀌었는지가 쌓입니다</p>
           </div>
         </li>
       </ol>

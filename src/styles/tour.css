@@ -8,7 +8,7 @@
   padding: 0;
   border: 1px solid var(--dk-line-strong);
   border-radius: 50%;
-  background: rgba(15, 17, 21, 0.82);
+  background: var(--dk-bg);
   color: var(--dk-ink);
   cursor: pointer;
 }
@@ -904,4 +904,21 @@
 .c4-hold button:focus-visible {
   outline: 2px solid var(--dk-hand);
   outline-offset: 2px;
+}
+
+/* 체험 화면 안과 안내 알약은 어두운 바탕 그대로 둔다 */
+.w2-frame,
+.c4-hold {
+  --dk-bg: #0f1115;
+  --dk-pool: #15181d;
+  --dk-obj-top: #262a32;
+  --dk-obj-bot: #16181d;
+  --dk-well: #0b0c0f;
+  --dk-line: rgba(255, 255, 255, 0.08);
+  --dk-line-strong: rgba(255, 255, 255, 0.24);
+  --dk-rim: rgba(255, 255, 255, 0.14);
+  --dk-ink: #eef0f3;
+  --dk-ink-2: #b9bfc9;
+  --dk-muted: #8b919c;
+  --dk-hand: #34c672;
 }

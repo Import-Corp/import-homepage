@@ -133,7 +133,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
               />
             </g>
           </g>
@@ -173,7 +173,7 @@ export default function ServiceFigures() {
                 strokeWidth="1"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -213,7 +213,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
               />
             </g>
           </g>
@@ -253,14 +253,14 @@ export default function ServiceFigures() {
                 strokeWidth="1"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
         </svg>
         <figcaption>
-          <h3>들여옵니다</h3>
-          <p>흩어져 있는 새 기술 가운데 고객의 일에 쓸 것을 골라 가져옵니다</p>
+          <h3>골라 옵니다</h3>
+          <p>수많은 새 기술 가운데 고객의 일에 정말 쓸모 있는 것만 골라 옵니다</p>
         </figcaption>
       </figure>
       <figure className="fig rv" style={{ "--d": "110ms" } as CSSProperties}>
@@ -292,7 +292,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -323,7 +323,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -354,7 +354,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -385,7 +385,7 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".2", stroke: "#8fa9ef" }}
+                style={{ fill: "#12804a", fillOpacity: ".2", stroke: "#6fb894" }}
               />
             </g>
           </g>
@@ -416,14 +416,14 @@ export default function ServiceFigures() {
                 strokeWidth="1.2"
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
               />
             </g>
           </g>
         </svg>
         <figcaption>
           <h3>맞춥니다</h3>
-          <p>고객이 일하던 방식과 쓰던 양식에 맞게 다듬습니다</p>
+          <p>고객이 일하던 순서와 쓰던 파일에 맞게 다듬습니다</p>
         </figcaption>
       </figure>
       <figure className="fig rv" style={{ "--d": "220ms" } as CSSProperties}>
@@ -472,9 +472,9 @@ export default function ServiceFigures() {
               y="84"
               width="44"
               height="28"
-              fill="#ffc000"
+              fill="#34c672"
               fillOpacity=".22"
-              stroke="#ffc000"
+              stroke="#34c672"
               strokeWidth="1.6"
               vectorEffect="non-scaling-stroke"
             />
@@ -518,7 +518,7 @@ export default function ServiceFigures() {
                   strokeWidth="1.2"
                   fill="none"
                   vectorEffect="non-scaling-stroke"
-                  style={{ fill: "#4f74d9", fillOpacity: ".62", stroke: "#c3d2ff" }}
+                  style={{ fill: "#12804a", fillOpacity: ".62", stroke: "#cfe7da" }}
                 />
               </g>
             </g>
@@ -526,7 +526,7 @@ export default function ServiceFigures() {
         </svg>
         <figcaption>
           <h3>쉬워집니다</h3>
-          <p>늘 쓰던 문서 안에서, 하던 일이 더 쉬워집니다</p>
+          <p>늘 쓰던 문서를 그대로 쓰는데, 하던 일이 더 쉬워집니다</p>
         </figcaption>
       </figure>
     </section>

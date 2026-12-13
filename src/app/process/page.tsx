@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import SubNav from "@/components/SubNav";
 
 export const metadata = pageMetadata("/process");
 
@@ -11,55 +12,50 @@ export default function ProcessPage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <nav className="subnav" aria-label="서비스 안의 화면">
-              <Link href="/service">서비스 개요</Link> <Link href="/prism">Prism</Link>{" "}
-              <Link href="/process" aria-current="page">
-                도입 프로세스
-              </Link>
-            </nav>
-            <p className="t-tail">도입 프로세스</p>
-            <h1 className="t-title">하던 방식 그대로 시작합니다</h1>
-            <p className="t-body">새 업무를 요구하지 않습니다. 지금 쓰는 문서에서 시작합니다</p>
+            <SubNav group="work" />
+            <p className="t-tail">시작하는 순서</p>
+            <h1 className="t-title">일하던 방식 그대로 시작합니다</h1>
+            <p className="t-body">새로 배울 것이 없습니다. 지금 쓰는 엑셀 파일 하나로 시작합니다</p>
           </div>
-          <ol className="flow" aria-label="도입 네 단계">
+          <ol className="flow" aria-label="시작하는 네 단계">
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">01</span>
-              <h2 className="flow-name">상담</h2>
+              <h2 className="flow-name">함께 보기</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
-                <dd>업무와 문서를 함께 봅니다</dd>
+                <dd>어떤 일을 어떤 파일로 하시는지 함께 봅니다</dd>
                 <dt>준비하실 것</dt>
-                <dd>지금 쓰는 양식 하나</dd>
+                <dd>지금 쓰는 엑셀 파일 하나</dd>
               </dl>
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">02</span>
-              <h2 className="flow-name">구축</h2>
+              <h2 className="flow-name">연결하기</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
-                <dd>양식을 열고 회사 데이터에 잇습니다</dd>
+                <dd>그 파일을 회사의 다른 자료와 연결해, 숫자가 자동으로 들어오게 합니다</dd>
                 <dt>준비하실 것</dt>
-                <dd>실무 담당자 한두 분</dd>
+                <dd>그 일을 직접 하시는 한두 분</dd>
               </dl>
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">03</span>
-              <h2 className="flow-name">운영</h2>
+              <h2 className="flow-name">써 보기</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
-                <dd>쓰는 동안 함께 고칩니다</dd>
+                <dd>쓰시는 것을 보며 불편한 곳을 고칩니다</dd>
                 <dt>준비하실 것</dt>
-                <dd>정기적인 의견</dd>
+                <dd>써 보신 의견</dd>
               </dl>
             </li>
             <li className="flow-step">
               <span className="flow-dot" aria-hidden="true" /> <span className="t-num">04</span>
-              <h2 className="flow-name">유지보수</h2>
+              <h2 className="flow-name">관리하기</h2>
               <dl className="flow-facts">
                 <dt>우리가 하는 일</dt>
-                <dd>바뀌는 양식을 따라갑니다</dd>
+                <dd>파일의 모양이 바뀌면 거기에 맞춰 고칩니다</dd>
                 <dt>준비하실 것</dt>
-                <dd>바뀐 양식</dd>
+                <dd>바뀐 파일</dd>
               </dl>
             </li>
           </ol>
@@ -67,12 +63,16 @@ export default function ProcessPage() {
             <h2 className="t-name">약속</h2>
             <div className="rows">
               <div className="row">
-                <h3 className="t-name">한 건으로 시작</h3>
-                <p className="t-body">첫 문서를 함께 완성하고, 결과를 본 뒤 다음을 정합니다</p>
+                <h3 className="t-name">파일 하나로 시작</h3>
+                <p className="t-body">
+                  첫 파일을 함께 끝까지 해 보고, 결과를 보신 뒤 다음을 정합니다
+                </p>
               </div>
               <div className="row">
-                <h3 className="t-name">데이터는 고객의 것</h3>
-                <p className="t-body">작성되는 모든 데이터의 소유권은 고객사에 있습니다</p>
+                <h3 className="t-name">자료는 고객의 것</h3>
+                <p className="t-body">
+                  쓰면서 쌓이는 모든 자료는 고객 회사의 것입니다. 우리가 가져가지 않습니다
+                </p>
               </div>
             </div>
             <div className="btns">

@@ -15,18 +15,18 @@ import {
 import Link from "next/link";
 
 const kinds = [
-  { value: "product", label: "제품 문의", cell: "B3", hint: "쓰는 문서와 궁금한 점을 적어 주세요" },
-  { value: "support", label: "유지보수 지원", cell: "C3", hint: "쓰는 제품과 겪는 문제를 적어 주세요" },
-  { value: "etc", label: "기타", cell: "D3", hint: "문의할 내용을 적어 주세요" },
+  { value: "product", label: "개발 문의", cell: "B3", hint: "만들고 싶은 프로그램이나 불편한 일, 궁금한 점을 적어 주세요" },
+  { value: "support", label: "쓰는 중 도움", cell: "C3", hint: "쓰는 제품과 겪는 문제를 적어 주세요" },
+  { value: "etc", label: "그 밖의 문의", cell: "D3", hint: "투자, 제휴, 그 밖에 문의할 내용을 적어 주세요" },
 ] as const;
 type Kind = (typeof kinds)[number]["value"];
 
 const GUIDE = "흰 칸에 적고 문의 보내기를 눌러 주세요";
-const FILE_HINT = "엑셀, 한글 양식 파일";
+const FILE_HINT = "지금 쓰는 엑셀, 한글 파일";
 const LAST_ROW = 21;
 const INQUIRY_URL = process.env.NEXT_PUBLIC_INQUIRY_URL || "https://workspace.import.town/api/inbox/inquiry";
 const SEND_FAIL = "보내지 못했습니다. 잠시 뒤 다시 보내 주세요";
-const sentText = (id: string) => (id ? `문의를 보냈습니다. 접수 번호 ${id} · 담당자가 이메일로 답드립니다` : "문의를 보냈습니다. 담당자가 이메일로 답드립니다");
+const sentText = (id: string) => (id ? `문의를 보냈습니다. 접수 번호는 ${id}입니다. 담당자가 이메일로 답드립니다` : "문의를 보냈습니다. 담당자가 이메일로 답드립니다");
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 const at = (row: number, span = 1): CSSProperties => ({
@@ -40,7 +40,7 @@ export interface ContactSheetProps {
 
 export default function ContactSheet({ className, style }: ContactSheetProps) {
   const [kind, setKind] = useState<Kind>("product");
-  const [fx, setFx] = useState({ cell: "B3", value: "제품 문의" });
+  const [fx, setFx] = useState({ cell: "B3", value: "개발 문의" });
   const [note, setNote] = useState({ text: GUIDE, bad: false });
   const [status, setStatus] = useState("준비");
   const [fileName, setFileName] = useState("");
@@ -189,7 +189,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
     setKind("product");
     setFileName("");
     setErrors({});
-    setFx({ cell: "B3", value: "제품 문의" });
+    setFx({ cell: "B3", value: "개발 문의" });
     setNote({ text: GUIDE, bad: false });
     setStatus("준비");
     opened.current = Date.now();
@@ -370,7 +370,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
               <input id="f-tel" name="tel" type="tel" autoComplete="tel" placeholder="전화번호" maxLength={30} data-cell="B7" data-check="연락처" aria-invalid={bad("f-tel")} aria-describedby={whyId("f-tel")} />
               {why("f-tel")}
             </div>
-            {label(8, "쓰는 양식", "f-file", true)}
+            {label(8, "쓰는 파일", "f-file", true)}
             <div className="sq-in" style={at(8)}>
               <label className="sq-file">
                 <input
@@ -417,7 +417,7 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
               <>
                 이름, 회사, 이메일, 문의 내용
                 <br />
-                연락처와 양식 파일은 적거나 올리신 경우에만 수집합니다
+                연락처와 파일은 적거나 올리신 경우에만 수집합니다
               </>,
             )}
             {readOnly(17, "이용 목적", "문의 내용 확인과 답변")}

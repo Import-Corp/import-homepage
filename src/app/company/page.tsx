@@ -1,6 +1,8 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { facts, milestones, projects, years } from "@/data/projects";
+import { company } from "@/lib/site";
 
 export const metadata = pageMetadata("/company");
 
@@ -12,19 +14,21 @@ export default function CompanyPage() {
         <div className="wrap">
           <nav className="subnav" aria-label="회사 안의 화면">
             <Link href="/company" aria-current="page">
-              회사 개요
+              회사 소개
             </Link>{" "}
             <Link href="/org">조직</Link> <Link href="/location">오시는 길</Link>
           </nav>
           <section className="co-sec co-two co-first">
             <div className="co-side">
-              <p className="t-tail">회사 개요</p>
+              <p className="t-tail">회사 소개</p>
               <h1 className="co-title">임포트 주식회사</h1>
               <p className="co-lead">
-                2023년 설립 이후 소개로 이어진 프로젝트를 맡으며 성장해 왔습니다.
+                2023년에 세운 회사입니다. 개발자가 고객 회사 안에 들어가 함께 일하며 프로그램을
+                만듭니다.
               </p>
               <p className="co-lead">
-                금융과 공공의 업무 시스템을 만들고, 문서 업무를 위한 제품을 만듭니다.
+                은행, 공공기관, 기업이 날마다 쓰는 프로그램을 만듭니다. 엑셀로 하던 일을 AI가
+                도와주는 제품 Prism도 만듭니다.
               </p>
             </div>
             <dl className="co-info">
@@ -45,8 +49,10 @@ export default function CompanyPage() {
                 <dd>시스템 통합, 소프트웨어 개발</dd>
               </div>
               <div>
-                <dt>구성원</dt>
-                <dd>11명</dd>
+                <dt>메일</dt>
+                <dd>
+                  <a href={`mailto:${company.email}`}>{company.email}</a>
+                </dd>
               </div>
               <div>
                 <dt>자격</dt>
@@ -62,54 +68,84 @@ export default function CompanyPage() {
           </section>
           <section className="co-sec co-two">
             <div className="co-side">
+              <h2 className="co-h2">우리가 하려는 일</h2>
+            </div>
+            <div className="co-vision">
+              <div>
+                <p className="t-tail">지금 하는 일</p>
+                <p className="t-ask">일하던 방식은 그대로 두고, 일을 더 쉽게 만듭니다</p>
+                <p className="t-body">
+                  AI 같은 새 기술을 쓰려면 일하는 방식을 통째로 바꿔야 할 때가 많습니다. 우리는 쓰던
+                  엑셀 파일과 일하던 순서는 그대로 두고, 그 안에 새 기술을 넣어 드립니다
+                </p>
+              </div>
+              <div>
+                <p className="t-tail">가려는 곳</p>
+                <p className="t-ask">평소처럼 일하기만 해도, 회사의 기록이 쌓이게 합니다</p>
+                <p className="t-body">
+                  많은 회사가 엑셀 파일로 일하지만, 그 안의 숫자는 파일 속에 흩어져 있습니다.
+                  평소처럼 칸을 채우면 그 내용이 회사 기록으로 모여서, 나중에 찾고 모아 보기 쉽게
+                  만들려 합니다
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="co-sec co-two">
+            <div className="co-side">
+              <h2 className="co-h2">숫자로 보는 임포트</h2>
+            </div>
+            <dl className="cp-stats co-stats">
+              <div>
+                <dt>설립</dt>
+                <dd>{facts.founded}</dd>
+              </div>
+              <div>
+                <dt>맡은 프로젝트</dt>
+                <dd>
+                  {facts.projects}
+                  <small>건</small>
+                </dd>
+              </div>
+              <div>
+                <dt>함께한 기관과 기업</dt>
+                <dd>
+                  {facts.clients}
+                  <small>곳</small>
+                </dd>
+              </div>
+              <div>
+                <dt>일을 다시 맡긴 곳</dt>
+                <dd>
+                  {facts.repeat}
+                  <small>곳</small>
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <section className="co-sec co-two">
+            <div className="co-side">
               <h2 className="co-h2">회사 연혁</h2>
             </div>
             <ol className="hs">
-              <li className="now">
-                <span className="co-year">2026</span>
-                <ul>
-                  <li>워크스페이스 엔진 Prism 출시</li>
-                  <li>IMM 자산운용사 AI 및 Admin 회계 시스템 개발 (겟스마트에이아이)</li>
-                  <li>소방안전원 시스템 유지보수</li>
-                  <li>에코비트 통합운영관리 시스템 용역 (겟스마트에이아이)</li>
-                  <li>삼성SDS LMS 개발 고도화 용역 (겟스마트에이아이)</li>
-                  <li>코리안리재보험 솔로몬시스템 고도화 용역</li>
-                  <li>에코비트 프로젝트 1, 2차 (겟스마트에이아이)</li>
-                </ul>
-              </li>
-              <li>
-                <span className="co-year">2025</span>
-                <ul>
-                  <li>{"Jeisys 메디칼 LMS & Webinars"}</li>
-                  <li>하나캐피탈 앱웹 접근성 강화 및 개선 사업</li>
-                  <li>KB손해보험 장기 GA TM 하이브리드 세일즈 시스템 구축</li>
-                  <li>{"소방안전원 교육관리 시스템 & 포탈 차세대 구축"}</li>
-                  <li>흥국생명 방카슈랑스 시스템 운영</li>
-                  <li>SK 온 MDM NPP(MRO) 고도화, PP 기준정보 내재화</li>
-                </ul>
-              </li>
-              <li>
-                <span className="co-year">2024</span>
-                <ul>
-                  <li>국가과학기술인력개발원 알파캠퍼스 시스템 고도화 사업</li>
-                  <li>SK 온 Infra 구매 프로세스 개선(Bi-on)</li>
-                  <li>삼성화재 TM 미러링 방식 전자청약 시스템 구축</li>
-                  <li>{"현대트랜시스 R&D 통합 관리 플랫폼 구축"}</li>
-                  <li>롯데손해보험 보이는 TM(TM Mirroring) 시스템 구축</li>
-                </ul>
-              </li>
-              <li>
-                <span className="co-year">2023</span>
-                <ul>
-                  <li>OCEAN-H 확산구축 및 BiOK 고도화</li>
-                  <li>㈜교원 N 구몬 앱 개발</li>
-                  <li>한국교직원공제회 모바일 APP 구축 및 홈페이지 개발</li>
-                  <li>신한은행 기업비대면 추가 DT 과제</li>
-                  <li>서울외국인주민지원센터 포탈 고도화 및 유지보수</li>
-                  <li>서울외국인주민지원센터 상담시스템 고도화 및 유지보수</li>
-                  <li>임포트 주식회사 법인 설립</li>
-                </ul>
-              </li>
+              {years.map((year, index) => (
+                <li key={year} className={index === 0 ? "now" : undefined}>
+                  <span className="co-year">{year}</span>
+                  <ul>
+                    {[
+                      ...(milestones[year]?.first ?? []),
+                      ...projects
+                        .filter((item) => item.year === year)
+                        .map(
+                          (item) =>
+                            `${Number(item.start.slice(5))}월 ${item.title}${item.via ? ` (${item.via})` : ""}`,
+                        ),
+                      ...(milestones[year]?.last ?? []),
+                    ].map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
             </ol>
           </section>
         </div>

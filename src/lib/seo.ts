@@ -10,7 +10,6 @@ const keywords = [
   "문서 자동화",
   "ERP 자동화",
   "자동화",
-  "SI",
   "시스템통합",
   "소프트웨어 개발",
 ];
@@ -59,13 +58,14 @@ export const siteJsonLd = {
         "문서 자동화",
         "엑셀 자동화",
         "ERP 자동화",
-        "시스템통합(SI)",
+        "시스템 통합",
         "소프트웨어 개발",
       ],
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       description: pages["/"].description,
       telephone: `+82-${company.phone.slice(1)}`,
+      email: company.email,
       address: {
         "@type": "PostalAddress",
         addressCountry: "KR",
