@@ -106,7 +106,7 @@ export default function FdePage() {
               ])}
             </div>
             <Link className="ed-more" href="/projects">
-              이렇게 해 온 일 보기
+              이렇게 한 프로젝트 보기
               <svg width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
               </svg>

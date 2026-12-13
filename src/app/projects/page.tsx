@@ -13,7 +13,7 @@ export default function ProjectsPage() {
       <section className="page">
         <div className="wrap">
           <div className="page-head">
-            <p className="t-tail">해 온 일</p>
+            <p className="t-tail">프로젝트</p>
             <h1 className="t-title">
               {facts.founded}년부터, 프로젝트 {facts.projects}건
             </h1>
