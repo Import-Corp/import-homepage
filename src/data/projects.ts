@@ -10,6 +10,8 @@ export type Project = {
   sector: Sector;
   // 연혁에 괄호로 함께 적혀 있던 회사
   via?: string;
+  // 고객 이름을 밝히지 않는 일. 업종만 적는다
+  unnamed?: boolean;
 };
 
 export const sectors: Sector[] = ["금융·보험", "공공", "제조", "민간·IT"];
@@ -23,8 +25,9 @@ export const projects: Project[] = [
     year: 2026,
     start: "2026.08",
     end: "2026.12",
-    client: "IMM",
-    title: "IMM 자산운용사 AI 및 Admin 회계 시스템 개발",
+    client: "자산운용사",
+    unnamed: true,
+    title: "자산운용사 AI 및 Admin 회계 시스템 개발",
     sector: "금융·보험",
     via: "겟스마트에이아이를 통해 수행",
   },
@@ -218,6 +221,11 @@ export const milestones: Record<number, { first?: string[]; last?: string[] }> =
 export const years = [...new Set(projects.map((item) => item.year))];
 
 export const clients = [...new Set(projects.map((item) => item.client).filter(Boolean))];
+
+// 이름을 밝혀도 되는 곳만
+export const clientNames = clients.filter(
+  (name) => !projects.some((item) => item.unnamed && item.client === name),
+);
 
 export const countBy = (sector: Sector) => projects.filter((item) => item.sector === sector).length;
 

@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { clients, countBy, facts, sectors } from "@/data/projects";
+import { clientNames, clients, countBy, facts, sectors } from "@/data/projects";
 
 export const metadata = pageMetadata("/");
 
@@ -198,7 +198,7 @@ export default function HomePage() {
               ))}
             </dl>
             <ul className="ed-names" aria-label="프로젝트로 함께한 기관과 기업">
-              {clients.map((name) => (
+              {clientNames.map((name) => (
                 <li key={name}>{name}</li>
               ))}
             </ul>
