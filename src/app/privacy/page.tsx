@@ -92,7 +92,7 @@ const sections: { title: string; body: (ReactNode | [string, string][])[] }[] = 
       [
         ["담당", "개인정보 보호 담당"],
         ["전화", company.phone],
-        ["이메일", "privacy@import.town"],
+        ["이메일", company.email],
       ],
     ],
   },
