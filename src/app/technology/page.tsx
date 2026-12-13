@@ -1,63 +1,58 @@
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { Fragment } from "react";
 import SubNav from "@/components/SubNav";
 
 export const metadata = pageMetadata("/technology");
 
-const techs: { name: string; term: string; body: string; example: string }[] = [
+const techs: { name: string; term: string; body: string; next?: boolean }[] = [
   {
     name: "일할수록 넓어지는 업무 지도",
-    term: "온톨로지 · Self-Evolving Ontology",
-    body: "문서를 쓰고 검토하다 보면 회사에서 쓰는 말과 그 사이의 관계가 드러납니다. 이것을 연결해 회사의 업무 지도를 만들고, 다음 문서를 쓸 때 다시 꺼내 씁니다",
-    example:
-      "제안서에 반복해서 나오는 펀드, 운용사, 운용하는 사람을 연결해 두면, 다음 제안서에서 다시 찾지 않아도 됩니다",
+    term: "온톨로지, Self-Evolving Ontology",
+    body: "문서를 다룰 때마다 회사의 업무 개념이 표준 항목으로 쌓입니다. 새로 발견한 개념은 담당자 승인을 거쳐 지도에 더해지므로, 쓸수록 회사를 더 잘 아는 시스템이 됩니다",
   },
   {
     name: "파일 종류를 가리지 않는 문서",
     term: "Universal Document Engine",
-    body: "엑셀, 워드, 파워포인트, PDF, 한글 파일 어느 것이든 표와 항목의 뜻을 그대로 읽습니다. 같은 숫자를 여러 양식에 맞춰 넣어 줍니다",
-    example: "엑셀로 관리하는 실적을 제안서의 표와 발표 자료에 각각 맞는 모양으로 넣습니다",
+    body: "엑셀 원본의 서식과 구조를 그대로 지키면서 값을 채우고 고칩니다. 지금은 엑셀이 되고, 한글, 워드, PPT로 지원 범위를 넓혀 가고 있습니다",
   },
   {
     name: "검토를 미리 준비하는 AI",
     term: "Autonomous Review Engine",
-    body: "지난번과 달라진 곳, 자료끼리 서로 맞지 않는 곳, 빠뜨린 요구사항을 AI가 먼저 찾아 둡니다. 사람은 확인할 곳만 보면 됩니다",
-    example:
-      "공고가 요구한 기준 날짜와 제안서에 적은 날짜가 다르면, 해당 칸과 공고 문구를 나란히 보여 줍니다",
+    body: "제출 전에 칸마다 ERP 값과 지난 제출 문서를 대조해, 사람이 확인해야 할 곳만 먼저 보여 줍니다. 검토 시간이 확인이 필요한 곳에만 쓰입니다",
   },
   {
     name: "결정한 이유를 기억하는 기록",
     term: "Decision Memory",
-    body: "결론만 남기지 않습니다. 그때 본 자료, 적용한 기준, 예외로 둔 이유, 승인한 사람까지 함께 남겨서 왜 그렇게 정했는지 나중에 다시 볼 수 있습니다",
-    example: "어떤 펀드를 실적 합계에서 뺀 이유와 승인 기록을 다음 제출 때 바로 확인합니다",
-  },
-  {
-    name: "회사 일의 흐름을 미리 돌려 보기",
-    term: "디지털 트윈 · Organizational Digital Twin",
-    body: "누가 어떤 문서를 맡고 누구의 승인을 거치는지를 바탕으로 일의 흐름을 그대로 옮겨 놓습니다. 조건이 바뀌면 어디에 영향이 가는지 미리 볼 수 있습니다",
-    example: "제출 마감이 앞당겨지면 어느 자료 모으기와 승인 단계에서 막히는지 확인합니다",
+    body: "「이번 제출에만 이 값으로」 같은 사람의 판단과 그 이유가 회사의 기록으로 남습니다. 담당자가 바뀌어도 같은 질문을 다시 하지 않습니다",
   },
   {
     name: "맡긴 범위 안에서 일하는 AI",
-    term: "에이전트 · Trusted Autonomous Agents",
-    body: "AI가 허락받은 범위 안에서 자료를 모으고, 초안을 쓰고, 검토를 요청합니다. 다음 단계로 넘어갈지는 정해 둔 승인 규칙을 따릅니다",
-    example:
-      "최신 실적을 찾아 초안을 준비하고, 승인하는 사람의 확인을 받은 뒤에 제출용 파일을 만듭니다",
+    term: "에이전트, Trusted Autonomous Agents",
+    body: "AI는 조회하고 정리하는 데까지 일하고, 값을 확정하는 일은 사람이 합니다. 중요한 예외는 다른 사람의 승인을 거쳐야 제출됩니다. 금융 업무에 맞는 통제 구조입니다",
   },
   {
     name: "숫자마다 따라다니는 근거",
     term: "Verifiable Knowledge",
-    body: "문서의 숫자 하나하나에 어느 자료에서 왔는지, 언제 기준인지, 어떻게 계산했는지, 누가 확인했는지가 붙어 있습니다",
-    example: "제안서의 금액을 누르면 원래 자료와 적용한 환율, 단위를 바꾼 과정을 볼 수 있습니다",
+    body: "모든 숫자에 출처가 붙습니다. ERP에서 왔는지, 계산했는지, 사람이 고쳤는지, 어느 기준일의 값인지까지 바로 확인할 수 있습니다",
   },
   {
     name: "기술을 몰라도 쓸 수 있는 화면",
     term: "Invisible UX",
-    body: "어려운 구조를 따로 배우지 않아도 됩니다. 문서를 쓰고 검토하는 화면에서 필요한 자료와 확인 버튼이 바로 나옵니다",
-    example:
-      "익숙한 표에서 '실적 채우기'를 누르면, 자동으로 들어간 숫자와 확인이 필요한 칸을 그 자리에서 봅니다",
+    body: "늘 쓰던 엑셀 표 위에서 확인하고 고칩니다. 화면의 말은 업무 용어 그대로라 따로 배우지 않아도 됩니다",
   },
+  {
+    name: "회사 일의 흐름을 미리 돌려 보기",
+    term: "디지털 트윈, Organizational Digital Twin",
+    body: "쌓인 업무 지도와 결정 기록을 바탕으로, 업무를 바꾸기 전에 그 영향을 미리 돌려 보는 기능을 다음 단계로 준비하고 있습니다",
+    next: true,
+  },
+];
+
+const groups = [
+  { title: "지금 되는 것", items: techs.filter((tech) => !tech.next) },
+  { title: "다음 단계로 준비하는 것", items: techs.filter((tech) => tech.next) },
 ];
 
 const layers = [
@@ -113,26 +108,28 @@ export default function TechnologyPage() {
         <div className="wrap">
           <h2 id="tech-eight">여덟 가지 기술</h2>
           <div className="ed-body up">
-            <p>
-              Prism에 담아 가고 있는 기술입니다. 투자 제안서 한 건을 쓰는 일을 예로 들어, 기술마다
-              어디에 쓰이는지 적었습니다
-            </p>
-            <ol className="ed-list" style={{ marginTop: 56 }}>
-              {techs.map((tech, index) => (
-                <li key={tech.name}>
-                  <span className="ed-no">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{tech.name}</h3>
-                    <small>{tech.term}</small>
-                    <p>{tech.body}</p>
-                    <p className="ed-eg">예: {tech.example}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <p>일곱 가지는 지금 Prism에서 되는 것이고, 한 가지는 다음 단계로 준비하고 있습니다</p>
+            {groups.map((group) => (
+              <Fragment key={group.title}>
+                <h3 className="ed-sub">{group.title}</h3>
+                <ol className="ed-list" style={{ marginTop: 16 }}>
+                  {group.items.map((tech) => (
+                    <li key={tech.name}>
+                      <span className="ed-no">
+                        {String(techs.indexOf(tech) + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h4>{tech.name}</h4>
+                        <small>{tech.term}</small>
+                        <p>{tech.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </Fragment>
+            ))}
             <p className="ed-note">
-              여덟 가지는 Prism이 가려는 방향입니다. 지금 쓸 수 있는 기능은 Prism 화면에서 직접
-              확인하실 수 있습니다
+              엑셀에서 시작했습니다. 앞으로 엑셀뿐 아니라 모든 문서 작업을 지원할 계획입니다
             </p>
             <Link className="ed-more" href="/prism">
               Prism 실제 화면 보기

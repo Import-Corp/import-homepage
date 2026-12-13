@@ -215,6 +215,11 @@ export default function HomePage() {
               많은 회사가 엑셀 파일을 주고받으며 일합니다. Prism에서는 쓰던 엑셀 파일 그대로 일해도,
               숫자마다 어디서 왔는지, 언제 바뀌었는지, 누가 확인했는지가 자동으로 남습니다
             </p>
+            <p>
+              지금은 고객 실증 단계입니다. 국내 벤처캐피탈 고객사 한 곳과 실제 업무 데이터로 실증을
+              진행하고 있습니다. ERP 연동부터 제안서 작성, 검토, 제출까지 한 사이클을 완주했고,
+              고객사로부터 좋은 반응을 얻었습니다
+            </p>
             <Link href="/prism" className="ed-shot">
               <img
                 src="/art/prism-screen.webp"

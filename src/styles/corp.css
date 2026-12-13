@@ -535,7 +535,8 @@
   color: var(--dk-hand);
   font-variant-numeric: tabular-nums;
 }
-.ed-list h3 {
+.ed-list h3,
+.ed-list h4 {
   font-size: 24px;
   font-weight: 600;
   line-height: 36px;
@@ -623,7 +624,8 @@
     grid-template-columns: 36px 1fr;
     gap: 0 8px;
   }
-  .ed-list h3 {
+  .ed-list h3,
+.ed-list h4 {
     font-size: 20px;
   }
   .ed-pair > div {
@@ -807,4 +809,9 @@
 .ask-mail {
   margin-top: 8px;
   line-height: 1.9;
+}
+
+.pr-stage {
+  max-width: 720px;
+  margin-top: 16px;
 }

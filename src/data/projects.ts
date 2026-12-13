@@ -211,7 +211,7 @@ export const projects: Project[] = [
 
 // 프로젝트가 아닌 회사의 일
 export const milestones: Record<number, { first?: string[]; last?: string[] }> = {
-  2026: { first: ["워크스페이스 엔진 Prism 출시"] },
+  2026: { first: ["Prism 개발, 첫 고객사 실증 시작"] },
   2023: { last: ["임포트 주식회사 법인 설립"] },
 };
 

@@ -35,6 +35,18 @@ export default function PrismPage() {
       <section className="page pr-rest">
         <div className="wrap">
           <section className="blk">
+            <h2 className="t-name">지금 단계</h2>
+            <p className="t-body pr-stage">
+              고객 실증 단계입니다. 국내 벤처캐피탈 고객사 한 곳과 실제 업무 데이터로 실증을
+              진행하고 있습니다. ERP 연동부터 제안서 작성, 검토, 제출까지 한 사이클을 완주했고,
+              고객사로부터 좋은 반응을 얻었습니다. 고객사 이름은 고객사 요청에 따라 밝히지
+              않습니다
+            </p>
+            <p className="t-body pr-stage">
+              엑셀에서 시작했습니다. 앞으로 엑셀뿐 아니라 모든 문서 작업을 지원할 계획입니다
+            </p>
+          </section>
+          <section className="blk">
             <h2 className="t-name">문서를 쓸 때마다 묻던 것들</h2>
             <div className="ask-grid">
               <div className="ask-item">
