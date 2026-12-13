@@ -137,7 +137,7 @@ export default function CompanyPage() {
                         .filter((item) => item.year === year)
                         .map(
                           (item) =>
-                            `${Number(item.start.slice(5))}월 · ${item.title}${item.via ? ` (${item.via})` : ""}`,
+                            `${Number(item.start.slice(5))}월 ${item.title}${item.via ? ` (${item.via})` : ""}`,
                         ),
                       ...(milestones[year]?.last ?? []),
                     ].map((line) => (

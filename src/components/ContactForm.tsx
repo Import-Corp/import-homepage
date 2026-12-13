@@ -62,7 +62,7 @@ export default function ContactForm() {
                 checked={kind === "product"}
                 onChange={() => setKind("product")}
               />
-              <span>개발·제품 문의</span>
+              <span>개발 문의</span>
             </label>{" "}
             <label>
               <input
@@ -82,7 +82,7 @@ export default function ContactForm() {
                 checked={kind === "etc"}
                 onChange={() => setKind("etc")}
               />
-              <span>투자·제휴·기타</span>
+              <span>그 밖의 문의</span>
             </label>
           </div>
         </fieldset>

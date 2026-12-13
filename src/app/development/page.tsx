@@ -8,7 +8,7 @@ export const metadata = pageMetadata("/development");
 
 const fields: { sector: Sector; note: string }[] = [
   {
-    sector: "금융·보험",
+    sector: "금융",
     note: "보험사가 전화로 상담하면서 고객과 같은 화면을 보고 가입까지 마치는 프로그램, 은행에서 보험을 파는 프로그램, 기업 고객이 지점에 가지 않고 은행 일을 보는 프로그램을 만들었습니다",
   },
   {
@@ -20,8 +20,12 @@ const fields: { sector: Sector; note: string }[] = [
     note: "품목이나 거래처처럼 회사 전체가 함께 쓰는 정보를 관리하는 프로그램, 구매와 연구개발을 관리하는 프로그램을 만들었습니다",
   },
   {
-    sector: "민간·IT",
-    note: "사내 교육 프로그램, 학습 앱, 시설 운영을 관리하는 프로그램을 만들었습니다",
+    sector: "교육",
+    note: "교원의 구몬 학습 앱을 만들었습니다",
+  },
+  {
+    sector: "민간 기업",
+    note: "사내 교육 프로그램, 시설 운영을 관리하는 프로그램을 만들었습니다",
   },
 ];
 

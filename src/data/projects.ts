@@ -1,4 +1,4 @@
-export type Sector = "금융·보험" | "공공" | "제조" | "민간·IT";
+export type Sector = "금융" | "공공" | "제조" | "교육" | "민간 기업";
 
 export type Project = {
   year: number;
@@ -14,7 +14,7 @@ export type Project = {
   unnamed?: boolean;
 };
 
-export const sectors: Sector[] = ["금융·보험", "공공", "제조", "민간·IT"];
+export const sectors: Sector[] = ["금융", "공공", "제조", "교육", "민간 기업"];
 
 // 연혁 자료의 기준일
 export const asOf = "2026.12";
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     client: "자산운용사",
     unnamed: true,
     title: "자산운용사 AI 및 Admin 회계 시스템 개발",
-    sector: "금융·보험",
+    sector: "금융",
     via: "겟스마트에이아이를 통해 수행",
   },
   {
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     end: "2026.12",
     client: "에코비트",
     title: "에코비트 통합운영관리 시스템 용역",
-    sector: "민간·IT",
+    sector: "민간 기업",
     via: "겟스마트에이아이를 통해 수행",
   },
   {
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     end: "2026.04",
     client: "삼성SDS",
     title: "삼성SDS LMS 개발 고도화 용역",
-    sector: "민간·IT",
+    sector: "민간 기업",
     via: "겟스마트에이아이를 통해 수행",
   },
   {
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     end: "2026.04",
     client: "코리안리재보험",
     title: "코리안리재보험 솔로몬시스템 고도화 용역",
-    sector: "금융·보험",
+    sector: "금융",
   },
   {
     year: 2026,
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     end: "2026.09",
     client: "에코비트",
     title: "에코비트 프로젝트 1, 2차",
-    sector: "민간·IT",
+    sector: "민간 기업",
     via: "겟스마트에이아이를 통해 수행",
   },
   {
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     end: "2026.02",
     client: "제이시스메디칼",
     title: "Jeisys 메디칼 LMS & Webinars",
-    sector: "민간·IT",
+    sector: "민간 기업",
   },
   {
     year: 2025,
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     end: "2026.02",
     client: "하나캐피탈",
     title: "하나캐피탈 앱웹 접근성 강화 및 개선 사업",
-    sector: "금융·보험",
+    sector: "금융",
   },
   {
     year: 2025,
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     end: "2025.09",
     client: "KB손해보험",
     title: "KB손해보험 장기 GA TM 하이브리드 세일즈 시스템 구축",
-    sector: "금융·보험",
+    sector: "금융",
   },
   {
     year: 2025,
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     end: "2025.12",
     client: "흥국생명",
     title: "흥국생명 방카슈랑스 시스템 운영",
-    sector: "금융·보험",
+    sector: "금융",
   },
   {
     year: 2025,
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     end: "2025.03",
     client: "삼성화재",
     title: "삼성화재 TM 미러링 방식 전자청약 시스템 구축",
-    sector: "금융·보험",
+    sector: "금융",
   },
   {
     year: 2024,
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     end: "2024.07",
     client: "롯데손해보험",
     title: "롯데손해보험 보이는 TM(TM Mirroring) 시스템 구축",
-    sector: "금융·보험",
+    sector: "금융",
   },
   {
     year: 2023,
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     end: "2024.09",
     client: "",
     title: "OCEAN-H 확산구축 및 BiOK 고도화",
-    sector: "민간·IT",
+    sector: "민간 기업",
   },
   {
     year: 2023,
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     end: "2023.10",
     client: "교원",
     title: "㈜교원 N 구몬 앱 개발",
-    sector: "민간·IT",
+    sector: "교육",
   },
   {
     year: 2023,
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     end: "2023.08",
     client: "신한은행",
     title: "신한은행 기업비대면 추가 DT 과제",
-    sector: "금융·보험",
+    sector: "금융",
   },
   {
     year: 2023,
