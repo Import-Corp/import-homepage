@@ -41,7 +41,7 @@ const columns = [
   {
     name: "더 보기",
     links: [
-      ["해 온 일", "/projects"],
+      ["프로젝트", "/projects"],
       ["문의하기", "/contact"],
       ["개인정보처리방침", "/privacy"],
     ],

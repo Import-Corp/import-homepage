@@ -96,7 +96,7 @@ export default function DevelopmentPage() {
                 문의하기
               </Link>{" "}
               <Link className="btn btn-line" href="/projects">
-                해 온 일 모두 보기
+                프로젝트 모두 보기
               </Link>{" "}
               <Link className="btn btn-line" href="/fde">
                 일하는 방식 보기

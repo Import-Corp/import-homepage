@@ -53,7 +53,7 @@ const menu: Item[] = [
       { label: "이커머스 재고", href: "/ecommerce", note: "날짜만 바꾸면 숫자가 따라 바뀜 (영상)" },
     ],
   },
-  { label: "해 온 일", href: "/projects" },
+  { label: "프로젝트", href: "/projects" },
 ];
 
 function Icon({

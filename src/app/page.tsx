@@ -202,7 +202,7 @@ export default function HomePage() {
                 <li key={name}>{name}</li>
               ))}
             </ul>
-            <More href="/projects">해 온 일과 계약 기간 모두 보기</More>
+            <More href="/projects">프로젝트와 계약 기간 모두 보기</More>
           </div>
         </div>
       </section>
