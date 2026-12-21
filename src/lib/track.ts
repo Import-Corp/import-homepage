@@ -12,7 +12,7 @@ declare global {
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 
 // gtag.js가 내려받아지기 전에도 줄을 세워 둔다. 설정이 맨 앞에 오도록 처음 한 번만 준비한다
-function ready() {
+export function ready() {
   if (!GA_ID || typeof window === "undefined") return false;
   if (!window.gtag) {
     const layer = (window.dataLayer = window.dataLayer || []);
@@ -22,7 +22,8 @@ function ready() {
       layer.push(arguments);
     };
     window.gtag("js", new Date());
-    window.gtag("config", GA_ID, { send_page_view: false });
+    // 처음 연 화면은 구글 태그가 스스로 한 번 보낸다(send_page_view: false 를 줘도 보낸다)
+    window.gtag("config", GA_ID);
   }
   return true;
 }
