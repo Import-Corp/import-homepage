@@ -2,8 +2,8 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-import { GA_ID, track } from "@/lib/track";
+import { useEffect, useRef } from "react";
+import { GA_ID, ready, track } from "@/lib/track";
 
 // 누른 것이 화면의 어느 자리에 있었는지
 function areaOf(node: Element) {
@@ -19,8 +19,16 @@ const label = (node: Element) => (node.textContent || "").replace(/\s+/g, " ").t
 export default function Analytics() {
   const pathname = usePathname();
 
-  // 화면을 옮길 때마다 페이지 보기 한 번
+  // 화면을 옮길 때마다 페이지 보기 한 번. 처음 연 화면은 구글 태그가 보내므로 여기서는 보내지 않는다
+  const lastPath = useRef<string | null>(null);
   useEffect(() => {
+    const last = lastPath.current;
+    lastPath.current = pathname;
+    if (last === null) {
+      ready();
+      return;
+    }
+    if (last === pathname) return;
     track("page_view", {
       page_path: pathname,
       page_location: location.href,
