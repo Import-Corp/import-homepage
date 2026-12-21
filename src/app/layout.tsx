@@ -5,6 +5,7 @@ import "@/styles/site.css";
 import "@/styles/tour.css";
 import "@/styles/contact.css";
 import "@/styles/corp.css";
+import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main>{children}</main>
         <Footer />
         <Reveal />
+        <Analytics />
       </body>
     </html>
   );

@@ -13,6 +13,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import Link from "next/link";
+import { track } from "@/lib/track";
 
 const kinds = [
   { value: "product", label: "개발 문의", cell: "B3", hint: "만들고 싶은 프로그램이나 불편한 일, 궁금한 점을 적어 주세요" },
@@ -163,12 +164,14 @@ export default function ContactSheet({ className, style }: ContactSheetProps) {
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string };
       if (!res.ok || !json.ok) {
         setNote({ text: json.error || SEND_FAIL, bad: true });
+        track("inquiry_error", { status: res.status });
         say(json.error || SEND_FAIL);
         setStatus("준비");
         return;
       }
       // 칸을 비우지 않는다 — 보낸 문의서를 적은 그대로 잠가 「보냈다」가 화면에 남게(새 문의는 단추로)
       setSent(json.id || "");
+      track("generate_lead", { inquiry_kind: kind, has_file: Boolean((data.get("file") as File | null)?.size) });
       setNote({ text: sentText(json.id || ""), bad: false });
       say(json.id ? `문의를 보냈습니다. 접수 번호 ${json.id}` : "문의를 보냈습니다");
       setStatus("보냄");

@@ -503,6 +503,8 @@ export function mountTour(host) {
       k = TALK[s],
       was = st;
     st = s;
+    // 방문 통계가 어느 장면까지 봤는지 알 수 있게 알린다
+    window.dispatchEvent(new CustomEvent("prism-tour", { detail: s }));
     t = 0;
     if (!S[was] || !S[was].hot) from = [1100, 600];
     stage.classList.toggle("slide", !!was && s !== "q");
