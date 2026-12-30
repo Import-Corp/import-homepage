@@ -50,8 +50,8 @@ export const siteJsonLd = {
       "@type": "Organization",
       "@id": organizationId,
       name: company.name,
-      alternateName: [company.englishName, company.legalName, "IMPORT Co., Ltd."],
-      legalName: "임포트 주식회사",
+      alternateName: [company.englishName, "(주)임포트", "IMPORT Co., Ltd."],
+      legalName: company.legalName,
       foundingDate: "2023-02-15",
       knowsAbout: [
         "업무 자동화",

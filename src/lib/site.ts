@@ -6,7 +6,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 export const company = {
   name: "임포트",
   englishName: "IMPORT",
-  legalName: "(주)임포트",
+  legalName: "임포트 주식회사",
   ceo: "박근영",
   registrationNumber: "321-88-02811",
   address: "서울특별시 강남구 영동대로 602, 6층 티211",
@@ -114,7 +114,7 @@ export const pages: Record<string, Page> = {
   "/privacy": {
     label: "개인정보처리방침",
     title: "개인정보처리방침",
-    description: "(주)임포트 홈페이지의 개인정보처리방침입니다.",
+    description: "임포트 주식회사 홈페이지의 개인정보처리방침입니다.",
     noindex: true,
   },
 };
